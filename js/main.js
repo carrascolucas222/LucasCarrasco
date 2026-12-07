@@ -1,8 +1,8 @@
 /**
  * LUCAS CARRASCO — Portfolio Interactive Logic
- * Handles separate multi-view page routing (#inicio, #videobook, #book, #perfil,
+ * Handles separate multi-view page routing (#inicio, #videobook, #escenas, #book, #perfil,
  * #trayectoria, #contacto), trilingual i18n (CAT / ES / EN), dynamic age from
- * DOB (22/12/2002), custom cinema video player, screening modal, photo lightbox,
+ * DOB (22/12/2002), YouTube screening modal, photo lightbox,
  * filterable credits, and contact actions.
  */
 
@@ -12,7 +12,7 @@
   const DATA = window.ACTOR_DATA;
   if (!DATA) return;
 
-  const VALID_VIEWS = ["inicio", "videobook", "book", "perfil", "trayectoria", "contacto"];
+  const VALID_VIEWS = ["inicio", "videobook", "escenas", "book", "perfil", "trayectoria", "contacto"];
   const VALID_LANGS = ["ca", "es", "en"];
 
   const savedLang = localStorage.getItem("lc_lang");
@@ -21,7 +21,7 @@
     activeView: "inicio",
     photoFilter: "all",
     creditFilter: "all",
-    activeSceneIndex: 0,
+    sceneFilter: "all",
     lightboxIndex: 0,
     visiblePhotos: DATA.photos.slice()
   };
@@ -34,13 +34,6 @@
 
   function getNested(obj, path) {
     return path.split(".").reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : null), obj);
-  }
-
-  function formatTime(seconds) {
-    if (!Number.isFinite(seconds) || seconds < 0) return "00:00";
-    const mins = Math.floor(seconds / 60);
-    const secs = Math.floor(seconds % 60);
-    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
   }
 
   /**
@@ -113,11 +106,16 @@
     const { updateHash = true } = options;
     const target = normalizeView(viewName);
 
-    // Pause inline videobook playback if navigating away from Videobook page
+    // Pause the featured YouTube player when navigating away.
     if (state.activeView === "videobook" && target !== "videobook") {
-      const mainVideo = $("#mainVideo");
-      if (mainVideo && !mainVideo.paused) {
-        mainVideo.pause();
+      const mainFrame = $("#mainYouTube");
+      if (mainFrame) mainFrame.src = "about:blank";
+    }
+
+    if (target === "videobook") {
+      const mainFrame = $("#mainYouTube");
+      if (mainFrame && (!mainFrame.getAttribute("src") || mainFrame.getAttribute("src") === "about:blank")) {
+        mainFrame.src = getYouTubeEmbedUrl(DATA.featuredVideo.youtubeId);
       }
     }
 
@@ -192,52 +190,72 @@
   }
 
   /* ------------------------------------------------------------------------
-     Custom Editorial Cursor (Fine-Pointer Desktop Only)
-     ------------------------------------------------------------------------ */
-  function initCursor() {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const cursor = $("#customCursor");
-    const label = $("#cursorLabel");
-    if (!cursor || !label) return;
-
-    let mx = -100;
-    let my = -100;
-    let cx = -100;
-    let cy = -100;
-
-    document.addEventListener("mousemove", (e) => {
-      mx = e.clientX;
-      my = e.clientY;
-      cursor.classList.add("is-visible");
-    });
-
-    document.addEventListener("mouseleave", () => {
-      cursor.classList.remove("is-visible");
-    });
-
-    document.addEventListener("mouseover", (e) => {
-      const target = e.target.closest("[data-cursor]");
-      if (target) {
-        label.textContent = target.getAttribute("data-cursor");
-        cursor.classList.add("is-active");
-      } else {
-        cursor.classList.remove("is-active");
-      }
-    });
-
-    const tick = () => {
-      cx += (mx - cx) * 0.2;
-      cy += (my - cy) * 0.2;
-      cursor.style.left = `${cx}px`;
-      cursor.style.top = `${cy}px`;
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }
-
-  /* ------------------------------------------------------------------------
      Trilingual Rendering (CAT / ES / EN)
      ------------------------------------------------------------------------ */
+  function initHeroSlideshow() {
+    const image = $("#heroSlideImage");
+    const previous = $("#heroSlidePrev");
+    const next = $("#heroSlideNext");
+    const toggle = $("#heroSlideToggle");
+    if (!image) return;
+
+    const slides = [
+      "assets/media/photos/lucas-hero-editorial.jpg",
+      "assets/media/photos/lucas-portrait-studio.jpg",
+      "assets/media/photos/lucas-closeup-intense.jpg",
+      "assets/media/photos/lucas-mid-portrait.jpg"
+    ];
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let activeSlide = 0;
+    let paused = reducedMotion;
+    let intervalId = null;
+    let fadeTimeout = null;
+
+    const updateControls = () => {
+      const dict = DATA.i18n[state.lang].hero;
+      if (previous) previous.setAttribute("aria-label", dict.slidePrev);
+      if (next) next.setAttribute("aria-label", dict.slideNext);
+      if (toggle) {
+        toggle.setAttribute("aria-label", paused ? dict.playSlides : dict.pauseSlides);
+        toggle.textContent = paused ? "▶" : "Ⅱ";
+      }
+    };
+
+    const showSlide = (offset) => {
+      activeSlide = (activeSlide + offset + slides.length) % slides.length;
+      image.classList.add("is-fading");
+      window.clearTimeout(fadeTimeout);
+      fadeTimeout = window.setTimeout(() => {
+        image.src = slides[activeSlide];
+        image.alt = "Lucas Carrasco";
+        image.classList.remove("is-fading");
+      }, 320);
+    };
+
+    const startRotation = () => {
+      window.clearInterval(intervalId);
+      if (!paused) intervalId = window.setInterval(() => showSlide(1), 6500);
+    };
+
+    if (previous) previous.addEventListener("click", () => {
+      showSlide(-1);
+      startRotation();
+    });
+    if (next) next.addEventListener("click", () => {
+      showSlide(1);
+      startRotation();
+    });
+    if (toggle) toggle.addEventListener("click", () => {
+      paused = !paused;
+      startRotation();
+      updateControls();
+    });
+
+    window._updateHeroSlideLabels = updateControls;
+    updateControls();
+    startRotation();
+  }
+
   function applyLanguage(lang) {
     state.lang = VALID_LANGS.includes(lang) ? lang : "es";
     localStorage.setItem("lc_lang", state.lang);
@@ -279,11 +297,9 @@
     // Update location & coordinates
     const locEl = $("#contactLocation");
     if (locEl) locEl.textContent = DATA.meta.location[state.lang];
-    const coordsEl = $("#footerCoords");
-    if (coordsEl) coordsEl.textContent = `${DATA.meta.coordinates} · BARCELONA`;
+    if (typeof window._updateHeroSlideLabels === "function") window._updateHeroSlideLabels();
 
-    renderActiveSceneMeta();
-    renderScenePlaylist();
+    renderSceneLibrary();
     renderPhotoGrid();
     renderProfile();
     renderCredits();
@@ -292,251 +308,119 @@
   /* ------------------------------------------------------------------------
      Videobook Player & Cinema Screening Modal
      ------------------------------------------------------------------------ */
-  function renderActiveSceneMeta() {
-    const scene = DATA.scenes[state.activeSceneIndex] || DATA.scenes[0];
-    const lang = state.lang;
-    const titleEl = $("#activeSceneTitle");
-    const durEl = $("#activeSceneDuration");
-    const durMetaEl = $("#activeSceneDurationMeta");
-    const overlayTitle = $("#overlaySceneTitle");
-    const overlayMeta = $("#overlaySceneMeta");
-    const descEl = $("#activeSceneDesc");
-    const coStarEl = $("#activeSceneCoStar");
-    const modalTitle = $("#cinemaModalTitle");
-
-    if (titleEl) titleEl.textContent = scene.title[lang];
-    if (durEl) durEl.textContent = scene.duration;
-    if (durMetaEl) durMetaEl.textContent = scene.duration;
-    if (overlayTitle) overlayTitle.textContent = scene.title[lang];
-    if (overlayMeta) overlayMeta.textContent = `${scene.category[lang]} · ${scene.duration}`;
-    if (descEl) descEl.textContent = scene.description[lang];
-    if (coStarEl) coStarEl.textContent = scene.coStar;
-    if (modalTitle) modalTitle.textContent = `${scene.title[lang]} — ${scene.category[lang]} (${scene.duration})`;
+  function getYouTubeEmbedUrl(videoId, autoplay = false) {
+    const params = new URLSearchParams({
+      rel: "0",
+      playsinline: "1",
+      enablejsapi: "1"
+    });
+    if (window.location.origin !== "null") params.set("origin", window.location.origin);
+    if (autoplay) params.set("autoplay", "1");
+    return "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?" + params;
   }
 
-  function renderScenePlaylist() {
-    const container = $("#scenePlaylist");
+  function renderSceneLibrary() {
+    const container = $("#sceneLibrary");
+    const emptyMessage = $("#sceneLibraryEmpty");
     if (!container) return;
-    const lang = state.lang;
 
-    container.innerHTML = DATA.scenes
-      .map((scene, idx) => {
-        const activeClass = idx === state.activeSceneIndex ? "is-active" : "";
-        const upcomingClass = scene.available ? "" : "is-upcoming";
-        const disabledAttr = scene.available ? "" : "disabled";
-        return `
-          <button type="button" class="scene-card ${activeClass} ${upcomingClass}" data-scene-idx="${idx}" ${disabledAttr}>
-            <div class="scene-card__thumb">
-              <img src="${scene.posterSrc}" alt="${scene.title[lang]}" loading="lazy" />
-              <span class="scene-card__num">${scene.number}</span>
-            </div>
-            <div class="scene-card__body">
-              <span class="scene-card__title">${scene.title[lang]}</span>
-              <span class="scene-card__meta">${scene.category[lang]} · ${scene.duration}</span>
-            </div>
-          </button>
-        `;
-      })
+    const lang = state.lang;
+    const dict = DATA.i18n[lang].scenes;
+    const visibleScenes = DATA.scenes.filter((scene) =>
+      state.sceneFilter === "all" || scene.type === state.sceneFilter
+    );
+
+    if (emptyMessage) emptyMessage.hidden = visibleScenes.length > 0;
+    container.innerHTML = visibleScenes
+      .map((scene) =>
+        '<button type="button" class="scene-video-card" data-scene-id="' + scene.id + '" aria-label="' + dict.play + ': ' + scene.title[lang] + '">' +
+          '<span class="scene-video-card__thumb">' +
+            '<img src="https://img.youtube.com/vi/' + scene.youtubeId + '/hqdefault.jpg" alt="" loading="lazy" />' +
+            '<span class="scene-video-card__play" aria-hidden="true">▶</span>' +
+            '<span class="scene-video-card__num">' + scene.number + '</span>' +
+          '</span>' +
+          '<span class="scene-video-card__body">' +
+            '<span class="scene-video-card__title">' + scene.title[lang] + '</span>' +
+            '<span class="scene-video-card__meta">' + scene.category[lang] + '</span>' +
+          '</span>' +
+        '</button>'
+      )
       .join("");
 
-    $$(".scene-card:not(.is-upcoming)", container).forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.getAttribute("data-scene-idx"));
-        if (idx === state.activeSceneIndex) {
-          const video = $("#mainVideo");
-          if (video && video.paused) video.play();
-          return;
+    $$(".scene-video-card", container).forEach((button) => {
+      button.addEventListener("click", () => {
+        const scene = DATA.scenes.find((item) => item.id === button.getAttribute("data-scene-id"));
+        if (scene && typeof window._openYouTubeModal === "function") {
+          window._openYouTubeModal(scene.youtubeId, scene.title[lang]);
         }
-        state.activeSceneIndex = idx;
-        const scene = DATA.scenes[idx];
-        const video = $("#mainVideo");
-        if (video && scene.videoSrc) {
-          video.src = scene.videoSrc;
-          video.poster = scene.posterSrc;
-          video.load();
-          video.play().catch(() => {});
-        }
-        renderActiveSceneMeta();
-        renderScenePlaylist();
+      });
+    });
+  }
+
+  function initSceneFilters() {
+    $$("#sceneFilters .filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        state.sceneFilter = pill.getAttribute("data-filter");
+        $$("#sceneFilters .filter-pill").forEach((item) => {
+          const active = item === pill;
+          item.classList.toggle("is-active", active);
+          item.setAttribute("aria-selected", String(active));
+        });
+        renderSceneLibrary();
       });
     });
   }
 
   function initVideoPlayer() {
-    const player = $("#inlinePlayer");
-    const video = $("#mainVideo");
-    const overlayBtn = $("#playerOverlayBtn");
-    const playPauseBtn = $("#playPauseBtn");
-    const muteBtn = $("#muteBtn");
-    const volumeSlider = $("#volumeSlider");
-    const progressTrack = $("#progressTrack");
-    const progressFill = $("#progressFill");
-    const progressBuffer = $("#progressBuffer");
-    const progressThumb = $("#progressThumb");
-    const timecode = $("#timecode");
-    const fullscreenBtn = $("#fullscreenBtn");
-
-    if (!player || !video) return;
-
-    const togglePlay = () => {
-      if (video.paused || video.ended) {
-        video.play().catch(() => {});
-      } else {
-        video.pause();
-      }
-    };
-
-    if (overlayBtn) overlayBtn.addEventListener("click", togglePlay);
-    if (playPauseBtn) playPauseBtn.addEventListener("click", togglePlay);
-    video.addEventListener("click", togglePlay);
-
-    video.addEventListener("play", () => {
-      player.classList.add("is-playing", "has-started");
-      player.setAttribute("data-cursor", "PAUSE");
-    });
-
-    video.addEventListener("pause", () => {
-      player.classList.remove("is-playing");
-      player.setAttribute("data-cursor", "PLAY");
-    });
-
-    video.addEventListener("ended", () => {
-      player.classList.remove("is-playing");
-      player.setAttribute("data-cursor", "REPLAY");
-    });
-
-    const syncTime = () => {
-      const dur = video.duration || 213;
-      const cur = video.currentTime || 0;
-      const pct = Math.min(100, Math.max(0, (cur / dur) * 100));
-      if (progressFill) progressFill.style.width = `${pct}%`;
-      if (progressThumb) progressThumb.style.left = `${pct}%`;
-      if (progressTrack) progressTrack.setAttribute("aria-valuenow", String(Math.round(pct)));
-      if (timecode) timecode.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
-    };
-
-    video.addEventListener("loadedmetadata", syncTime);
-    video.addEventListener("timeupdate", syncTime);
-
-    video.addEventListener("progress", () => {
-      if (video.duration > 0 && video.buffered.length > 0 && progressBuffer) {
-        const end = video.buffered.end(video.buffered.length - 1);
-        progressBuffer.style.width = `${Math.min(100, (end / video.duration) * 100)}%`;
-      }
-    });
-
-    // Scrubbing
-    if (progressTrack) {
-      let dragging = false;
-      const seekAt = (clientX) => {
-        const rect = progressTrack.getBoundingClientRect();
-        const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-        if (video.duration) {
-          video.currentTime = ratio * video.duration;
-          syncTime();
-        }
-      };
-
-      progressTrack.addEventListener("mousedown", (e) => {
-        dragging = true;
-        seekAt(e.clientX);
-      });
-      window.addEventListener("mousemove", (e) => {
-        if (dragging) seekAt(e.clientX);
-      });
-      window.addEventListener("mouseup", () => {
-        dragging = false;
-      });
-      progressTrack.addEventListener("keydown", (e) => {
-        if (!video.duration) return;
-        if (e.key === "ArrowRight") {
-          video.currentTime = Math.min(video.duration, video.currentTime + 5);
-        } else if (e.key === "ArrowLeft") {
-          video.currentTime = Math.max(0, video.currentTime - 5);
-        }
-      });
-    }
-
-    // Audio
-    const syncMute = () => {
-      player.classList.toggle("is-muted", video.muted || video.volume === 0);
-    };
-
-    if (muteBtn) {
-      muteBtn.addEventListener("click", () => {
-        video.muted = !video.muted;
-        if (!video.muted && video.volume === 0) {
-          video.volume = 0.8;
-          if (volumeSlider) volumeSlider.value = "0.8";
-        }
-        syncMute();
-      });
-    }
-
-    if (volumeSlider) {
-      volumeSlider.addEventListener("input", () => {
-        video.volume = Number(volumeSlider.value);
-        video.muted = video.volume === 0;
-        syncMute();
-      });
-    }
-
-    // Fullscreen
-    if (fullscreenBtn) {
-      fullscreenBtn.addEventListener("click", () => {
-        if (document.fullscreenElement) {
-          document.exitFullscreen().catch(() => {});
-        } else if (player.requestFullscreen) {
-          player.requestFullscreen().catch(() => {});
-        } else if (video.webkitEnterFullscreen) {
-          video.webkitEnterFullscreen();
-        }
-      });
-    }
-
-    // Cinema Modal Triggers (Header "Ver Reel" & Screening Room "Pantalla cine")
+    const mainFrame = $("#mainYouTube");
     const cinemaModal = $("#cinemaModal");
-    const modalVideo = $("#modalVideo");
+    const modalFrame = $("#modalYouTube");
+    const modalTitle = $("#cinemaModalTitle");
 
-    const openCinemaModal = () => {
-      if (!cinemaModal || !modalVideo) return;
-      const currentPos = video.currentTime || 0;
-      video.pause();
+    if (mainFrame && state.activeView === "videobook" && !mainFrame.getAttribute("src")) {
+      mainFrame.src = getYouTubeEmbedUrl(DATA.featuredVideo.youtubeId);
+    }
+
+    const openYouTubeModal = (videoId, title) => {
+      if (!cinemaModal || !modalFrame) return;
+      if (modalTitle) modalTitle.textContent = title;
+      modalFrame.src = getYouTubeEmbedUrl(videoId, true);
       cinemaModal.classList.add("is-open");
       cinemaModal.setAttribute("aria-hidden", "false");
       document.body.classList.add("modal-open");
-      if (currentPos > 0 && Number.isFinite(modalVideo.duration)) {
-        modalVideo.currentTime = currentPos;
-      }
-      modalVideo.play().catch(() => {});
+    };
+
+    const openFeaturedVideo = () => {
+      const title = DATA.i18n[state.lang].videobook.featuredTitle;
+      openYouTubeModal(DATA.featuredVideo.youtubeId, title);
     };
 
     const closeCinemaModal = () => {
-      if (!cinemaModal || !modalVideo) return;
-      modalVideo.pause();
+      if (!cinemaModal || !modalFrame) return;
+      modalFrame.src = "about:blank";
       cinemaModal.classList.remove("is-open");
       cinemaModal.setAttribute("aria-hidden", "true");
       document.body.classList.remove("modal-open");
     };
 
-    ["#headerReelBtn", "#openCinemaModalBtn"].forEach((sel) => {
-      const btn = $(sel);
-      if (btn) btn.addEventListener("click", openCinemaModal);
+    ["#headerReelBtn", "#openCinemaModalBtn"].forEach((selector) => {
+      const button = $(selector);
+      if (button) button.addEventListener("click", openFeaturedVideo);
     });
 
-    $$('[data-close-modal="cinema"]').forEach((el) => {
-      el.addEventListener("click", closeCinemaModal);
+    $$('[data-close-modal="cinema"]').forEach((element) => {
+      element.addEventListener("click", closeCinemaModal);
     });
 
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && cinemaModal && cinemaModal.classList.contains("is-open")) {
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && cinemaModal && cinemaModal.classList.contains("is-open")) {
         closeCinemaModal();
       }
     });
 
-    window._openCinemaModal = openCinemaModal;
+    window._openYouTubeModal = openYouTubeModal;
+    window._openCinemaModal = openFeaturedVideo;
   }
-
   /* ------------------------------------------------------------------------
      Editorial Photo Book & Lightbox
      ------------------------------------------------------------------------ */
@@ -556,7 +440,7 @@
     grid.innerHTML = state.visiblePhotos
       .map(
         (photo, idx) => `
-          <figure class="photo-card" data-photo-idx="${idx}" data-cursor="VIEW" tabindex="0" role="button" aria-label="${photo.title[lang]} — ${viewLabel}">
+          <figure class="photo-card" data-photo-idx="${idx}" tabindex="0" role="button" aria-label="${photo.title[lang]} — ${viewLabel}">
             <div class="photo-card__frame">
               <img
                 src="${photo.thumb}"
@@ -752,7 +636,7 @@
         const highlightClass = item.highlight ? "is-highlight" : "";
         const badge = item.highlight ? `<span class="credit-row__watch">${watchBadgeText}</span>` : "";
         return `
-          <div class="credit-row ${highlightClass}" ${item.highlight ? 'role="button" tabindex="0"' : ""}>
+          <div class="credit-row ${highlightClass}" ${item.highlight ? 'role="button" tabindex="0" data-video-id="' + (item.youtubeId || "") + '" data-video-title="' + item.project[lang] + '"' : ""}>
             <span class="credit-row__year">${item.year}</span>
             <span class="credit-row__project">${item.project[lang]} ${badge}</span>
             <span class="credit-row__role">${item.role[lang]}</span>
@@ -766,7 +650,13 @@
     $$(".credit-row.is-highlight", rowsEl).forEach((row) => {
       const trigger = () => {
         if (typeof window._openCinemaModal === "function") {
-          window._openCinemaModal();
+          const videoId = row.getAttribute("data-video-id");
+          const videoTitle = row.getAttribute("data-video-title");
+          if (videoId && typeof window._openYouTubeModal === "function") {
+            window._openYouTubeModal(videoId, videoTitle);
+          } else {
+            window._openCinemaModal();
+          }
         }
       };
       row.addEventListener("click", trigger);
@@ -815,11 +705,13 @@
     }
 
     const ig = $("#linkInstagram");
-    const imdb = $("#linkImdb");
-    const vimeo = $("#linkVimeo");
+    const youtube = $("#linkYoutube");
+    const footerIg = $("#footerInstagram");
+    const footerYoutube = $("#footerYoutube");
     if (ig) ig.href = DATA.meta.socials.instagram;
-    if (imdb) imdb.href = DATA.meta.socials.imdb;
-    if (vimeo) vimeo.href = DATA.meta.socials.vimeo;
+    if (youtube) youtube.href = DATA.meta.socials.youtube;
+    if (footerIg) footerIg.href = DATA.meta.socials.instagram;
+    if (footerYoutube) footerYoutube.href = DATA.meta.socials.youtube;
 
     if (copyBtn) {
       copyBtn.addEventListener("click", async () => {
@@ -896,9 +788,10 @@
   function init() {
     initCurtain();
     initNavigation();
-    initCursor();
+    initHeroSlideshow();
     initLanguageSwitcher();
     initVideoPlayer();
+    initSceneFilters();
     initGalleryAndLightbox();
     initCreditsFilters();
     initContact();

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lucas Carrasco — Actor · Cine &amp; Teatro</title>
-  <meta name="description" content="Portfolio oficial de Lucas Carrasco, actor de cine y teatro residente en Barcelona. Videobook, book fotográfico, perfil artístico, currículum y contacto." />
+  <title>Lucas Carrasco — Actor</title>
+  <meta name="description" content="Lucas Carrasco — Actor." />
   <!-- Keep website unindexed by search engines until ready for public launch -->
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
   <meta name="theme-color" content="#0B0A09" />
@@ -22,16 +22,11 @@
   <!-- Subtle 35mm Film Grain Overlay -->
   <div class="film-grain" aria-hidden="true"></div>
 
-  <!-- Custom Editorial Cursor (Desktop fine-pointer only) -->
-  <div class="custom-cursor" id="customCursor" aria-hidden="true">
-    <span class="custom-cursor__label" id="cursorLabel"></span>
-  </div>
-
   <!-- Minimalist Opening Curtain -->
   <div class="curtain" id="curtain" aria-hidden="true">
     <div class="curtain__inner">
-      <span class="curtain__slate">LC · BARCELONA</span>
-      <span class="curtain__name">Lucas <em>Carrasco</em></span>
+      <span class="curtain__slate">ACTOR</span>
+      <span class="curtain__name">Lucas Carrasco</span>
       <div class="curtain__bar"><span class="curtain__progress"></span></div>
     </div>
   </div>
@@ -47,6 +42,7 @@
       <nav class="site-nav" aria-label="Navegación principal">
         <a href="#inicio" class="nav-link is-active" data-nav="inicio" data-i18n="nav.home">Inicio</a>
         <a href="#videobook" class="nav-link" data-nav="videobook" data-i18n="nav.videobook">Videobook</a>
+        <a href="#escenas" class="nav-link" data-nav="escenas" data-i18n="nav.scenes">Escenas</a>
         <a href="#book" class="nav-link" data-nav="book" data-i18n="nav.book">Book</a>
         <a href="#perfil" class="nav-link" data-nav="perfil" data-i18n="nav.profile">Perfil</a>
         <a href="#trayectoria" class="nav-link" data-nav="trayectoria" data-i18n="nav.credits">Currículum</a>
@@ -81,10 +77,11 @@
       <nav class="mobile-menu__nav" aria-label="Menú móvil">
         <a href="#inicio" class="mobile-menu__link" data-nav="inicio"><span class="mono-num">00</span><span data-i18n="nav.home">Inicio</span></a>
         <a href="#videobook" class="mobile-menu__link" data-nav="videobook"><span class="mono-num">01</span><span data-i18n="nav.videobook">Videobook</span></a>
-        <a href="#book" class="mobile-menu__link" data-nav="book"><span class="mono-num">02</span><span data-i18n="nav.book">Book</span></a>
-        <a href="#perfil" class="mobile-menu__link" data-nav="perfil"><span class="mono-num">03</span><span data-i18n="nav.profile">Perfil</span></a>
-        <a href="#trayectoria" class="mobile-menu__link" data-nav="trayectoria"><span class="mono-num">04</span><span data-i18n="nav.credits">Currículum</span></a>
-        <a href="#contacto" class="mobile-menu__link" data-nav="contacto"><span class="mono-num">05</span><span data-i18n="nav.contact">Contacto</span></a>
+        <a href="#escenas" class="mobile-menu__link" data-nav="escenas"><span class="mono-num">02</span><span data-i18n="nav.scenes">Escenas</span></a>
+        <a href="#book" class="mobile-menu__link" data-nav="book"><span class="mono-num">03</span><span data-i18n="nav.book">Book</span></a>
+        <a href="#perfil" class="mobile-menu__link" data-nav="perfil"><span class="mono-num">04</span><span data-i18n="nav.profile">Perfil</span></a>
+        <a href="#trayectoria" class="mobile-menu__link" data-nav="trayectoria"><span class="mono-num">05</span><span data-i18n="nav.credits">Currículum</span></a>
+        <a href="#contacto" class="mobile-menu__link" data-nav="contacto"><span class="mono-num">06</span><span data-i18n="nav.contact">Contacto</span></a>
       </nav>
       <div class="mobile-menu__footer">
         <div class="lang-switch">
@@ -108,240 +105,95 @@
       <div class="container hero__grid">
         <div class="hero__content">
           <div class="hero__eyebrow reveal-hero">
-            <span class="status-pulse" aria-hidden="true"></span>
-            <span class="mono-label" data-i18n="hero.eyebrow">ACTOR · CINE &amp; TEATRO · BARCELONA</span>
+            <span class="mono-label" data-i18n="hero.eyebrow">ACTOR</span>
           </div>
 
           <h1 class="hero__title reveal-hero">
             <span class="hero__title-line">Lucas</span>
-            <span class="hero__title-line hero__title-line--italic">Carrasco</span>
+            <span class="hero__title-line">Carrasco</span>
           </h1>
 
-          <p class="hero__tagline reveal-hero" data-i18n="hero.tagline">
-            Presencia contenida, verdad escénica y pulso cinematográfico. Nuevo talento afincado en Barcelona disponible para largometrajes, series y teatro.
-          </p>
-
           <div class="hero__cta-row reveal-hero">
-            <a href="#videobook" class="btn btn--primary" data-nav="videobook" data-cursor="PLAY">
+            <a href="#videobook" class="btn btn--primary" data-nav="videobook">
               <svg class="icon-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                 <path d="M4 2.8v10.4L13 8 4 2.8z"/>
               </svg>
               <span data-i18n="hero.ctaPrimary">Ver Videobook</span>
-              <span class="btn__meta">03:33</span>
             </a>
-            <a href="#book" class="btn btn--ghost" data-nav="book" data-cursor="VIEW">
-              <span data-i18n="hero.ctaSecondary">Explorar Book</span>
+            <a href="#escenas" class="btn btn--ghost" data-nav="escenas">
+              <span data-i18n="hero.ctaSecondary">Ver escenas</span>
               <svg class="icon-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
                 <path d="M3 8h10M9 4l4 4-4 4"/>
               </svg>
             </a>
           </div>
-
-          <dl class="hero__specs reveal-hero">
-            <div class="hero__spec-item">
-              <dt data-i18n="hero.metaDisciplineLabel">DISCIPLINAS</dt>
-              <dd data-i18n="hero.metaDisciplineValue">Cine · Teatro · Series</dd>
-            </div>
-            <div class="hero__spec-item">
-              <dt data-i18n="hero.metaLanguagesLabel">IDIOMAS</dt>
-              <dd data-i18n="hero.metaLanguagesValue">Catalán · Español · Inglés</dd>
-            </div>
-            <div class="hero__spec-item">
-              <dt data-i18n="hero.metaResidenceLabel">RESIDENCIA</dt>
-              <dd data-i18n="hero.metaResidenceValue">Barcelona · Internacional</dd>
-            </div>
-          </dl>
         </div>
 
         <div class="hero__visual reveal-hero">
-          <figure class="hero-frame" data-cursor="VIEW" id="heroMainFigure">
-            <span class="corner corner--tl" aria-hidden="true"></span>
-            <span class="corner corner--tr" aria-hidden="true"></span>
-            <span class="corner corner--bl" aria-hidden="true"></span>
-            <span class="corner corner--br" aria-hidden="true"></span>
-            <div class="hero-frame__viewport">
+          <figure class="hero-slideshow" aria-label="Fotografías de Lucas Carrasco">
+            <div class="hero-slideshow__frame">
               <img
                 src="assets/media/photos/lucas-hero-editorial.jpg"
-                alt="Lucas Carrasco — Retrato editorial de estudio en chaqueta de cuero"
-                class="hero-frame__img"
+                alt="Lucas Carrasco"
+                class="hero-slideshow__image"
+                id="heroSlideImage"
                 width="1800"
                 height="2322"
                 fetchpriority="high"
               />
+              <div class="hero-slideshow__controls">
+                <button type="button" class="hero-slideshow__control" id="heroSlidePrev" aria-label="Foto anterior">‹</button>
+                <button type="button" class="hero-slideshow__control" id="heroSlideToggle" aria-label="Pausar fotos">Ⅱ</button>
+                <button type="button" class="hero-slideshow__control" id="heroSlideNext" aria-label="Foto siguiente">›</button>
+              </div>
             </div>
-            <figcaption class="hero-frame__caption">
-              <span>STUDIO BOOK · 01</span>
-              <span>BARCELONA · 2026</span>
-            </figcaption>
           </figure>
-
-          <button type="button" class="hero-inset" id="heroInsetBtn" data-cursor="VIEW" aria-label="Ampliar primer plano dramático">
-            <div class="hero-inset__media">
-              <img
-                src="assets/media/photos/lucas-closeup-intense-md.jpg"
-                alt="Lucas Carrasco — Primer plano dramático"
-                width="840"
-                height="1260"
-              />
-            </div>
-            <span class="hero-inset__meta">02 · CLOSE-UP</span>
-          </button>
         </div>
-      </div>
-
-      <!-- Editorial Section Directory Strip -->
-      <div class="container hero-directory reveal-hero" aria-label="Índice de secciones">
-        <a href="#videobook" class="dir-item" data-nav="videobook">
-          <span class="dir-item__num">01</span>
-          <span class="dir-item__label" data-i18n="nav.videobook">Videobook</span>
-          <span class="dir-item__arrow" aria-hidden="true">→</span>
-        </a>
-        <a href="#book" class="dir-item" data-nav="book">
-          <span class="dir-item__num">02</span>
-          <span class="dir-item__label" data-i18n="nav.book">Book</span>
-          <span class="dir-item__arrow" aria-hidden="true">→</span>
-        </a>
-        <a href="#perfil" class="dir-item" data-nav="perfil">
-          <span class="dir-item__num">03</span>
-          <span class="dir-item__label" data-i18n="nav.profile">Perfil</span>
-          <span class="dir-item__arrow" aria-hidden="true">→</span>
-        </a>
-        <a href="#trayectoria" class="dir-item" data-nav="trayectoria">
-          <span class="dir-item__num">04</span>
-          <span class="dir-item__label" data-i18n="nav.credits">Currículum</span>
-          <span class="dir-item__arrow" aria-hidden="true">→</span>
-        </a>
-        <a href="#contacto" class="dir-item" data-nav="contacto">
-          <span class="dir-item__num">05</span>
-          <span class="dir-item__label" data-i18n="nav.contact">Contacto</span>
-          <span class="dir-item__arrow" aria-hidden="true">→</span>
-        </a>
       </div>
     </section>
 
     <!-- =================================================================
-         VIEW 01 — VIDEOBOOK / SCREENING ROOM
+         VIEW 01 — FEATURED VIDEOBOOK
          ================================================================= -->
     <section class="page-view section section--screening" id="videobook" data-view="videobook" aria-labelledby="videobookTitle">
       <div class="container">
         <div class="section-header">
           <div class="section-header__left">
             <span class="section-index" data-i18n="videobook.index">01 / VIDEOBOOK</span>
-            <h2 class="section-title" id="videobookTitle" data-i18n="videobook.title">Escenas &amp; Showreel</h2>
+            <h2 class="section-title" id="videobookTitle" data-i18n="videobook.title">Videobook</h2>
           </div>
           <p class="section-subtitle" data-i18n="videobook.subtitle">
-            Material interpretativo ante cámara. Rodaje naturalista en plano íntimo y ritmo cinematográfico.
+            Una selección destacada del trabajo interpretativo de Lucas.
           </p>
         </div>
 
-        <!-- Custom Cinema Screening Player -->
+        <!-- Featured videobook player -->
         <div class="screening-room">
           <div class="screening-slate">
             <div class="screening-slate__left">
-              <span class="slate-badge" data-i18n="videobook.featuredTag">ESCENA DESTACADA</span>
-              <span class="slate-title" id="activeSceneTitle">Najwa y Lucas</span>
+              <span class="slate-badge" data-i18n="videobook.featuredTag">VIDEOBOOK ACTORAL</span>
+              <span class="slate-title" data-i18n="videobook.featuredTitle">Videobook · Lucas Carrasco</span>
             </div>
             <div class="screening-slate__right">
-              <span class="mono-meta" data-i18n="videobook.formatValue">1080p · 25 fps · 16:9</span>
-              <span class="mono-meta" id="activeSceneDuration">03:33</span>
+              <span class="mono-meta" data-i18n="videobook.formatValue">YouTube · 16:9</span>
               <button type="button" class="slate-action" id="openCinemaModalBtn">
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
                   <path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/>
                 </svg>
-                <span data-i18n="videobook.openCinema">Pantalla cine</span>
+                <span data-i18n="videobook.openCinema">Pantalla completa</span>
               </button>
             </div>
           </div>
 
-          <div class="cinema-player" id="inlinePlayer" data-cursor="PLAY">
-            <video
-              id="mainVideo"
+          <div class="cinema-player">
+            <iframe
+              id="mainYouTube"
               class="cinema-player__video"
-              preload="metadata"
-              playsinline
-              poster="assets/media/video/videobook-poster.jpg"
-            >
-              <source src="assets/media/video/videobook-najwa-y-lucas.mp4" type="video/mp4" />
-            </video>
-
-            <!-- Poster Play Medallion -->
-            <button type="button" class="cinema-player__overlay" id="playerOverlayBtn" aria-label="Reproducir videobook">
-              <span class="play-medallion">
-                <span class="play-medallion__ring"></span>
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M8 5.5v13l11-6.5-11-6.5z"/>
-                </svg>
-              </span>
-              <span class="cinema-player__overlay-meta">
-                <strong id="overlaySceneTitle">Najwa y Lucas</strong>
-                <span id="overlaySceneMeta">Escena Dramática · 03:33</span>
-              </span>
-            </button>
-
-            <!-- Custom Hairline Cinema Controls -->
-            <div class="cinema-controls" id="cinemaControls">
-              <div class="cinema-progress" id="progressTrack" role="slider" tabindex="0" aria-label="Progreso de reproducción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                <div class="cinema-progress__buffer" id="progressBuffer"></div>
-                <div class="cinema-progress__fill" id="progressFill"></div>
-                <div class="cinema-progress__thumb" id="progressThumb"></div>
-              </div>
-
-              <div class="cinema-controls__row">
-                <div class="cinema-controls__left">
-                  <button type="button" class="ctrl-btn" id="playPauseBtn" aria-label="Reproducir o pausar">
-                    <svg class="icon-play-state" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
-                      <path d="M4.5 3.2v11.6L14.5 9 4.5 3.2z"/>
-                    </svg>
-                    <svg class="icon-pause-state" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
-                      <rect x="4" y="3.2" width="3.4" height="11.6" rx="0.5"/>
-                      <rect x="10.6" y="3.2" width="3.4" height="11.6" rx="0.5"/>
-                    </svg>
-                  </button>
-
-                  <span class="timecode" id="timecode">00:00 / 03:33</span>
-                </div>
-
-                <div class="cinema-controls__right">
-                  <div class="volume-wrap">
-                    <button type="button" class="ctrl-btn" id="muteBtn" aria-label="Silenciar o activar audio">
-                      <svg class="icon-vol-on" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-                        <path d="M3 6.8h3.2L10 3.5v11L6.2 11.2H3V6.8z" fill="currentColor" stroke="none"/>
-                        <path d="M12.6 6.2a4 4 0 010 5.6M14.8 4.2a6.8 6.8 0 010 9.6"/>
-                      </svg>
-                      <svg class="icon-vol-off" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-                        <path d="M3 6.8h3.2L10 3.5v11L6.2 11.2H3V6.8z" fill="currentColor" stroke="none"/>
-                        <path d="M12.2 6.5l4 5M16.2 6.5l-4 5"/>
-                      </svg>
-                    </button>
-                    <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.05" value="1" aria-label="Volumen" />
-                  </div>
-
-                  <button type="button" class="ctrl-btn" id="fullscreenBtn" aria-label="Pantalla completa">
-                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-                      <path d="M3 6.8V3h3.8M11.2 3H15v3.8M15 11.2V15h-3.8M6.8 15H3v-3.8"/>
-                    </svg>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Scene Notes & Archive Playlist -->
-          <div class="scene-dossier">
-            <div class="scene-dossier__summary">
-              <p class="scene-dossier__desc" id="activeSceneDesc">
-                Escena dialogada en plano íntimo junto a Najwa. Trabajo de escucha, tensión contenida y ritmo naturalista.
-              </p>
-              <div class="scene-dossier__meta">
-                <span><em data-i18n="videobook.coStarLabel">CON</em> <strong id="activeSceneCoStar">Najwa</strong></span>
-                <span class="meta-sep" aria-hidden="true">·</span>
-                <span><em data-i18n="videobook.durationLabel">DURACIÓN</em> <strong id="activeSceneDurationMeta">03:33</strong></span>
-              </div>
-            </div>
-
-            <div class="scene-playlist" id="scenePlaylist" aria-label="Lista de escenas">
-              <!-- Populated from js/profile-data.js -->
-            </div>
+              title="Videobook de Lucas Carrasco"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
           </div>
         </div>
 
@@ -349,6 +201,41 @@
           <a href="#inicio" class="pager-link pager-link--prev" data-nav="inicio">
             <span class="pager-link__kicker">← <span data-i18n="pager.prevLabel">ANTERIOR</span></span>
             <span class="pager-link__title" data-i18n="nav.home">Inicio</span>
+          </a>
+          <a href="#escenas" class="pager-link pager-link--next" data-nav="escenas">
+            <span class="pager-link__kicker"><span data-i18n="pager.nextLabel">SIGUIENTE</span> →</span>
+            <span class="pager-link__title" data-i18n="nav.scenes">Escenas</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         VIEW 02 — FILM & THEATER SCENES
+         ================================================================= -->
+    <section class="page-view section section--scenes" id="escenas" data-view="escenas" aria-labelledby="scenesTitle">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__left">
+            <span class="section-index" data-i18n="scenes.index">02 / ESCENAS</span>
+            <h2 class="section-title" id="scenesTitle" data-i18n="scenes.title">Cine y teatro</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="scenes.subtitle">Escenas individuales del trabajo de Lucas, organizadas por género.</p>
+        </div>
+
+        <div class="filter-bar scene-filters" id="sceneFilters" role="tablist" aria-label="Filtrar escenas">
+          <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true" data-i18n="scenes.filters.all">Todas</button>
+          <button type="button" class="filter-pill" data-filter="film" role="tab" aria-selected="false" data-i18n="scenes.filters.film">Cine</button>
+          <button type="button" class="filter-pill" data-filter="theater" role="tab" aria-selected="false" data-i18n="scenes.filters.theater">Teatro</button>
+        </div>
+
+        <p class="scene-library__empty" id="sceneLibraryEmpty" data-i18n="scenes.empty" hidden></p>
+        <div class="scene-library__grid" id="sceneLibrary" aria-live="polite"></div>
+
+        <nav class="page-pager" aria-label="Navegación entre secciones">
+          <a href="#videobook" class="pager-link pager-link--prev" data-nav="videobook">
+            <span class="pager-link__kicker">← <span data-i18n="pager.prevLabel">ANTERIOR</span></span>
+            <span class="pager-link__title" data-i18n="nav.videobook">Videobook</span>
           </a>
           <a href="#book" class="pager-link pager-link--next" data-nav="book">
             <span class="pager-link__kicker"><span data-i18n="pager.nextLabel">SIGUIENTE</span> →</span>
@@ -359,13 +246,13 @@
     </section>
 
     <!-- =================================================================
-         VIEW 02 — EDITORIAL PHOTO BOOK / LOOKBOOK
+         VIEW 03 — EDITORIAL PHOTO BOOK / LOOKBOOK
          ================================================================= -->
     <section class="page-view section section--book" id="book" data-view="book" aria-labelledby="bookTitle">
       <div class="container">
         <div class="section-header">
           <div class="section-header__left">
-            <span class="section-index" data-i18n="book.index">02 / BOOK FOTOGRÁFICO</span>
+            <span class="section-index" data-i18n="book.index">03 / BOOK FOTOGRÁFICO</span>
             <h2 class="section-title" id="bookTitle" data-i18n="book.title">Estudio &amp; Registro</h2>
           </div>
           <p class="section-subtitle" data-i18n="book.subtitle">
@@ -395,9 +282,9 @@
         </div>
 
         <nav class="page-pager" aria-label="Navegación entre secciones">
-          <a href="#videobook" class="pager-link pager-link--prev" data-nav="videobook">
+          <a href="#escenas" class="pager-link pager-link--prev" data-nav="escenas">
             <span class="pager-link__kicker">← <span data-i18n="pager.prevLabel">ANTERIOR</span></span>
-            <span class="pager-link__title" data-i18n="nav.videobook">Videobook</span>
+            <span class="pager-link__title" data-i18n="nav.scenes">Escenas</span>
           </a>
           <a href="#perfil" class="pager-link pager-link--next" data-nav="perfil">
             <span class="pager-link__kicker"><span data-i18n="pager.nextLabel">SIGUIENTE</span> →</span>
@@ -408,7 +295,7 @@
     </section>
 
     <!-- =================================================================
-         VIEW 03 — ACTOR PROFILE & CASTING SHEET
+         VIEW 04 — ACTOR PROFILE & CASTING SHEET
          ================================================================= -->
     <section class="page-view section section--profile" id="perfil" data-view="perfil" aria-labelledby="profileTitle">
       <div class="container">
@@ -422,7 +309,7 @@
                 height="2400"
                 loading="lazy"
               />
-              <span class="profile-portrait__stamp">PORTRAIT · 03</span>
+              <span class="profile-portrait__stamp">PORTRAIT · 04</span>
             </div>
             <blockquote class="profile-quote" id="profileQuote">
               «Buscar la verdad en el silencio, antes de que llegue la primera palabra.»
@@ -431,7 +318,7 @@
 
           <div class="profile-details">
             <div>
-              <span class="section-index" data-i18n="profile.index">03 / PERFIL ARTÍSTICO</span>
+              <span class="section-index" data-i18n="profile.index">04 / PERFIL ARTÍSTICO</span>
               <h2 class="section-title" id="profileTitle" data-i18n="profile.title">Presencia ante cámara y escena</h2>
             </div>
 
@@ -469,13 +356,13 @@
     </section>
 
     <!-- =================================================================
-         VIEW 04 — ACTING RÉSUMÉ
+         VIEW 05 — ACTING RÉSUMÉ
          ================================================================= -->
     <section class="page-view section section--credits" id="trayectoria" data-view="trayectoria" aria-labelledby="creditsTitle">
       <div class="container">
         <div class="section-header">
           <div class="section-header__left">
-            <span class="section-index" data-i18n="credits.index">04 / CURRÍCULUM</span>
+            <span class="section-index" data-i18n="credits.index">05 / CURRÍCULUM</span>
             <h2 class="section-title" id="creditsTitle" data-i18n="credits.title">Currículum artístico</h2>
           </div>
           <p class="section-subtitle" data-i18n="credits.subtitle">
@@ -532,12 +419,12 @@
     </section>
 
     <!-- =================================================================
-         VIEW 05 — CONTACT & REPRESENTATION
+         VIEW 06 — CONTACT & REPRESENTATION
          ================================================================= -->
     <section class="page-view section section--contact" id="contacto" data-view="contacto" aria-labelledby="contactTitle">
       <div class="container">
         <div class="contact-hero">
-          <span class="section-index" data-i18n="contact.index">05 / CONTACTO &amp; REPRESENTACIÓN</span>
+          <span class="section-index" data-i18n="contact.index">06 / CONTACTO &amp; REPRESENTACIÓN</span>
           <h2 class="contact-headline" id="contactTitle" data-i18n="contact.title">Hablemos del próximo proyecto</h2>
           <p class="contact-lead" data-i18n="contact.subtitle">
             Disponible en Barcelona y a nivel internacional para pruebas de casting, self-tapes en 24–48 h, cine independiente, ficción y teatro.
@@ -570,9 +457,8 @@
             <div class="info-card">
               <span class="micro-heading" data-i18n="contact.industryTitle">Material &amp; Enlaces</span>
               <div class="industry-links" id="industryLinks">
-                <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="ext-link" id="linkInstagram">Instagram <span>↗</span></a>
-                <a href="https://www.imdb.com/" target="_blank" rel="noopener noreferrer" class="ext-link" id="linkImdb">IMDb <span>↗</span></a>
-                <a href="https://vimeo.com/" target="_blank" rel="noopener noreferrer" class="ext-link" id="linkVimeo">Vimeo <span>↗</span></a>
+                <a href="https://www.instagram.com/lucas_carrasco78/" target="_blank" rel="noopener noreferrer" class="ext-link" id="linkInstagram">Instagram <span>↗</span></a>
+                <a href="https://www.youtube.com/@LucasCarrasco-Actor" target="_blank" rel="noopener noreferrer" class="ext-link" id="linkYoutube">YouTube <span>↗</span></a>
               </div>
               <a href="#trayectoria" data-nav="trayectoria" class="btn-inline-action btn-inline-action--subtle">
                 <span data-i18n="contact.downloadCv">Veure currículums</span>
@@ -645,7 +531,10 @@
         <span class="private-pill" data-i18n="footer.privateBadge">PORTFOLIO PRIVADO · PREVIEW</span>
       </div>
       <div class="footer-center">
-        <span class="mono-meta" id="footerCoords">41.3874° N · 2.1686° E · BARCELONA</span>
+        <nav class="footer-socials" aria-label="Redes sociales">
+          <a href="https://www.instagram.com/lucas_carrasco78/" id="footerInstagram" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+          <a href="https://www.youtube.com/@LucasCarrasco-Actor" id="footerYoutube" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
+        </nav>
       </div>
       <div class="footer-right">
         <span class="footer-copy">© <span id="footerYear">2026</span> Lucas Carrasco. <span data-i18n="footer.rights">Todos los derechos reservados.</span></span>
@@ -661,8 +550,8 @@
     <div class="cinema-modal__dialog">
       <div class="cinema-modal__bar">
         <div class="cinema-modal__info">
-          <span class="slate-badge">SHOWREEL</span>
-          <h3 id="cinemaModalTitle">Najwa y Lucas — Escena Dramática (03:33)</h3>
+          <span class="slate-badge" data-i18n="videobook.featuredTag">VIDEOBOOK ACTORAL</span>
+          <h3 id="cinemaModalTitle">Videobook · Lucas Carrasco</h3>
         </div>
         <button type="button" class="modal-close" data-close-modal="cinema" aria-label="Cerrar reproductor">
           <span>ESC</span>
@@ -672,15 +561,13 @@
         </button>
       </div>
       <div class="cinema-modal__stage">
-        <video
-          id="modalVideo"
-          controls
-          playsinline
-          preload="none"
-          poster="assets/media/video/videobook-poster.jpg"
-        >
-          <source src="assets/media/video/videobook-najwa-y-lucas.mp4" type="video/mp4" />
-        </video>
+        <iframe
+          id="modalYouTube"
+          title="Reproductor de YouTube"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
       </div>
     </div>
   </div>

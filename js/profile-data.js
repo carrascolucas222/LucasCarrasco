@@ -20,20 +20,19 @@ window.ACTOR_DATA = {
       es: "Barcelona · Disponibilidad nacional e internacional",
       en: "Barcelona, Spain · Available internationally"
     },
-    coordinates: "41.3874° N · 2.1686° E",
     socials: {
-      instagram: "https://instagram.com/", // Replace with real profile
-      imdb: "https://www.imdb.com/",       // Replace with IMDb page when live
-      vimeo: "https://vimeo.com/"          // Replace with Vimeo / YouTube reel link
+      instagram: "https://www.instagram.com/lucas_carrasco78/",
+      youtube: "https://www.youtube.com/@LucasCarrasco-Actor"
     }
   },
 
   i18n: {
     ca: {
-      pageTitle: "Lucas Carrasco — Actor · Cinema i Teatre",
+      pageTitle: "Lucas Carrasco — Actor",
       nav: {
         home: "Inici",
         videobook: "Videobook",
+        scenes: "Escenes",
         book: "Book",
         profile: "Perfil",
         credits: "Currículum",
@@ -45,10 +44,14 @@ window.ACTOR_DATA = {
         nextLabel: "SEGÜENT"
       },
       hero: {
-        eyebrow: "ACTOR · CINEMA I TEATRE · BARCELONA",
+        eyebrow: "ACTOR",
         tagline: "Presència continguda, veritat escènica i pols cinematogràfic. Nou talent resident a Barcelona disponible per a cinema, sèries i teatre.",
         ctaPrimary: "Veure Videobook",
-        ctaSecondary: "Explorar Book",
+        ctaSecondary: "Veure escenes",
+        slidePrev: "Foto anterior",
+        slideNext: "Foto següent",
+        pauseSlides: "Pausar fotos",
+        playSlides: "Reanudar fotos",
         metaDisciplineLabel: "DISCIPLINES",
         metaDisciplineValue: "Cinema · Teatre · Sèries",
         metaLanguagesLabel: "IDIOMES",
@@ -59,19 +62,23 @@ window.ACTOR_DATA = {
       },
       videobook: {
         index: "01 / VIDEOBOOK",
-        title: "Escenes & Showreel",
-        subtitle: "Material interpretatiu davant de càmera. Rodatge naturalista en pla íntim i ritme cinematogràfic.",
-        featuredTag: "ESCENA DESTACADA",
-        playLabel: "Reproduir escena",
-        durationLabel: "DURADA",
-        formatLabel: "FORMAT",
-        formatValue: "1080p · 25 fps · 16:9",
-        coStarLabel: "AMB",
-        playlistHeading: "ARXIU D'ESCENES",
-        openCinema: "Pantalla cinema"
+        title: "Videobook",
+        subtitle: "Una selecció destacada del treball interpretatiu de Lucas.",
+        featuredTag: "VIDEOBOOK ACTORAL",
+        featuredTitle: "Videobook · Lucas Carrasco",
+        formatValue: "YouTube · 16:9",
+        openCinema: "Pantalla completa"
+      },
+      scenes: {
+        index: "02 / ESCENES",
+        title: "Cinema i teatre",
+        subtitle: "Escenes individuals del treball de Lucas, ordenades per gènere.",
+        filters: { all: "Totes", film: "Cinema", theater: "Teatre" },
+        empty: "Encara no hi ha escenes de teatre publicades.",
+        play: "Reproduir escena"
       },
       book: {
-        index: "02 / BOOK FOTOGRÀFIC",
+        index: "03 / BOOK FOTOGRÀFIC",
         title: "Estudi & Registre",
         subtitle: "Selecció fotogràfica d'estudi orientada a direcció de càsting: primers plans, perfil i editorial de cos sencer.",
         filters: {
@@ -85,7 +92,7 @@ window.ACTOR_DATA = {
         printDossier: "Imprimir Dossier / Comp Card"
       },
       profile: {
-        index: "03 / PERFIL ARTÍSTIC",
+        index: "04 / PERFIL ARTÍSTIC",
         title: "Presència davant de càmera i escena",
         quote: "«Buscar la veritat en el silenci, abans que arribi la primera paraula.»",
         bioParagraphs: [
@@ -112,7 +119,7 @@ window.ACTOR_DATA = {
         ]
       },
       credits: {
-        index: "04 / CURRÍCULUM",
+        index: "05 / CURRÍCULUM",
         title: "Currículum artístic",
         subtitle: "Experiència en cinema i teatre, amb la formació artística de Lucas.",
         downloadsLabel: "Descarrega el currículum",
@@ -133,7 +140,7 @@ window.ACTOR_DATA = {
         watchBadge: "▶ VEURE ESCENA"
       },
       contact: {
-        index: "05 / CONTACTE & REPRESENTACIÓ",
+        index: "06 / CONTACTE & REPRESENTACIÓ",
         title: "Parlem del pròxim projecte",
         subtitle: "Disponible a Barcelona i a escala internacional per a proves de càsting, self-tapes en 24–48 h, cinema independent, ficció i teatre.",
         directTitle: "Contacte directe",
@@ -173,10 +180,11 @@ window.ACTOR_DATA = {
     },
 
     es: {
-      pageTitle: "Lucas Carrasco — Actor · Cine & Teatro",
+      pageTitle: "Lucas Carrasco — Actor",
       nav: {
         home: "Inicio",
         videobook: "Videobook",
+        scenes: "Escenas",
         book: "Book",
         profile: "Perfil",
         credits: "Currículum",
@@ -188,10 +196,14 @@ window.ACTOR_DATA = {
         nextLabel: "SIGUIENTE"
       },
       hero: {
-        eyebrow: "ACTOR · CINE & TEATRO · BARCELONA",
+        eyebrow: "ACTOR",
         tagline: "Presencia contenida, verdad escénica y pulso cinematográfico. Nuevo talento afincado en Barcelona disponible para largometrajes, series y teatro.",
         ctaPrimary: "Ver Videobook",
-        ctaSecondary: "Explorar Book",
+        ctaSecondary: "Ver escenas",
+        slidePrev: "Foto anterior",
+        slideNext: "Foto siguiente",
+        pauseSlides: "Pausar fotos",
+        playSlides: "Reanudar fotos",
         metaDisciplineLabel: "DISCIPLINAS",
         metaDisciplineValue: "Cine · Teatro · Series",
         metaLanguagesLabel: "IDIOMAS",
@@ -202,19 +214,23 @@ window.ACTOR_DATA = {
       },
       videobook: {
         index: "01 / VIDEOBOOK",
-        title: "Escenas & Showreel",
-        subtitle: "Material interpretativo ante cámara. Rodaje naturalista en plano íntimo y ritmo cinematográfico.",
-        featuredTag: "ESCENA DESTACADA",
-        playLabel: "Reproducir escena",
-        durationLabel: "DURACIÓN",
-        formatLabel: "FORMATO",
-        formatValue: "1080p · 25 fps · 16:9",
-        coStarLabel: "CON",
-        playlistHeading: "ARCHIVO DE ESCENAS",
-        openCinema: "Pantalla cine"
+        title: "Videobook",
+        subtitle: "Una selección destacada del trabajo interpretativo de Lucas.",
+        featuredTag: "VIDEOBOOK ACTORAL",
+        featuredTitle: "Videobook · Lucas Carrasco",
+        formatValue: "YouTube · 16:9",
+        openCinema: "Pantalla completa"
+      },
+      scenes: {
+        index: "02 / ESCENAS",
+        title: "Cine y teatro",
+        subtitle: "Escenas individuales del trabajo de Lucas, organizadas por género.",
+        filters: { all: "Todas", film: "Cine", theater: "Teatro" },
+        empty: "Todavía no hay escenas de teatro publicadas.",
+        play: "Reproducir escena"
       },
       book: {
-        index: "02 / BOOK FOTOGRÁFICO",
+        index: "03 / BOOK FOTOGRÁFICO",
         title: "Estudio & Registro",
         subtitle: "Selección fotográfica de estudio orientada a dirección de casting: primeros planos, perfil y editorial de cuerpo entero.",
         filters: {
@@ -228,7 +244,7 @@ window.ACTOR_DATA = {
         printDossier: "Imprimir Dossier / Comp Card"
       },
       profile: {
-        index: "03 / PERFIL ARTÍSTICO",
+        index: "04 / PERFIL ARTÍSTICO",
         title: "Presencia ante cámara y escena",
         quote: "«Buscar la verdad en el silencio, antes de que llegue la primera palabra.»",
         bioParagraphs: [
@@ -255,7 +271,7 @@ window.ACTOR_DATA = {
         ]
       },
       credits: {
-        index: "04 / CURRÍCULUM",
+        index: "05 / CURRÍCULUM",
         title: "Currículum artístico",
         subtitle: "Experiencia en cine y teatro, junto con la formación artística de Lucas.",
         downloadsLabel: "Descarga el currículum",
@@ -276,7 +292,7 @@ window.ACTOR_DATA = {
         watchBadge: "▶ VER ESCENA"
       },
       contact: {
-        index: "05 / CONTACTO & REPRESENTACIÓN",
+        index: "06 / CONTACTO & REPRESENTACIÓN",
         title: "Hablemos del próximo proyecto",
         subtitle: "Disponible en Barcelona y a nivel internacional para pruebas de casting, self-tapes en 24–48 h, cine independiente, ficción y teatro.",
         directTitle: "Contacto directo",
@@ -316,10 +332,11 @@ window.ACTOR_DATA = {
     },
 
     en: {
-      pageTitle: "Lucas Carrasco — Actor · Film & Theater",
+      pageTitle: "Lucas Carrasco — Actor",
       nav: {
         home: "Home",
         videobook: "Showreel",
+        scenes: "Scenes",
         book: "Lookbook",
         profile: "Profile",
         credits: "Résumé",
@@ -331,10 +348,14 @@ window.ACTOR_DATA = {
         nextLabel: "NEXT"
       },
       hero: {
-        eyebrow: "ACTOR · FILM & THEATER · BARCELONA",
+        eyebrow: "ACTOR",
         tagline: "Restrained presence, stage truth, and cinematic instinct. Barcelona-based emerging talent available for feature film, television, and theater.",
         ctaPrimary: "Watch Showreel",
-        ctaSecondary: "Explore Lookbook",
+        ctaSecondary: "View scenes",
+        slidePrev: "Previous photo",
+        slideNext: "Next photo",
+        pauseSlides: "Pause photos",
+        playSlides: "Play photos",
         metaDisciplineLabel: "DISCIPLINES",
         metaDisciplineValue: "Film · Theater · Series",
         metaLanguagesLabel: "LANGUAGES",
@@ -344,20 +365,24 @@ window.ACTOR_DATA = {
         indexHeading: "PORTFOLIO SECTIONS"
       },
       videobook: {
-        index: "01 / SHOWREEL & SCENES",
-        title: "On-Camera Work",
-        subtitle: "Naturalistic dramatic camera work filmed in intimate framing with European cinema pacing.",
-        featuredTag: "FEATURED SCENE",
-        playLabel: "Play scene",
-        durationLabel: "RUNTIME",
-        formatLabel: "FORMAT",
-        formatValue: "1080p · 25 fps · 16:9",
-        coStarLabel: "WITH",
-        playlistHeading: "SCENE ARCHIVE",
-        openCinema: "Cinema mode"
+        index: "01 / SHOWREEL",
+        title: "Acting Showreel",
+        subtitle: "A featured selection of Lucas's work on screen and stage.",
+        featuredTag: "ACTING SHOWREEL",
+        featuredTitle: "Acting Showreel · Lucas Carrasco",
+        formatValue: "YouTube · 16:9",
+        openCinema: "Full screen"
+      },
+      scenes: {
+        index: "02 / SCENES",
+        title: "Film & theater",
+        subtitle: "Individual scenes from Lucas's work, organized by genre.",
+        filters: { all: "All", film: "Film", theater: "Theater" },
+        empty: "There are no theater scenes published yet.",
+        play: "Play scene"
       },
       book: {
-        index: "02 / PHOTOGRAPHY BOOK",
+        index: "03 / PHOTOGRAPHY BOOK",
         title: "Studio & Range",
         subtitle: "Curated studio portraits for casting directors: dramatic close-ups, clean casting headshots, profile, and full-length editorial.",
         filters: {
@@ -371,7 +396,7 @@ window.ACTOR_DATA = {
         printDossier: "Print Casting Comp Card"
       },
       profile: {
-        index: "03 / ACTOR PROFILE",
+        index: "04 / ACTOR PROFILE",
         title: "Presence for screen and stage",
         quote: "“Finding truth in the silence, before the first line is even spoken.”",
         bioParagraphs: [
@@ -398,7 +423,7 @@ window.ACTOR_DATA = {
         ]
       },
       credits: {
-        index: "04 / ACTING RÉSUMÉ",
+        index: "05 / ACTING RÉSUMÉ",
         title: "Experience & Training",
         subtitle: "Film and theater experience, alongside Lucas's acting training.",
         downloadsLabel: "Download résumé",
@@ -419,7 +444,7 @@ window.ACTOR_DATA = {
         watchBadge: "▶ WATCH SCENE"
       },
       contact: {
-        index: "05 / CONTACT & REPRESENTATION",
+        index: "06 / CONTACT & REPRESENTATION",
         title: "Let’s discuss your next project",
         subtitle: "Based in Barcelona and available internationally for casting calls, 24–48h self-tapes, independent cinema, television drama, and theater.",
         directTitle: "Direct Contact",
@@ -459,81 +484,62 @@ window.ACTOR_DATA = {
     }
   },
 
+  featuredVideo: {
+    youtubeId: "L7ihBFGzTfM"
+  },
+
   scenes: [
     {
       id: "najwa-y-lucas",
       number: "01",
-      title: {
-        ca: "Najwa i Lucas",
-        es: "Najwa y Lucas",
-        en: "Najwa & Lucas"
-      },
+      type: "film",
+      youtubeId: "NEjjSbhPIzo",
+      title: { ca: "Najwa i Lucas", es: "Najwa y Lucas", en: "Najwa & Lucas" },
       category: {
-        ca: "Escena Dramàtica · Càmera",
-        es: "Escena Dramática · Cámara",
-        en: "Dramatic Scene · On-Camera"
-      },
-      description: {
-        ca: "Escena dialogada en pla íntim amb la Najwa. Treball d'escolta, tensió continguda i ritme naturalista.",
-        es: "Escena dialogada en plano íntimo junto a Najwa. Trabajo de escucha, tensión contenida y ritmo naturalista.",
-        en: "Intimate dramatic two-hander opposite Najwa. Focused on active listening, restrained tension, and naturalistic rhythm."
-      },
-      coStar: "Najwa",
-      year: "2026",
-      duration: "03:33",
-      videoSrc: "assets/media/video/videobook-najwa-y-lucas.mp4",
-      posterSrc: "assets/media/video/videobook-poster.jpg",
-      available: true
+        ca: "Escena dramàtica · Cinema",
+        es: "Escena dramática · Cine",
+        en: "Dramatic scene · Film"
+      }
     },
     {
-      id: "monologo-teatro",
+      id: "escena-cine-02",
       number: "02",
-      title: {
-        ca: "Monòleg Contemporani",
-        es: "Monólogo Contemporáneo",
-        en: "Contemporary Monologue"
-      },
-      category: {
-        ca: "Teatre · Pròxim rodatge",
-        es: "Teatro · Próximo rodaje",
-        en: "Theater · Upcoming"
-      },
-      description: {
-        ca: "Espai reservat per a escena teatral o monòleg dramàtic. Afegeix aquí el fitxer MP4 quan estigui muntat.",
-        es: "Espacio reservado para escena teatral o monólogo dramático. Añade aquí el archivo MP4 cuando esté montado.",
-        en: "Reserved slot for a stage excerpt or dramatic monologue. Drop in the MP4 asset once edited."
-      },
-      coStar: "Solo",
-      year: "2026",
-      duration: "—",
-      videoSrc: "",
-      posterSrc: "assets/media/photos/lucas-closeup-intense-md.jpg",
-      available: false
+      type: "film",
+      youtubeId: "QipNXvaawlQ",
+      title: { ca: "Escena de cinema 02", es: "Escena de cine 02", en: "Film scene 02" },
+      category: { ca: "Cinema", es: "Cine", en: "Film" }
     },
     {
-      id: "showreel-compilado",
+      id: "escena-cine-03",
       number: "03",
-      title: {
-        ca: "Showreel Complet 2026",
-        es: "Showreel Completo 2026",
-        en: "Full Showreel 2026"
-      },
-      category: {
-        ca: "Cinema & Ficció · En producció",
-        es: "Cine & Ficción · En producción",
-        en: "Film & Fiction · In Production"
-      },
-      description: {
-        ca: "Muntatge compacte de 90 segons reunint els pròxims projectes audiovisuals i registres de contrast.",
-        es: "Montaje compacto de 90 segundos reuniendo los próximos proyectos audiovisuales y registros de contraste.",
-        en: "Compact 90-second montage uniting upcoming screen projects and contrasting dramatic beats."
-      },
-      coStar: "Varis",
-      year: "2026",
-      duration: "—",
-      videoSrc: "",
-      posterSrc: "assets/media/photos/lucas-editorial-stool-md.jpg",
-      available: false
+      type: "film",
+      youtubeId: "wyPOl2sacQA",
+      title: { ca: "Escena de cinema 03", es: "Escena de cine 03", en: "Film scene 03" },
+      category: { ca: "Cinema", es: "Cine", en: "Film" }
+    },
+    {
+      id: "escena-cine-04",
+      number: "04",
+      type: "film",
+      youtubeId: "wZMAn1WBTPs",
+      title: { ca: "Escena de cinema 04", es: "Escena de cine 04", en: "Film scene 04" },
+      category: { ca: "Cinema", es: "Cine", en: "Film" }
+    },
+    {
+      id: "escena-cine-05",
+      number: "05",
+      type: "film",
+      youtubeId: "g8hDXwHl4xQ",
+      title: { ca: "Escena de cinema 05", es: "Escena de cine 05", en: "Film scene 05" },
+      category: { ca: "Cinema", es: "Cine", en: "Film" }
+    },
+    {
+      id: "monoleg-cine",
+      number: "06",
+      type: "film",
+      youtubeId: "miwvg683dUI",
+      title: { ca: "Monòleg de cinema", es: "Monólogo de cine", en: "Film monologue" },
+      category: { ca: "Monòleg · Cinema", es: "Monólogo · Cine", en: "Monologue · Film" }
     }
   ],
 
@@ -674,6 +680,7 @@ window.ACTOR_DATA = {
         en: "Showreel Scene · Narrative"
       },
       medium: { ca: "Audiovisual", es: "Audiovisual", en: "Screen" },
+      youtubeId: "NEjjSbhPIzo",
       highlight: true
     },
     {
