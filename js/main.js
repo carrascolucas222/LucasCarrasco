@@ -1,7 +1,9 @@
 /**
  * LUCAS CARRASCO — Portfolio Interactive Logic
- * Handles bilingual i18n (ES/EN), custom cinema video player, screening modal,
- * staggered editorial photo lookbook & lightbox, filterable credits, and contact actions.
+ * Handles separate multi-view page routing (#inicio, #videobook, #book, #perfil,
+ * #trayectoria, #contacto), trilingual i18n (CAT / ES / EN), dynamic age from
+ * DOB (22/12/2002), custom cinema video player, screening modal, photo lightbox,
+ * filterable credits, and contact actions.
  */
 
 (function () {
@@ -10,8 +12,13 @@
   const DATA = window.ACTOR_DATA;
   if (!DATA) return;
 
+  const VALID_VIEWS = ["inicio", "videobook", "book", "perfil", "trayectoria", "contacto"];
+  const VALID_LANGS = ["ca", "es", "en"];
+
+  const savedLang = localStorage.getItem("lc_lang");
   const state = {
-    lang: localStorage.getItem("lc_lang") || DATA.meta.defaultLang || "es",
+    lang: VALID_LANGS.includes(savedLang) ? savedLang : DATA.meta.defaultLang || "es",
+    activeView: "inicio",
     photoFilter: "all",
     creditFilter: "all",
     activeSceneIndex: 0,
@@ -20,7 +27,7 @@
   };
 
   /* ------------------------------------------------------------------------
-     DOM Helpers
+     DOM & Utility Helpers
      ------------------------------------------------------------------------ */
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -36,6 +43,28 @@
     return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
   }
 
+  /**
+   * Computes exact age dynamically from ISO date string (YYYY-MM-DD).
+   */
+  function computeAge(isoDate) {
+    const parts = String(isoDate || "").split("-").map(Number);
+    if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+    const [year, month, day] = parts;
+    const now = new Date();
+    let age = now.getFullYear() - year;
+    const mDiff = now.getMonth() + 1 - month;
+    if (mDiff < 0 || (mDiff === 0 && now.getDate() < day)) {
+      age -= 1;
+    }
+    return age;
+  }
+
+  function formatDobEuropean(isoDate) {
+    const parts = String(isoDate || "").split("-");
+    if (parts.length !== 3) return isoDate;
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+  }
+
   let toastTimer = null;
   function showToast(message) {
     const toast = $("#toast");
@@ -47,7 +76,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Opening Curtain & Scroll Reveals
+     Opening Curtain
      ------------------------------------------------------------------------ */
   function initCurtain() {
     const finish = () => {
@@ -58,69 +87,97 @@
       finish();
       return;
     }
-    setTimeout(finish, 480);
-  }
-
-  function initScrollReveal() {
-    const targets = $$(".reveal");
-    if (!("IntersectionObserver" in window)) {
-      targets.forEach((el) => el.classList.add("is-in"));
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-in");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-    targets.forEach((el) => observer.observe(el));
+    setTimeout(finish, 460);
   }
 
   /* ------------------------------------------------------------------------
-     Header Scroll State, Active Section & Mobile Menu
+     Multi-View Page Router (Separate Sections)
      ------------------------------------------------------------------------ */
-  function initNavigation() {
-    const header = $("#siteHeader");
-    const navLinks = $$(".site-nav .nav-link");
-    const sections = ["videobook", "book", "perfil", "trayectoria", "contacto"]
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
+  function normalizeView(raw) {
+    const clean = String(raw || "").replace(/^#/, "").trim().toLowerCase();
+    if (clean === "" || clean === "top" || clean === "home") return "inicio";
+    return VALID_VIEWS.includes(clean) ? clean : "inicio";
+  }
 
-    const onScroll = () => {
-      if (header) {
-        header.classList.toggle("is-scrolled", window.scrollY > 28);
-      }
-      const scrollPos = window.scrollY + 180;
-      let activeId = "";
-      sections.forEach((sec) => {
-        if (scrollPos >= sec.offsetTop) {
-          activeId = sec.id;
-        }
-      });
-      navLinks.forEach((link) => {
-        link.classList.toggle("is-active", link.getAttribute("href") === `#${activeId}`);
-      });
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
-    // Mobile Menu
+  function closeMobileMenu() {
     const toggle = $("#menuToggle");
     const menu = $("#mobileMenu");
-    const closeMenu = () => {
-      if (!toggle || !menu) return;
-      toggle.setAttribute("aria-expanded", "false");
-      menu.classList.remove("is-open");
-      menu.setAttribute("aria-hidden", "true");
-      document.body.classList.remove("menu-open");
-    };
+    if (!toggle || !menu) return;
+    toggle.setAttribute("aria-expanded", "false");
+    menu.classList.remove("is-open");
+    menu.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("menu-open");
+  }
 
+  function showView(viewName, options = {}) {
+    const { updateHash = true } = options;
+    const target = normalizeView(viewName);
+
+    // Pause inline videobook playback if navigating away from Videobook page
+    if (state.activeView === "videobook" && target !== "videobook") {
+      const mainVideo = $("#mainVideo");
+      if (mainVideo && !mainVideo.paused) {
+        mainVideo.pause();
+      }
+    }
+
+    state.activeView = target;
+
+    // Toggle active page-view
+    $$(".page-view").forEach((section) => {
+      const match = section.getAttribute("data-view") === target;
+      section.classList.toggle("is-active", match);
+      section.setAttribute("aria-hidden", String(!match));
+    });
+
+    // Update desktop & mobile active nav link highlights
+    $$("[data-nav]").forEach((link) => {
+      if (link.classList.contains("nav-link") || link.classList.contains("mobile-menu__link")) {
+        const isCurrent = link.getAttribute("data-nav") === target;
+        link.classList.toggle("is-active", isCurrent);
+        if (isCurrent) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      }
+    });
+
+    closeMobileMenu();
+
+    if (updateHash) {
+      const nextHash = `#${target}`;
+      if (window.location.hash !== nextHash) {
+        history.pushState({ view: target }, "", nextHash);
+      }
+    }
+
+    // Always start each separated page cleanly at the top
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  function initNavigation() {
+    // Delegate all [data-nav] clicks to view router
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest("[data-nav]");
+      if (!link) return;
+      e.preventDefault();
+      const view = link.getAttribute("data-nav");
+      showView(view, { updateHash: true });
+    });
+
+    // Support browser Back / Forward & direct hash links
+    window.addEventListener("hashchange", () => {
+      showView(window.location.hash, { updateHash: false });
+    });
+
+    window.addEventListener("popstate", () => {
+      showView(window.location.hash, { updateHash: false });
+    });
+
+    // Mobile Menu toggle
+    const toggle = $("#menuToggle");
+    const menu = $("#mobileMenu");
     if (toggle && menu) {
       toggle.addEventListener("click", () => {
         const isOpen = menu.classList.toggle("is-open");
@@ -128,11 +185,10 @@
         menu.setAttribute("aria-hidden", String(!isOpen));
         document.body.classList.toggle("menu-open", isOpen);
       });
-
-      $$(".mobile-menu__link", menu).forEach((link) => {
-        link.addEventListener("click", closeMenu);
-      });
     }
+
+    // Boot directly into requested hash view or default "inicio"
+    showView(window.location.hash || "inicio", { updateHash: false });
   }
 
   /* ------------------------------------------------------------------------
@@ -180,18 +236,15 @@
   }
 
   /* ------------------------------------------------------------------------
-     Bilingual Rendering (ES / EN)
+     Trilingual Rendering (CAT / ES / EN)
      ------------------------------------------------------------------------ */
   function applyLanguage(lang) {
-    state.lang = lang === "en" ? "en" : "es";
+    state.lang = VALID_LANGS.includes(lang) ? lang : "es";
     localStorage.setItem("lc_lang", state.lang);
     document.documentElement.lang = state.lang;
 
     const dict = DATA.i18n[state.lang];
-    document.title =
-      state.lang === "es"
-        ? "Lucas Carrasco — Actor · Cine & Teatro"
-        : "Lucas Carrasco — Actor · Film & Theater";
+    document.title = dict.pageTitle;
 
     // Update all static data-i18n labels
     $$("[data-i18n]").forEach((el) => {
@@ -202,7 +255,7 @@
       }
     });
 
-    // Update language buttons
+    // Update language buttons (header + mobile)
     $$(".lang-btn").forEach((btn) => {
       const active = btn.getAttribute("data-lang") === state.lang;
       btn.classList.toggle("is-active", active);
@@ -223,9 +276,11 @@
         .join("");
     }
 
-    // Update meta fields
+    // Update location & coordinates
     const locEl = $("#contactLocation");
     if (locEl) locEl.textContent = DATA.meta.location[state.lang];
+    const coordsEl = $("#footerCoords");
+    if (coordsEl) coordsEl.textContent = `${DATA.meta.coordinates} · BARCELONA`;
 
     renderActiveSceneMeta();
     renderScenePlaylist();
@@ -331,14 +386,8 @@
       }
     };
 
-    if (overlayBtn) {
-      overlayBtn.addEventListener("click", togglePlay);
-    }
-
-    if (playPauseBtn) {
-      playPauseBtn.addEventListener("click", togglePlay);
-    }
-
+    if (overlayBtn) overlayBtn.addEventListener("click", togglePlay);
+    if (playPauseBtn) playPauseBtn.addEventListener("click", togglePlay);
     video.addEventListener("click", togglePlay);
 
     video.addEventListener("play", () => {
@@ -445,7 +494,7 @@
       });
     }
 
-    // Cinema Modal Triggers
+    // Cinema Modal Triggers (Header "Ver Reel" & Screening Room "Pantalla cine")
     const cinemaModal = $("#cinemaModal");
     const modalVideo = $("#modalVideo");
 
@@ -470,7 +519,7 @@
       document.body.classList.remove("modal-open");
     };
 
-    ["#headerReelBtn", "#heroPlayBtn", "#openCinemaModalBtn"].forEach((sel) => {
+    ["#headerReelBtn", "#openCinemaModalBtn"].forEach((sel) => {
       const btn = $(sel);
       if (btn) btn.addEventListener("click", openCinemaModal);
     });
@@ -594,7 +643,6 @@
   }
 
   function initGalleryAndLightbox() {
-    // Filter pills
     $$("#photoFilters .filter-pill").forEach((pill) => {
       pill.addEventListener("click", () => {
         state.photoFilter = pill.getAttribute("data-filter");
@@ -613,7 +661,6 @@
     if (heroMain) heroMain.addEventListener("click", () => openLightbox(0, DATA.photos));
     if (heroInset) heroInset.addEventListener("click", () => openLightbox(1, DATA.photos));
 
-    // Lightbox controls
     const prev = $("#lightboxPrev");
     const next = $("#lightboxNext");
     if (prev) {
@@ -643,7 +690,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Profile, Specs & Skills
+     Profile, Dynamic Age (DOB 22/12/2002), Specs & Skills
      ------------------------------------------------------------------------ */
   function renderProfile() {
     const p = DATA.i18n[state.lang].profile;
@@ -656,8 +703,18 @@
     if (bioEl) {
       bioEl.innerHTML = p.bioParagraphs.map((para) => `<p>${para}</p>`).join("");
     }
+
+    const dynamicAge = computeAge(DATA.meta.birthDate);
+    const formattedDob = formatDobEuropean(DATA.meta.birthDate);
+    const ageSpec = {
+      label: p.ageLabel,
+      value: dynamicAge !== null ? `${dynamicAge} ${p.ageSuffix} (${formattedDob})` : formattedDob
+    };
+
+    const fullSpecs = [ageSpec, ...p.specs];
+
     if (specsEl) {
-      specsEl.innerHTML = p.specs
+      specsEl.innerHTML = fullSpecs
         .map(
           (item) => `
           <div class="spec-row">
@@ -688,7 +745,7 @@
         ? DATA.credits
         : DATA.credits.filter((c) => c.category === state.creditFilter);
 
-    const watchBadgeText = lang === "es" ? "▶ VER ESCENA" : "▶ WATCH SCENE";
+    const watchBadgeText = DATA.i18n[lang].credits.watchBadge;
 
     rowsEl.innerHTML = filtered
       .map((item) => {
@@ -757,7 +814,6 @@
       mobileEmail.href = `mailto:${email}`;
     }
 
-    // Social links
     const ig = $("#linkInstagram");
     const imdb = $("#linkImdb");
     const vimeo = $("#linkVimeo");
@@ -765,7 +821,6 @@
     if (imdb) imdb.href = DATA.meta.socials.imdb;
     if (vimeo) vimeo.href = DATA.meta.socials.vimeo;
 
-    // Copy email
     if (copyBtn) {
       copyBtn.addEventListener("click", async () => {
         try {
@@ -787,13 +842,11 @@
       });
     }
 
-    // Print Casting Dossier / Comp Card
     ["#printDossierBtn", "#contactDossierBtn"].forEach((sel) => {
       const btn = $(sel);
       if (btn) btn.addEventListener("click", () => window.print());
     });
 
-    // Inquiry form -> opens clean pre-filled email client draft & shows feedback
     if (form) {
       form.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -801,13 +854,10 @@
         const sender = ($("#inqEmail")?.value || "").trim();
         const type = $("#inqType")?.value || "";
         const message = ($("#inqMessage")?.value || "").trim();
+        const dict = DATA.i18n[state.lang].contact;
 
         if (!name || !sender || !message) {
-          const warn =
-            state.lang === "es"
-              ? "Por favor, completa nombre, correo y detalles del proyecto."
-              : "Please complete your name, email, and project details.";
-          if (feedback) feedback.textContent = warn;
+          if (feedback) feedback.textContent = dict.formWarn;
           return;
         }
 
@@ -817,9 +867,9 @@
         );
 
         if (feedback) {
-          feedback.textContent = `${DATA.i18n[state.lang].contact.formSuccess} ${email}`;
+          feedback.textContent = `${dict.formSuccess} ${email}`;
         }
-        showToast(state.lang === "es" ? "Borrador de correo listo" : "Email draft ready");
+        showToast(dict.draftReady);
         window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
       });
     }
@@ -829,7 +879,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Language Switcher Bindings
+     Language Switcher Bindings (CAT / ES / EN)
      ------------------------------------------------------------------------ */
   function initLanguageSwitcher() {
     $$(".lang-btn").forEach((btn) => {
@@ -853,7 +903,6 @@
     initCreditsFilters();
     initContact();
     applyLanguage(state.lang);
-    initScrollReveal();
   }
 
   if (document.readyState === "loading") {

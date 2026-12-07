@@ -15,8 +15,8 @@ LucasCarrasco/
 ├── css/
 │   └── styles.css                       # Sistema de diseño editorial + hoja de impresión (Comp Card)
 ├── js/
-│   ├── profile-data.js                  # ARCHIVO CENTRAL DE EDICIÓN (bio, ficha, CV, escenas, contacto, ES/EN)
-│   └── main.js                          # Reproductor cinema, modal showreel, lightbox HD, filtros e idioma
+│   ├── profile-data.js                  # ARCHIVO CENTRAL DE EDICIÓN (bio, DOB 22/12/2002, Barcelona, CV, escenas, CAT/ES/EN)
+│   └── main.js                          # Enrutador por páginas separadas, reproductor cinema, lightbox HD e idioma (CAT/ES/EN)
 └── assets/
     └── media/
         ├── photos/                      # 6 retratos de estudio corregidos de EXIF y optimizados para web
@@ -27,7 +27,7 @@ LucasCarrasco/
 
 ## Cómo personalizar los datos de Lucas
 
-Todos los textos, ficha técnica, créditos, formación, escenas y enlaces están centralizados en **[`js/profile-data.js`](js/profile-data.js)** (en español e inglés):
+Todos los textos, ficha técnica, créditos, formación, escenas y enlaces están centralizados en **[`js/profile-data.js`](js/profile-data.js)** (en catalán, español e inglés):
 
 1. **Contacto y redes (`meta`)**: sustituye `email`, `phone`, `location`, `instagram`, `imdb` y `vimeo`.
 2. **Biografía y ficha técnica (`i18n.es.profile` / `i18n.en.profile`)**: ajusta estatura, edad actoral, idiomas, habilidades y biografía.

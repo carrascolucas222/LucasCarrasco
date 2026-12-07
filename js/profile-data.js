@@ -3,7 +3,7 @@
  * ---------------------------------------------------------------------------
  * Edit this file to update Lucas's biography, physical specs, credits,
  * training, representation, social profiles, videobook scenes, and gallery.
- * Supports both Spanish (es) and English (en) seamlessly.
+ * Supports Catalan (ca), Spanish (es), and English (en) seamlessly.
  */
 
 window.ACTOR_DATA = {
@@ -11,14 +11,16 @@ window.ACTOR_DATA = {
     name: "Lucas Carrasco",
     firstName: "Lucas",
     lastName: "Carrasco",
+    birthDate: "2002-12-22", // DD/MM/YYYY: 22/12/2002 — age computed dynamically
     defaultLang: "es",
     email: "contacto@lucascarrasco.com", // Replace with Lucas's real email
     phone: "+34 600 000 000",           // Replace with Lucas's or agent's phone
     location: {
-      es: "Madrid, España · Disponibilidad internacional",
-      en: "Madrid, Spain · Available internationally"
+      ca: "Barcelona · Disponibilitat nacional i internacional",
+      es: "Barcelona · Disponibilidad nacional e internacional",
+      en: "Barcelona, Spain · Available internationally"
     },
-    coordinates: "40.4168° N · 3.7038° W",
+    coordinates: "41.3874° N · 2.1686° E",
     socials: {
       instagram: "https://instagram.com/", // Replace with real profile
       imdb: "https://www.imdb.com/",       // Replace with IMDb page when live
@@ -27,8 +29,151 @@ window.ACTOR_DATA = {
   },
 
   i18n: {
-    es: {
+    ca: {
+      pageTitle: "Lucas Carrasco — Actor · Cinema i Teatre",
       nav: {
+        home: "Inici",
+        videobook: "Videobook",
+        book: "Book",
+        profile: "Perfil",
+        credits: "Trajectòria",
+        contact: "Contacte",
+        watchReel: "Veure Reel"
+      },
+      pager: {
+        prevLabel: "ANTERIOR",
+        nextLabel: "SEGÜENT"
+      },
+      hero: {
+        eyebrow: "ACTOR · CINEMA I TEATRE · BARCELONA",
+        tagline: "Presència continguda, veritat escènica i pols cinematogràfic. Nou talent resident a Barcelona disponible per a cinema, sèries i teatre.",
+        ctaPrimary: "Veure Videobook",
+        ctaSecondary: "Explorar Book",
+        metaDisciplineLabel: "DISCIPLINES",
+        metaDisciplineValue: "Cinema · Teatre · Sèries",
+        metaLanguagesLabel: "IDIOMES",
+        metaLanguagesValue: "Català · Castellà · Anglès",
+        metaResidenceLabel: "RESIDÈNCIA",
+        metaResidenceValue: "Barcelona · Internacional",
+        indexHeading: "SECCIONS DEL PORTFOLIO"
+      },
+      videobook: {
+        index: "01 / VIDEOBOOK",
+        title: "Escenes & Showreel",
+        subtitle: "Material interpretatiu davant de càmera. Rodatge naturalista en pla íntim i ritme cinematogràfic.",
+        featuredTag: "ESCENA DESTACADA",
+        playLabel: "Reproduir escena",
+        durationLabel: "DURADA",
+        formatLabel: "FORMAT",
+        formatValue: "1080p · 25 fps · 16:9",
+        coStarLabel: "AMB",
+        playlistHeading: "ARXIU D'ESCENES",
+        openCinema: "Pantalla cinema"
+      },
+      book: {
+        index: "02 / BOOK FOTOGRÀFIC",
+        title: "Estudi & Registre",
+        subtitle: "Selecció fotogràfica d'estudi orientada a direcció de càsting: primers plans, perfil i editorial de cos sencer.",
+        filters: {
+          all: "Totes",
+          closeup: "Primer pla",
+          editorial: "Editorial",
+          casting: "Càsting"
+        },
+        viewAction: "Ampliar",
+        downloadPhoto: "Descarregar foto HD",
+        printDossier: "Imprimir Dossier / Comp Card"
+      },
+      profile: {
+        index: "03 / PERFIL ARTÍSTIC",
+        title: "Presència davant de càmera i escena",
+        quote: "«Buscar la veritat en el silenci, abans que arribi la primera paraula.»",
+        bioParagraphs: [
+          "Lucas Carrasco és un actor emergent establert a Barcelona i format en interpretació per a teatre i càmera. El seu treball combina una mirada introspectiva i vulnerable amb una gran precisió física, transitant amb naturalitat entre el drama contemporani, el cinema d'autor i l'escena teatral.",
+          "En aquesta etapa inicial de la seva trajectòria professional, col·labora amb joves cineastes, companyies teatrals i laboratoris de creació escènica, construint un registre honest i versàtil en català, castellà i anglès."
+        ],
+        specsTitle: "FITXA TÈCNICA",
+        skillsTitle: "HABILITATS & REGISTRES",
+        ageLabel: "Edat",
+        ageSuffix: "anys",
+        specs: [
+          { label: "Estatura", value: "1,78 m" },
+          { label: "Ulls", value: "Castany fosc" },
+          { label: "Cabell", value: "Castany" },
+          { label: "Idiomes", value: "Català (Natiu) · Castellà (Natiu) · Anglès (Fluid)" },
+          { label: "Residència", value: "Barcelona · Disponibilitat nacional i internacional" }
+        ],
+        skills: [
+          "Interpretació davant de càmera",
+          "Teatre contemporani",
+          "Teatre clàssic",
+          "Drama naturalista",
+          "Expressió corporal",
+          "Veu i dicció",
+          "Improvisació escènica",
+          "Combat escènic bàsic"
+        ]
+      },
+      credits: {
+        index: "04 / TRAJECTÒRIA & FORMACIÓ",
+        title: "Crèdits seleccionats",
+        subtitle: "Produccions audiovisuals, muntatges escènics i formació actoral. Plantilla preparada per actualitzar amb cada nova estrena.",
+        filters: {
+          all: "Tot",
+          film: "Cinema & Audiovisual",
+          theater: "Teatre",
+          training: "Formació"
+        },
+        colYear: "ANY",
+        colProject: "PROJECTE / PROGRAMA",
+        colRole: "ROL / ESPECIALITAT",
+        colDirector: "DIRECCIÓ / CENTRE",
+        colCategory: "MITJÀ",
+        watchBadge: "▶ VEURE ESCENA"
+      },
+      contact: {
+        index: "05 / CONTACTE & REPRESENTACIÓ",
+        title: "Parlem del pròxim projecte",
+        subtitle: "Disponible a Barcelona i a escala internacional per a proves de càsting, self-tapes en 24–48 h, cinema independent, ficció i teatre.",
+        directTitle: "Contacte directe",
+        copyEmail: "Copiar email",
+        copiedEmail: "Email copiat",
+        repTitle: "Representació",
+        repStatus: "Contractació directa · Obert a representació",
+        repNote: "Actualment gestionant proves i contractacions de manera directa. Si representes una agència o direcció de càsting, sol·licita el dossier complet.",
+        industryTitle: "Material & Enllaços",
+        dossierBtn: "Descarregar / Imprimir Fitxa CV",
+        formTitle: "Sol·licitud de càsting o contacte",
+        fieldName: "Nom / Productora",
+        fieldNamePh: "Ex. Direcció de Càsting / Productora",
+        fieldEmail: "Correu electrònic",
+        fieldEmailPh: "nom@productora.com",
+        fieldType: "Tipus de projecte",
+        fieldTypes: [
+          "Llargmetratge / Cinema",
+          "Curtmetratge",
+          "Sèrie / Televisió",
+          "Teatre / Escena",
+          "Representació / Agència",
+          "Altres"
+        ],
+        fieldMessage: "Detalls del projecte o convocatòria",
+        fieldMessagePh: "Dates estimades, personatge, ciutat o sol·licitud de self-tape...",
+        submitBtn: "Preparar correu de contacte",
+        formSuccess: "S'ha preparat el missatge. També pots escriure directament a",
+        formWarn: "Si us plau, completa el nom, el correu i els detalls del projecte.",
+        draftReady: "Esborrany de correu preparat"
+      },
+      footer: {
+        privateBadge: "PORTFOLIO PRIVAT · PREVIEW",
+        rights: "Tots els drets reservats."
+      }
+    },
+
+    es: {
+      pageTitle: "Lucas Carrasco — Actor · Cine & Teatro",
+      nav: {
+        home: "Inicio",
         videobook: "Videobook",
         book: "Book",
         profile: "Perfil",
@@ -36,18 +181,22 @@ window.ACTOR_DATA = {
         contact: "Contacto",
         watchReel: "Ver Reel"
       },
+      pager: {
+        prevLabel: "ANTERIOR",
+        nextLabel: "SIGUIENTE"
+      },
       hero: {
-        eyebrow: "ACTOR · CINE & TEATRO",
-        tagline: "Presencia contenida, verdad escénica y pulso cinematográfico. Nuevo talento disponible para largometrajes, series y teatro.",
+        eyebrow: "ACTOR · CINE & TEATRO · BARCELONA",
+        tagline: "Presencia contenida, verdad escénica y pulso cinematográfico. Nuevo talento afincado en Barcelona disponible para largometrajes, series y teatro.",
         ctaPrimary: "Ver Videobook",
         ctaSecondary: "Explorar Book",
         metaDisciplineLabel: "DISCIPLINAS",
         metaDisciplineValue: "Cine · Teatro · Series",
         metaLanguagesLabel: "IDIOMAS",
-        metaLanguagesValue: "Español · Inglés",
-        metaStatusLabel: "REPRESENTACIÓN",
-        metaStatusValue: "Abierto a casting & agencia",
-        scrollHint: "DESLIZAR"
+        metaLanguagesValue: "Catalán · Español · Inglés",
+        metaResidenceLabel: "RESIDENCIA",
+        metaResidenceValue: "Barcelona · Internacional",
+        indexHeading: "SECCIONES DEL PORTFOLIO"
       },
       videobook: {
         index: "01 / VIDEOBOOK",
@@ -81,18 +230,19 @@ window.ACTOR_DATA = {
         title: "Presencia ante cámara y escena",
         quote: "«Buscar la verdad en el silencio, antes de que llegue la primera palabra.»",
         bioParagraphs: [
-          "Lucas Carrasco es un actor emergente formado en interpretación para teatro y cámara. Su trabajo combina una mirada introspectiva y vulnerable con una gran precisión física, transitando con naturalidad entre el drama contemporáneo, el cine de autor y la escena teatral.",
-          "En esta etapa inicial de su trayectoria profesional, colabora con jóvenes cineastas, compañías teatrales y laboratorios de creación escénica, construyendo un registro honesto y versátil adaptable tanto a producciones independientes como a ficción televisiva."
+          "Lucas Carrasco es un actor emergente afincado en Barcelona, formado en interpretación para teatro y cámara. Su trabajo combina una mirada introspectiva y vulnerable con una gran precisión física, transitando con naturalidad entre el drama contemporáneo, el cine de autor y la escena teatral.",
+          "En esta etapa inicial de su trayectoria profesional, colabora con jóvenes cineastas, compañías teatrales y laboratorios de creación escénica, construyendo un registro honesto y versátil en catalán, español e inglés."
         ],
         specsTitle: "FICHA TÉCNICA",
         skillsTitle: "HABILIDADES & REGISTROS",
+        ageLabel: "Edad",
+        ageSuffix: "años",
         specs: [
-          { label: "Edad actoral", value: "18 – 25 años" },
           { label: "Estatura", value: "1,78 m" },
           { label: "Ojos", value: "Castaño oscuro" },
           { label: "Cabello", value: "Castaño" },
-          { label: "Idiomas", value: "Español (Nativo) · Inglés (Fluido)" },
-          { label: "Residencia", value: "Madrid · Disponibilidad nacional e internacional" }
+          { label: "Idiomas", value: "Catalán (Nativo) · Español (Nativo) · Inglés (Fluido)" },
+          { label: "Residencia", value: "Barcelona · Disponibilidad nacional e internacional" }
         ],
         skills: [
           "Interpretación ante cámara",
@@ -119,12 +269,13 @@ window.ACTOR_DATA = {
         colProject: "PROYECTO / PROGRAMA",
         colRole: "ROL / ESPECIALIDAD",
         colDirector: "DIRECCIÓN / CENTRO",
-        colCategory: "MEDIO"
+        colCategory: "MEDIO",
+        watchBadge: "▶ VER ESCENA"
       },
       contact: {
         index: "05 / CONTACTO & REPRESENTACIÓN",
         title: "Hablemos del próximo proyecto",
-        subtitle: "Disponible para pruebas de casting, self-tapes en 24–48 h, proyectos de cine independiente, ficción y teatro.",
+        subtitle: "Disponible en Barcelona y a nivel internacional para pruebas de casting, self-tapes en 24–48 h, cine independiente, ficción y teatro.",
         directTitle: "Contacto directo",
         copyEmail: "Copiar email",
         copiedEmail: "Email copiado",
@@ -150,7 +301,9 @@ window.ACTOR_DATA = {
         fieldMessage: "Detalles del proyecto o convocatoria",
         fieldMessagePh: "Fechas estimadas, personaje, ciudad o solicitud de self-tape...",
         submitBtn: "Preparar correo de contacto",
-        formSuccess: "Se ha preparado el mensaje. También puedes escribir directamente a"
+        formSuccess: "Se ha preparado el mensaje. También puedes escribir directamente a",
+        formWarn: "Por favor, completa nombre, correo y detalles del proyecto.",
+        draftReady: "Borrador de correo listo"
       },
       footer: {
         privateBadge: "PORTFOLIO PRIVADO · PREVIEW",
@@ -159,7 +312,9 @@ window.ACTOR_DATA = {
     },
 
     en: {
+      pageTitle: "Lucas Carrasco — Actor · Film & Theater",
       nav: {
+        home: "Home",
         videobook: "Showreel",
         book: "Lookbook",
         profile: "Profile",
@@ -167,18 +322,22 @@ window.ACTOR_DATA = {
         contact: "Contact",
         watchReel: "Watch Reel"
       },
+      pager: {
+        prevLabel: "PREVIOUS",
+        nextLabel: "NEXT"
+      },
       hero: {
-        eyebrow: "ACTOR · FILM & THEATER",
-        tagline: "Restrained presence, stage truth, and cinematic instinct. Emerging talent available for feature film, television, and theater.",
+        eyebrow: "ACTOR · FILM & THEATER · BARCELONA",
+        tagline: "Restrained presence, stage truth, and cinematic instinct. Barcelona-based emerging talent available for feature film, television, and theater.",
         ctaPrimary: "Watch Showreel",
         ctaSecondary: "Explore Lookbook",
         metaDisciplineLabel: "DISCIPLINES",
         metaDisciplineValue: "Film · Theater · Series",
         metaLanguagesLabel: "LANGUAGES",
-        metaLanguagesValue: "Spanish · English",
-        metaStatusLabel: "REPRESENTATION",
-        metaStatusValue: "Open to casting & agency",
-        scrollHint: "SCROLL"
+        metaLanguagesValue: "Catalan · Spanish · English",
+        metaResidenceLabel: "BASE",
+        metaResidenceValue: "Barcelona · International",
+        indexHeading: "PORTFOLIO SECTIONS"
       },
       videobook: {
         index: "01 / SHOWREEL & SCENES",
@@ -212,18 +371,19 @@ window.ACTOR_DATA = {
         title: "Presence for screen and stage",
         quote: "“Finding truth in the silence, before the first line is even spoken.”",
         bioParagraphs: [
-          "Lucas Carrasco is an emerging actor trained for both screen and stage. His work combines quiet emotional vulnerability with grounded physical precision, moving naturally between contemporary drama, arthouse cinema, and live theater.",
-          "At the opening chapter of his career, he collaborates with emerging filmmakers, stage directors, and acting studios—building an honest, versatile screen presence ready for independent film, television drama, and theatrical productions."
+          "Lucas Carrasco is a Barcelona-based emerging actor trained for both screen and stage. His work combines quiet emotional vulnerability with grounded physical precision, moving naturally between contemporary drama, arthouse cinema, and live theater.",
+          "At the opening chapter of his career, he collaborates with emerging filmmakers, stage directors, and acting studios—building an honest, versatile screen presence across Catalan, Spanish, and English productions."
         ],
         specsTitle: "CASTING SPECS",
         skillsTitle: "SKILLS & RANGE",
+        ageLabel: "Age",
+        ageSuffix: "years old",
         specs: [
-          { label: "Playing Age", value: "18 – 25" },
           { label: "Height", value: "178 cm / 5'10\"" },
           { label: "Eyes", value: "Dark Brown" },
           { label: "Hair", value: "Brown" },
-          { label: "Languages", value: "Spanish (Native) · English (Fluent)" },
-          { label: "Base", value: "Madrid · National & International travel" }
+          { label: "Languages", value: "Catalan (Native) · Spanish (Native) · English (Fluent)" },
+          { label: "Residence", value: "Barcelona · National & International travel" }
         ],
         skills: [
           "Screen Acting",
@@ -250,12 +410,13 @@ window.ACTOR_DATA = {
         colProject: "PROJECT / PROGRAM",
         colRole: "ROLE / FOCUS",
         colDirector: "DIRECTOR / SCHOOL",
-        colCategory: "MEDIUM"
+        colCategory: "MEDIUM",
+        watchBadge: "▶ WATCH SCENE"
       },
       contact: {
         index: "05 / CONTACT & REPRESENTATION",
         title: "Let’s discuss your next project",
-        subtitle: "Available for casting calls, 24–48h self-tapes, independent cinema, television drama, and stage productions.",
+        subtitle: "Based in Barcelona and available internationally for casting calls, 24–48h self-tapes, independent cinema, television drama, and theater.",
         directTitle: "Direct Contact",
         copyEmail: "Copy email",
         copiedEmail: "Email copied",
@@ -281,7 +442,9 @@ window.ACTOR_DATA = {
         fieldMessage: "Project details or audition brief",
         fieldMessagePh: "Estimated dates, character brief, location, or self-tape request...",
         submitBtn: "Compose Inquiry Email",
-        formSuccess: "Email draft ready. You can also reach Lucas directly at"
+        formSuccess: "Email draft ready. You can also reach Lucas directly at",
+        formWarn: "Please complete your name, email, and project details.",
+        draftReady: "Email draft ready"
       },
       footer: {
         privateBadge: "PRIVATE PORTFOLIO · PREVIEW",
@@ -295,14 +458,17 @@ window.ACTOR_DATA = {
       id: "najwa-y-lucas",
       number: "01",
       title: {
+        ca: "Najwa i Lucas",
         es: "Najwa y Lucas",
         en: "Najwa & Lucas"
       },
       category: {
+        ca: "Escena Dramàtica · Càmera",
         es: "Escena Dramática · Cámara",
         en: "Dramatic Scene · On-Camera"
       },
       description: {
+        ca: "Escena dialogada en pla íntim amb la Najwa. Treball d'escolta, tensió continguda i ritme naturalista.",
         es: "Escena dialogada en plano íntimo junto a Najwa. Trabajo de escucha, tensión contenida y ritmo naturalista.",
         en: "Intimate dramatic two-hander opposite Najwa. Focused on active listening, restrained tension, and naturalistic rhythm."
       },
@@ -317,14 +483,17 @@ window.ACTOR_DATA = {
       id: "monologo-teatro",
       number: "02",
       title: {
+        ca: "Monòleg Contemporani",
         es: "Monólogo Contemporáneo",
         en: "Contemporary Monologue"
       },
       category: {
+        ca: "Teatre · Pròxim rodatge",
         es: "Teatro · Próximo rodaje",
         en: "Theater · Upcoming"
       },
       description: {
+        ca: "Espai reservat per a escena teatral o monòleg dramàtic. Afegeix aquí el fitxer MP4 quan estigui muntat.",
         es: "Espacio reservado para escena teatral o monólogo dramático. Añade aquí el archivo MP4 cuando esté montado.",
         en: "Reserved slot for a stage excerpt or dramatic monologue. Drop in the MP4 asset once edited."
       },
@@ -339,18 +508,21 @@ window.ACTOR_DATA = {
       id: "showreel-compilado",
       number: "03",
       title: {
+        ca: "Showreel Complet 2026",
         es: "Showreel Completo 2026",
         en: "Full Showreel 2026"
       },
       category: {
+        ca: "Cinema & Ficció · En producció",
         es: "Cine & Ficción · En producción",
         en: "Film & Fiction · In Production"
       },
       description: {
+        ca: "Muntatge compacte de 90 segons reunint els pròxims projectes audiovisuals i registres de contrast.",
         es: "Montaje compacto de 90 segundos reuniendo los próximos proyectos audiovisuales y registros de contraste.",
         en: "Compact 90-second montage uniting upcoming screen projects and contrasting dramatic beats."
       },
-      coStar: "Varios",
+      coStar: "Varis",
       year: "2026",
       duration: "—",
       videoSrc: "",
@@ -364,13 +536,17 @@ window.ACTOR_DATA = {
       id: "editorial-stool",
       index: "01",
       category: "editorial",
-      layout: "tall",
       full: "assets/media/photos/lucas-editorial-stool.jpg",
       thumb: "assets/media/photos/lucas-editorial-stool-md.jpg",
-      title: { es: "Estudio · Cuerpo Entero", en: "Studio · Full Length" },
-      tag: { es: "Editorial", en: "Editorial" },
+      title: {
+        ca: "Estudi · Cos Sencer",
+        es: "Estudio · Cuerpo Entero",
+        en: "Studio · Full Length"
+      },
+      tag: { ca: "Editorial", es: "Editorial", en: "Editorial" },
       specs: "4000 × 6000 · Color",
       alt: {
+        ca: "Lucas Carrasco assegut en un tamboret d'estudi amb jaqueta de cuir negra i llum lateral dramàtica",
         es: "Lucas Carrasco sentado en taburete de estudio con chaqueta de cuero negra y luz lateral dramática",
         en: "Lucas Carrasco seated on a studio stool in black leather jacket under dramatic diagonal lighting"
       }
@@ -379,13 +555,17 @@ window.ACTOR_DATA = {
       id: "closeup-intense",
       index: "02",
       category: "closeup",
-      layout: "featured",
       full: "assets/media/photos/lucas-closeup-intense.jpg",
       thumb: "assets/media/photos/lucas-closeup-intense-md.jpg",
-      title: { es: "Primer Plano · Intensidad", en: "Close-Up · Dramatic Gaze" },
-      tag: { es: "Primer plano", en: "Close-Up" },
+      title: {
+        ca: "Primer Pla · Intensitat",
+        es: "Primer Plano · Intensidad",
+        en: "Close-Up · Dramatic Gaze"
+      },
+      tag: { ca: "Primer pla", es: "Primer plano", en: "Close-Up" },
       specs: "4000 × 6000 · Color",
       alt: {
+        ca: "Primer pla cinematogràfic de Lucas Carrasco mirant a càmera amb il·luminació suau lateral",
         es: "Primer plano cinematográfico de Lucas Carrasco mirando a cámara con iluminación suave lateral",
         en: "Cinematic tight close-up portrait of Lucas Carrasco with soft side-key lighting"
       }
@@ -394,13 +574,17 @@ window.ACTOR_DATA = {
       id: "portrait-studio",
       index: "03",
       category: "editorial",
-      layout: "standard",
       full: "assets/media/photos/lucas-portrait-studio.jpg",
       thumb: "assets/media/photos/lucas-portrait-studio-md.jpg",
-      title: { es: "Retrato de Estudio · Negro", en: "Studio Portrait · Noir" },
-      tag: { es: "Editorial", en: "Editorial" },
+      title: {
+        ca: "Retrat d'Estudi · Negre",
+        es: "Retrato de Estudio · Negro",
+        en: "Studio Portrait · Noir"
+      },
+      tag: { ca: "Editorial", es: "Editorial", en: "Editorial" },
       specs: "4000 × 6000 · Color",
       alt: {
+        ca: "Retrat de pla mitjà de Lucas Carrasco amb samarreta negra i gest expressiu",
         es: "Retrato de medio plano de Lucas Carrasco con camiseta negra y gesto expresivo",
         en: "Medium studio portrait of Lucas Carrasco in black tee with sculptural hand gesture"
       }
@@ -409,13 +593,17 @@ window.ACTOR_DATA = {
       id: "mid-portrait",
       index: "04",
       category: "closeup",
-      layout: "standard",
       full: "assets/media/photos/lucas-mid-portrait.jpg",
       thumb: "assets/media/photos/lucas-mid-portrait-md.jpg",
-      title: { es: "Mirada Directa · Cámara", en: "Direct Gaze · Screen Test" },
-      tag: { es: "Primer plano", en: "Close-Up" },
+      title: {
+        ca: "Mirada Directa · Càmera",
+        es: "Mirada Directa · Cámara",
+        en: "Direct Gaze · Screen Test"
+      },
+      tag: { ca: "Primer pla", es: "Primer plano", en: "Close-Up" },
       specs: "4000 × 6000 · Color",
       alt: {
+        ca: "Pla mitjà curt de Lucas Carrasco amb samarreta negra sense mànigues sobre fons neutre",
         es: "Plano medio corto de Lucas Carrasco con camiseta negra sin mangas sobre fondo neutro",
         en: "Medium close-up of Lucas Carrasco in black tank against a neutral studio backdrop"
       }
@@ -424,13 +612,17 @@ window.ACTOR_DATA = {
       id: "profile",
       index: "05",
       category: "casting",
-      layout: "standard",
       full: "assets/media/photos/lucas-profile.jpg",
       thumb: "assets/media/photos/lucas-profile-md.jpg",
-      title: { es: "Estudio de Perfil", en: "Side Profile Study" },
-      tag: { es: "Casting", en: "Casting" },
+      title: {
+        ca: "Estudi de Perfil",
+        es: "Estudio de Perfil",
+        en: "Side Profile Study"
+      },
+      tag: { ca: "Càsting", es: "Casting", en: "Casting" },
       specs: "4000 × 6000 · Color",
       alt: {
+        ca: "Fotografia de perfil de Lucas Carrasco per a fitxa de direcció de càsting",
         es: "Fotografía de perfil de Lucas Carrasco para ficha de dirección de casting",
         en: "Clean casting side-profile photograph of Lucas Carrasco"
       }
@@ -439,13 +631,17 @@ window.ACTOR_DATA = {
       id: "headshot-white",
       index: "06",
       category: "casting",
-      layout: "wide",
       full: "assets/media/photos/lucas-headshot-white.jpg",
       thumb: "assets/media/photos/lucas-headshot-white-md.jpg",
-      title: { es: "Headshot Natural · Blanco", en: "Natural Casting Headshot" },
-      tag: { es: "Casting", en: "Casting" },
+      title: {
+        ca: "Headshot Natural · Blanc",
+        es: "Headshot Natural · Blanco",
+        en: "Natural Casting Headshot"
+      },
+      tag: { ca: "Càsting", es: "Casting", en: "Casting" },
       specs: "4000 × 6000 · Color",
       alt: {
+        ca: "Retrat natural de càsting de Lucas Carrasco amb samarreta blanca sobre fons neutre",
         es: "Retrato natural de casting de Lucas Carrasco con camiseta blanca sobre fondo neutro",
         en: "Clean natural casting headshot of Lucas Carrasco in white t-shirt"
       }
@@ -456,46 +652,106 @@ window.ACTOR_DATA = {
     {
       year: "2026",
       category: "film",
-      project: { es: "Najwa y Lucas", en: "Najwa & Lucas" },
-      role: { es: "Protagonista (Lucas)", en: "Lead (Lucas)" },
-      director: { es: "Escena de Videobook · Ficción", en: "Showreel Scene · Narrative" },
-      medium: { es: "Audiovisual", en: "Screen" },
+      project: {
+        ca: "Najwa i Lucas",
+        es: "Najwa y Lucas",
+        en: "Najwa & Lucas"
+      },
+      role: {
+        ca: "Protagonista (Lucas)",
+        es: "Protagonista (Lucas)",
+        en: "Lead (Lucas)"
+      },
+      director: {
+        ca: "Escena de Videobook · Ficció",
+        es: "Escena de Videobook · Ficción",
+        en: "Showreel Scene · Narrative"
+      },
+      medium: { ca: "Audiovisual", es: "Audiovisual", en: "Screen" },
       highlight: true
     },
     {
       year: "2025",
       category: "theater",
-      project: { es: "Muestra de Teatro Contemporáneo [Editar título]", en: "Contemporary Stage Showcase [Edit title]" },
-      role: { es: "Reparto principal", en: "Featured Cast" },
-      director: { es: "Sala / Compañía [Editar]", en: "Theater / Company [Edit]" },
-      medium: { es: "Teatro", en: "Theater" },
+      project: {
+        ca: "Mostra de Teatre Contemporani [Editar títol]",
+        es: "Muestra de Teatro Contemporáneo [Editar título]",
+        en: "Contemporary Stage Showcase [Edit title]"
+      },
+      role: {
+        ca: "Repartiment principal",
+        es: "Reparto principal",
+        en: "Featured Cast"
+      },
+      director: {
+        ca: "Sala / Companyia [Editar]",
+        es: "Sala / Compañía [Editar]",
+        en: "Theater / Company [Edit]"
+      },
+      medium: { ca: "Teatre", es: "Teatro", en: "Theater" },
       highlight: false
     },
     {
       year: "2025",
       category: "film",
-      project: { es: "Cortometraje Independiente [Editar título]", en: "Independent Short Film [Edit title]" },
-      role: { es: "Secundario", en: "Supporting" },
-      director: { es: "Dir. [Nombre del director]", en: "Dir. [Director Name]" },
-      medium: { es: "Cortometraje", en: "Short Film" },
+      project: {
+        ca: "Curtmetratge Independent [Editar títol]",
+        es: "Cortometraje Independiente [Editar título]",
+        en: "Independent Short Film [Edit title]"
+      },
+      role: {
+        ca: "Secundari",
+        es: "Secundario",
+        en: "Supporting"
+      },
+      director: {
+        ca: "Dir. [Nom del director]",
+        es: "Dir. [Nombre del director]",
+        en: "Dir. [Director Name]"
+      },
+      medium: { ca: "Curtmetratge", es: "Cortometraje", en: "Short Film" },
       highlight: false
     },
     {
       year: "2024 – 2026",
       category: "training",
-      project: { es: "Interpretación ante la Cámara y Técnica Escénica", en: "Screen Acting & Stage Technique" },
-      role: { es: "Formación regular", en: "Core Training" },
-      director: { es: "Escuela de Interpretación [Editar centro]", en: "Acting Studio [Edit institution]" },
-      medium: { es: "Formación", en: "Training" },
+      project: {
+        ca: "Interpretació davant de Càmera i Tècnica Escènica",
+        es: "Interpretación ante la Cámara y Técnica Escénica",
+        en: "Screen Acting & Stage Technique"
+      },
+      role: {
+        ca: "Formació regular",
+        es: "Formación regular",
+        en: "Core Training"
+      },
+      director: {
+        ca: "Escola d'Interpretació · Barcelona [Editar centre]",
+        es: "Escuela de Interpretación · Barcelona [Editar centro]",
+        en: "Acting Studio · Barcelona [Edit institution]"
+      },
+      medium: { ca: "Formació", es: "Formación", en: "Training" },
       highlight: false
     },
     {
       year: "2024",
       category: "training",
-      project: { es: "Entrenamiento de Voz, Cuerpo y Análisis de Texto", en: "Voice, Movement & Script Analysis" },
-      role: { es: "Seminario intensivo", en: "Intensive Workshop" },
-      director: { es: "Docente / Estudio [Editar]", en: "Coach / Studio [Edit]" },
-      medium: { es: "Formación", en: "Training" },
+      project: {
+        ca: "Entrenament de Veu, Cos i Anàlisi de Text",
+        es: "Entrenamiento de Voz, Cuerpo y Análisis de Texto",
+        en: "Voice, Movement & Script Analysis"
+      },
+      role: {
+        ca: "Seminari intensiu",
+        es: "Seminario intensivo",
+        en: "Intensive Workshop"
+      },
+      director: {
+        ca: "Docent / Estudi [Editar]",
+        es: "Docente / Estudio [Editar]",
+        en: "Coach / Studio [Edit]"
+      },
+      medium: { ca: "Formació", es: "Formación", en: "Training" },
       highlight: false
     }
   ]
