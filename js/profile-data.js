@@ -494,7 +494,7 @@ window.ACTOR_DATA = {
       number: "01",
       type: "film",
       youtubeId: "NEjjSbhPIzo",
-      title: { ca: "Najwa i Lucas", es: "Najwa y Lucas", en: "Najwa & Lucas" },
+      title: { ca: "EL SARTENAZO", es: "EL SARTENAZO", en: "EL SARTENAZO" },
       category: {
         ca: "Escena dramàtica · Cinema",
         es: "Escena dramática · Cine",
@@ -506,7 +506,7 @@ window.ACTOR_DATA = {
       number: "02",
       type: "film",
       youtubeId: "QipNXvaawlQ",
-      title: { ca: "Escena de cinema 02", es: "Escena de cine 02", en: "Film scene 02" },
+      title: { ca: "JUEGUITOS", es: "JUEGUITOS", en: "JUEGUITOS" },
       category: { ca: "Cinema", es: "Cine", en: "Film" }
     },
     {
@@ -514,7 +514,7 @@ window.ACTOR_DATA = {
       number: "03",
       type: "film",
       youtubeId: "wyPOl2sacQA",
-      title: { ca: "Escena de cinema 03", es: "Escena de cine 03", en: "Film scene 03" },
+      title: { ca: "LA LECHE", es: "LA LECHE", en: "LA LECHE" },
       category: { ca: "Cinema", es: "Cine", en: "Film" }
     },
     {
@@ -522,7 +522,7 @@ window.ACTOR_DATA = {
       number: "04",
       type: "film",
       youtubeId: "wZMAn1WBTPs",
-      title: { ca: "Escena de cinema 04", es: "Escena de cine 04", en: "Film scene 04" },
+      title: { ca: "DECIDÍ NO IR", es: "DECIDÍ NO IR", en: "DECIDÍ NO IR" },
       category: { ca: "Cinema", es: "Cine", en: "Film" }
     },
     {
@@ -530,7 +530,7 @@ window.ACTOR_DATA = {
       number: "05",
       type: "film",
       youtubeId: "g8hDXwHl4xQ",
-      title: { ca: "Escena de cinema 05", es: "Escena de cine 05", en: "Film scene 05" },
+      title: { ca: "¿JUGAMOS AL TENIS?", es: "¿JUGAMOS AL TENIS?", en: "¿JUGAMOS AL TENIS?" },
       category: { ca: "Cinema", es: "Cine", en: "Film" }
     },
     {
@@ -538,7 +538,7 @@ window.ACTOR_DATA = {
       number: "06",
       type: "film",
       youtubeId: "miwvg683dUI",
-      title: { ca: "Monòleg de cinema", es: "Monólogo de cine", en: "Film monologue" },
+      title: { ca: "CÁLLATE - monólogo", es: "CÁLLATE - monólogo", en: "CÁLLATE - monólogo" },
       category: { ca: "Monòleg · Cinema", es: "Monólogo · Cine", en: "Monologue · Film" }
     }
   ],
