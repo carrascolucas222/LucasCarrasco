@@ -706,10 +706,14 @@
 
     const ig = $("#linkInstagram");
     const youtube = $("#linkYoutube");
+    const headerIg = $("#headerInstagram");
+    const headerYoutube = $("#headerYoutube");
     const footerIg = $("#footerInstagram");
     const footerYoutube = $("#footerYoutube");
     if (ig) ig.href = DATA.meta.socials.instagram;
     if (youtube) youtube.href = DATA.meta.socials.youtube;
+    if (headerIg) headerIg.href = DATA.meta.socials.instagram;
+    if (headerYoutube) headerYoutube.href = DATA.meta.socials.youtube;
     if (footerIg) footerIg.href = DATA.meta.socials.instagram;
     if (footerYoutube) footerYoutube.href = DATA.meta.socials.youtube;
 

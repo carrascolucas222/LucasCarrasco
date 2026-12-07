@@ -2844,8 +2844,21 @@ body.is-ready .reveal-hero:nth-child(5) { transition-delay: 0.32s; }
 .hero-slideshow__control { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,0.55); background: rgba(15,13,12,0.62); color: #fff; cursor: pointer; }
 .hero-slideshow__control:hover { background: rgba(15,13,12,0.9); }
 .footer-socials { display: flex; align-items: center; gap: 1.2rem; }
-.footer-socials a { color: var(--ink-secondary); font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s ease; }
-.footer-socials a:hover { color: var(--accent-bright); }
+.social-links { display: flex; align-items: center; gap: 0.7rem; }
+.social-links a, .footer-socials a {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: var(--ink-secondary);
+  transition: color 0.2s ease;
+}
+.social-links svg, .footer-socials svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.social-links a:hover, .footer-socials a:hover { color: var(--accent-bright); }
+.social-links a:focus-visible, .footer-socials a:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+.social-links svg path:first-child, .footer-socials svg path:first-child { fill: currentColor; stroke: none; }
+.social-links .social-icon__play, .footer-socials .social-icon__play { fill: var(--bg); stroke: none; }
+.social-links .social-icon__dot, .footer-socials .social-icon__dot { fill: currentColor; stroke: none; }
 
 @media (max-width: 1080px) {
   .hero__grid { grid-template-columns: 1fr; gap: 2rem; }
@@ -2857,6 +2870,10 @@ body.is-ready .reveal-hero:nth-child(5) { transition-delay: 0.32s; }
   .hero__title { font-size: clamp(4rem, 17vw, 6rem); margin-bottom: 1.8rem; }
   .hero__cta-row .btn { padding-inline: 0.85rem; }
   .hero-slideshow__frame { width: 100%; height: min(64svh, 560px); }
+  .header-actions { gap: 0.55rem; }
+  .social-links { gap: 0.25rem; }
+  .social-links a { width: 26px; height: 30px; }
+  .social-links svg { width: 18px; height: 18px; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
 }
 

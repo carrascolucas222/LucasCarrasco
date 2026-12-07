@@ -174,7 +174,6 @@ window.ACTOR_DATA = {
         draftReady: "Esborrany de correu preparat"
       },
       footer: {
-        privateBadge: "PORTFOLIO PRIVAT · PREVIEW",
         rights: "Tots els drets reservats."
       }
     },
@@ -326,7 +325,6 @@ window.ACTOR_DATA = {
         draftReady: "Borrador de correo listo"
       },
       footer: {
-        privateBadge: "PORTFOLIO PRIVADO · PREVIEW",
         rights: "Todos los derechos reservados."
       }
     },
@@ -478,7 +476,6 @@ window.ACTOR_DATA = {
         draftReady: "Email draft ready"
       },
       footer: {
-        privateBadge: "PRIVATE PORTFOLIO · PREVIEW",
         rights: "All rights reserved."
       }
     }
