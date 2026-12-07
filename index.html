@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucas Carrasco — Actor · Cine &amp; Teatro</title>
+  <meta name="description" content="Portfolio oficial de Lucas Carrasco, actor de cine y teatro. Videobook, book fotográfico, ficha artística y contacto para dirección de casting y representación." />
+  <!-- Keep website private and unindexed by search engines until public launch -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="theme-color" content="#0B0A09" />
+
+  <!-- Editorial Typography: Cormorant Garamond + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=JetBrains+Mono:wght@300;400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B0A09'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-style='italic' fill='%23EFECE6'%3ELC%3C/text%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="is-loading">
+  <!-- Subtle 35mm Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Custom Editorial Cursor (Desktop fine-pointer only) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <span class="custom-cursor__label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Minimalist Opening Curtain -->
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <div class="curtain__inner">
+      <span class="curtain__slate">LC · PORTFOLIO</span>
+      <span class="curtain__name">Lucas <em>Carrasco</em></span>
+      <div class="curtain__bar"><span class="curtain__progress"></span></div>
+    </div>
+  </div>
+
+  <!-- Fixed Architectural Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Lucas Carrasco — Inicio">
+        <span class="brand__mark">LC</span>
+        <span class="brand__name">Lucas Carrasco</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#videobook" class="nav-link" data-i18n="nav.videobook">Videobook</a>
+        <a href="#book" class="nav-link" data-i18n="nav.book">Book</a>
+        <a href="#perfil" class="nav-link" data-i18n="nav.profile">Perfil</a>
+        <a href="#trayectoria" class="nav-link" data-i18n="nav.credits">Trayectoria</a>
+        <a href="#contacto" class="nav-link" data-i18n="nav.contact">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn is-active" data-lang="es" aria-pressed="true">ES</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" class="btn-reel-pill" id="headerReelBtn">
+          <span class="reel-dot" aria-hidden="true"></span>
+          <span data-i18n="nav.watchReel">Ver Reel</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Theatrical Overlay Menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu__inner">
+      <nav class="mobile-menu__nav" aria-label="Menú móvil">
+        <a href="#videobook" class="mobile-menu__link"><span class="mono-num">01</span><span data-i18n="nav.videobook">Videobook</span></a>
+        <a href="#book" class="mobile-menu__link"><span class="mono-num">02</span><span data-i18n="nav.book">Book</span></a>
+        <a href="#perfil" class="mobile-menu__link"><span class="mono-num">03</span><span data-i18n="nav.profile">Perfil</span></a>
+        <a href="#trayectoria" class="mobile-menu__link"><span class="mono-num">04</span><span data-i18n="nav.credits">Trayectoria</span></a>
+        <a href="#contacto" class="mobile-menu__link"><span class="mono-num">05</span><span data-i18n="nav.contact">Contacto</span></a>
+      </nav>
+      <div class="mobile-menu__footer">
+        <div class="lang-switch">
+          <button type="button" class="lang-btn is-active" data-lang="es">ESPAÑOL</button>
+          <span class="lang-sep">/</span>
+          <button type="button" class="lang-btn" data-lang="en">ENGLISH</button>
+        </div>
+        <a href="mailto:contacto@lucascarrasco.com" class="mobile-menu__email" id="mobileEmail">contacto@lucascarrasco.com</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- =================================================================
+         HERO SECTION — Split Cinema Editorial Spread
+         ================================================================= -->
+    <section class="hero" aria-label="Presentación">
+      <div class="hero__ambient" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="hero__eyebrow reveal-hero">
+            <span class="status-pulse" aria-hidden="true"></span>
+            <span class="mono-label" data-i18n="hero.eyebrow">ACTOR · CINE &amp; TEATRO</span>
+          </div>
+
+          <h1 class="hero__title reveal-hero">
+            <span class="hero__title-line">Lucas</span>
+            <span class="hero__title-line hero__title-line--italic">Carrasco</span>
+          </h1>
+
+          <p class="hero__tagline reveal-hero" data-i18n="hero.tagline">
+            Presencia contenida, verdad escénica y pulso cinematográfico. Nuevo talento disponible para largometrajes, series y teatro.
+          </p>
+
+          <div class="hero__cta-row reveal-hero">
+            <button type="button" class="btn btn--primary" id="heroPlayBtn" data-cursor="PLAY">
+              <svg class="icon-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M4 2.8v10.4L13 8 4 2.8z"/>
+              </svg>
+              <span data-i18n="hero.ctaPrimary">Ver Videobook</span>
+              <span class="btn__meta">03:33</span>
+            </button>
+            <a href="#book" class="btn btn--ghost" data-cursor="VIEW">
+              <span data-i18n="hero.ctaSecondary">Explorar Book</span>
+              <svg class="icon-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4"/>
+              </svg>
+            </a>
+          </div>
+
+          <dl class="hero__specs reveal-hero">
+            <div class="hero__spec-item">
+              <dt data-i18n="hero.metaDisciplineLabel">DISCIPLINAS</dt>
+              <dd data-i18n="hero.metaDisciplineValue">Cine · Teatro · Series</dd>
+            </div>
+            <div class="hero__spec-item">
+              <dt data-i18n="hero.metaLanguagesLabel">IDIOMAS</dt>
+              <dd data-i18n="hero.metaLanguagesValue">Español · Inglés</dd>
+            </div>
+            <div class="hero__spec-item">
+              <dt data-i18n="hero.metaStatusLabel">REPRESENTACIÓN</dt>
+              <dd data-i18n="hero.metaStatusValue">Abierto a casting &amp; agencia</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero__visual reveal-hero">
+          <figure class="hero-frame" data-cursor="VIEW" id="heroMainFigure">
+            <span class="corner corner--tl" aria-hidden="true"></span>
+            <span class="corner corner--tr" aria-hidden="true"></span>
+            <span class="corner corner--bl" aria-hidden="true"></span>
+            <span class="corner corner--br" aria-hidden="true"></span>
+            <div class="hero-frame__viewport">
+              <img
+                src="assets/media/photos/lucas-hero-editorial.jpg"
+                alt="Lucas Carrasco — Retrato editorial de estudio en chaqueta de cuero"
+                class="hero-frame__img"
+                width="1800"
+                height="2322"
+                fetchpriority="high"
+              />
+            </div>
+            <figcaption class="hero-frame__caption">
+              <span>STUDIO BOOK · 01</span>
+              <span>MADRID · 2026</span>
+            </figcaption>
+          </figure>
+
+          <button type="button" class="hero-inset" id="heroInsetBtn" data-cursor="VIEW" aria-label="Ampliar primer plano dramático">
+            <div class="hero-inset__media">
+              <img
+                src="assets/media/photos/lucas-closeup-intense-md.jpg"
+                alt="Lucas Carrasco — Primer plano dramático"
+                width="840"
+                height="1260"
+              />
+            </div>
+            <span class="hero-inset__meta">02 · CLOSE-UP</span>
+          </button>
+        </div>
+      </div>
+
+      <a href="#videobook" class="scroll-cue" aria-label="Ir al videobook">
+        <span class="scroll-cue__label" data-i18n="hero.scrollHint">DESLIZAR</span>
+        <span class="scroll-cue__line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- =================================================================
+         SECTION 01 — VIDEOBOOK / SCREENING ROOM
+         ================================================================= -->
+    <section class="section section--screening" id="videobook" aria-labelledby="videobookTitle">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__left">
+            <span class="section-index" data-i18n="videobook.index">01 / VIDEOBOOK</span>
+            <h2 class="section-title" id="videobookTitle" data-i18n="videobook.title">Escenas &amp; Showreel</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="videobook.subtitle">
+            Material interpretativo ante cámara. Rodaje naturalista en plano íntimo y ritmo cinematográfico.
+          </p>
+        </div>
+
+        <!-- Custom Cinema Screening Player -->
+        <div class="screening-room reveal">
+          <div class="screening-slate">
+            <div class="screening-slate__left">
+              <span class="slate-badge" data-i18n="videobook.featuredTag">ESCENA DESTACADA</span>
+              <span class="slate-title" id="activeSceneTitle">Najwa y Lucas</span>
+            </div>
+            <div class="screening-slate__right">
+              <span class="mono-meta" data-i18n="videobook.formatValue">1080p · 25 fps · 16:9</span>
+              <span class="mono-meta" id="activeSceneDuration">03:33</span>
+              <button type="button" class="slate-action" id="openCinemaModalBtn">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                  <path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/>
+                </svg>
+                <span data-i18n="videobook.openCinema">Pantalla cine</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="cinema-player" id="inlinePlayer" data-cursor="PLAY">
+            <video
+              id="mainVideo"
+              class="cinema-player__video"
+              preload="metadata"
+              playsinline
+              poster="assets/media/video/videobook-poster.jpg"
+            >
+              <source src="assets/media/video/videobook-najwa-y-lucas.mp4" type="video/mp4" />
+            </video>
+
+            <!-- Poster Play Medallion -->
+            <button type="button" class="cinema-player__overlay" id="playerOverlayBtn" aria-label="Reproducir videobook">
+              <span class="play-medallion">
+                <span class="play-medallion__ring"></span>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.5v13l11-6.5-11-6.5z"/>
+                </svg>
+              </span>
+              <span class="cinema-player__overlay-meta">
+                <strong id="overlaySceneTitle">Najwa y Lucas</strong>
+                <span id="overlaySceneMeta">Escena Dramática · 03:33</span>
+              </span>
+            </button>
+
+            <!-- Custom Hairline Cinema Controls -->
+            <div class="cinema-controls" id="cinemaControls">
+              <div class="cinema-progress" id="progressTrack" role="slider" tabindex="0" aria-label="Progreso de reproducción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="cinema-progress__buffer" id="progressBuffer"></div>
+                <div class="cinema-progress__fill" id="progressFill"></div>
+                <div class="cinema-progress__thumb" id="progressThumb"></div>
+              </div>
+
+              <div class="cinema-controls__row">
+                <div class="cinema-controls__left">
+                  <button type="button" class="ctrl-btn" id="playPauseBtn" aria-label="Reproducir o pausar">
+                    <svg class="icon-play-state" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+                      <path d="M4.5 3.2v11.6L14.5 9 4.5 3.2z"/>
+                    </svg>
+                    <svg class="icon-pause-state" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+                      <rect x="4" y="3.2" width="3.4" height="11.6" rx="0.5"/>
+                      <rect x="10.6" y="3.2" width="3.4" height="11.6" rx="0.5"/>
+                    </svg>
+                  </button>
+
+                  <span class="timecode" id="timecode">00:00 / 03:33</span>
+                </div>
+
+                <div class="cinema-controls__right">
+                  <div class="volume-wrap">
+                    <button type="button" class="ctrl-btn" id="muteBtn" aria-label="Silenciar o activar audio">
+                      <svg class="icon-vol-on" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                        <path d="M3 6.8h3.2L10 3.5v11L6.2 11.2H3V6.8z" fill="currentColor" stroke="none"/>
+                        <path d="M12.6 6.2a4 4 0 010 5.6M14.8 4.2a6.8 6.8 0 010 9.6"/>
+                      </svg>
+                      <svg class="icon-vol-off" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                        <path d="M3 6.8h3.2L10 3.5v11L6.2 11.2H3V6.8z" fill="currentColor" stroke="none"/>
+                        <path d="M12.2 6.5l4 5M16.2 6.5l-4 5"/>
+                      </svg>
+                    </button>
+                    <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.05" value="1" aria-label="Volumen" />
+                  </div>
+
+                  <button type="button" class="ctrl-btn" id="fullscreenBtn" aria-label="Pantalla completa">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                      <path d="M3 6.8V3h3.8M11.2 3H15v3.8M15 11.2V15h-3.8M6.8 15H3v-3.8"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scene Notes & Archive Playlist -->
+          <div class="scene-dossier">
+            <div class="scene-dossier__summary">
+              <p class="scene-dossier__desc" id="activeSceneDesc">
+                Escena dialogada en plano íntimo junto a Najwa. Trabajo de escucha, tensión contenida y ritmo naturalista.
+              </p>
+              <div class="scene-dossier__meta">
+                <span><em data-i18n="videobook.coStarLabel">CON</em> <strong id="activeSceneCoStar">Najwa</strong></span>
+                <span class="meta-sep" aria-hidden="true">·</span>
+                <span><em data-i18n="videobook.durationLabel">DURACIÓN</em> <strong id="activeSceneDurationMeta">03:33</strong></span>
+              </div>
+            </div>
+
+            <div class="scene-playlist" id="scenePlaylist" aria-label="Lista de escenas">
+              <!-- Populated from js/profile-data.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 02 — EDITORIAL PHOTO BOOK / LOOKBOOK
+         ================================================================= -->
+    <section class="section section--book" id="book" aria-labelledby="bookTitle">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__left">
+            <span class="section-index" data-i18n="book.index">02 / BOOK FOTOGRÁFICO</span>
+            <h2 class="section-title" id="bookTitle" data-i18n="book.title">Estudio &amp; Registro</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="book.subtitle">
+            Selección fotográfica de estudio orientada a dirección de casting: primeros planos, perfil y editorial de cuerpo entero.
+          </p>
+        </div>
+
+        <div class="book-toolbar reveal">
+          <div class="filter-bar" id="photoFilters" role="tablist" aria-label="Filtrar fotografías">
+            <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true" data-i18n="book.filters.all">Todas</button>
+            <button type="button" class="filter-pill" data-filter="closeup" role="tab" aria-selected="false" data-i18n="book.filters.closeup">Primer plano</button>
+            <button type="button" class="filter-pill" data-filter="editorial" role="tab" aria-selected="false" data-i18n="book.filters.editorial">Editorial</button>
+            <button type="button" class="filter-pill" data-filter="casting" role="tab" aria-selected="false" data-i18n="book.filters.casting">Casting</button>
+          </div>
+
+          <button type="button" class="btn-inline-action" id="printDossierBtn">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+              <path d="M4 5V2.5h8V5M4 11.5H2.5V6.5h11v5H12M4.5 9.5h7v4h-7v-4z"/>
+            </svg>
+            <span data-i18n="book.printDossier">Imprimir Dossier / Comp Card</span>
+          </button>
+        </div>
+
+        <!-- Staggered Editorial Portrait Gallery -->
+        <div class="lookbook-grid" id="lookbookGrid">
+          <!-- Populated from js/profile-data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 03 — ACTOR PROFILE & CASTING SHEET
+         ================================================================= -->
+    <section class="section section--profile" id="perfil" aria-labelledby="profileTitle">
+      <div class="container profile-layout">
+        <div class="profile-media reveal">
+          <div class="profile-portrait">
+            <img
+              src="assets/media/photos/lucas-portrait-studio.jpg"
+              alt="Lucas Carrasco — Retrato editorial en camiseta negra"
+              width="1600"
+              height="2400"
+              loading="lazy"
+            />
+            <span class="profile-portrait__stamp">PORTRAIT · 03</span>
+          </div>
+          <blockquote class="profile-quote" id="profileQuote">
+            «Buscar la verdad en el silencio, antes de que llegue la primera palabra.»
+          </blockquote>
+        </div>
+
+        <div class="profile-details">
+          <div class="reveal">
+            <span class="section-index" data-i18n="profile.index">03 / PERFIL ARTÍSTICO</span>
+            <h2 class="section-title" id="profileTitle" data-i18n="profile.title">Presencia ante cámara y escena</h2>
+          </div>
+
+          <div class="profile-bio reveal" id="profileBio">
+            <!-- Populated from js/profile-data.js -->
+          </div>
+
+          <div class="specs-block reveal">
+            <h3 class="micro-heading" data-i18n="profile.specsTitle">FICHA TÉCNICA</h3>
+            <dl class="specs-table" id="specsTable">
+              <!-- Populated from js/profile-data.js -->
+            </dl>
+          </div>
+
+          <div class="skills-block reveal">
+            <h3 class="micro-heading" data-i18n="profile.skillsTitle">HABILIDADES &amp; REGISTROS</h3>
+            <ul class="skills-list" id="skillsList">
+              <!-- Populated from js/profile-data.js -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 04 — CREDITS & TRAINING ARCHIVE
+         ================================================================= -->
+    <section class="section section--credits" id="trayectoria" aria-labelledby="creditsTitle">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__left">
+            <span class="section-index" data-i18n="credits.index">04 / TRAYECTORIA &amp; FORMACIÓN</span>
+            <h2 class="section-title" id="creditsTitle" data-i18n="credits.title">Créditos seleccionados</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="credits.subtitle">
+            Producciones audiovisuales, montajes escénicos y formación actoral. Plantilla preparada para actualizar con cada nuevo estreno.
+          </p>
+        </div>
+
+        <div class="filter-bar credits-filters reveal" id="creditsFilters" role="tablist" aria-label="Filtrar trayectoria">
+          <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true" data-i18n="credits.filters.all">Todo</button>
+          <button type="button" class="filter-pill" data-filter="film" role="tab" aria-selected="false" data-i18n="credits.filters.film">Cine &amp; Audiovisual</button>
+          <button type="button" class="filter-pill" data-filter="theater" role="tab" aria-selected="false" data-i18n="credits.filters.theater">Teatro</button>
+          <button type="button" class="filter-pill" data-filter="training" role="tab" aria-selected="false" data-i18n="credits.filters.training">Formación</button>
+        </div>
+
+        <div class="credits-archive reveal">
+          <div class="credits-head" aria-hidden="true">
+            <span data-i18n="credits.colYear">AÑO</span>
+            <span data-i18n="credits.colProject">PROYECTO / PROGRAMA</span>
+            <span data-i18n="credits.colRole">ROL / ESPECIALIDAD</span>
+            <span data-i18n="credits.colDirector">DIRECCIÓN / CENTRO</span>
+            <span data-i18n="credits.colCategory">MEDIO</span>
+          </div>
+          <div class="credits-rows" id="creditsRows">
+            <!-- Populated from js/profile-data.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 05 — CONTACT & REPRESENTATION
+         ================================================================= -->
+    <section class="section section--contact" id="contacto" aria-labelledby="contactTitle">
+      <div class="container">
+        <div class="contact-hero reveal">
+          <span class="section-index" data-i18n="contact.index">05 / CONTACTO &amp; REPRESENTACIÓN</span>
+          <h2 class="contact-headline" id="contactTitle" data-i18n="contact.title">Hablemos del próximo proyecto</h2>
+          <p class="contact-lead" data-i18n="contact.subtitle">
+            Disponible para pruebas de casting, self-tapes en 24–48 h, proyectos de cine independiente, ficción y teatro.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-cards reveal">
+            <div class="info-card">
+              <span class="micro-heading" data-i18n="contact.directTitle">Contacto directo</span>
+              <a href="mailto:contacto@lucascarrasco.com" class="contact-email" id="contactEmailLink">contacto@lucascarrasco.com</a>
+              <p class="contact-meta" id="contactLocation">Madrid, España · Disponibilidad internacional</p>
+              <button type="button" class="copy-btn" id="copyEmailBtn">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                  <rect x="5.5" y="5.5" width="8" height="8" rx="1"/>
+                  <path d="M3.5 10.5H3a1 1 0 01-1-1V3a1 1 0 011-1h6.5a1 1 0 011 1v.5"/>
+                </svg>
+                <span id="copyEmailLabel" data-i18n="contact.copyEmail">Copiar email</span>
+              </button>
+            </div>
+
+            <div class="info-card">
+              <span class="micro-heading" data-i18n="contact.repTitle">Representación</span>
+              <p class="info-card__status" data-i18n="contact.repStatus">Contratación directa · Abierto a representación</p>
+              <p class="info-card__note" data-i18n="contact.repNote">
+                Actualmente gestionando pruebas y contrataciones de forma directa. Si representas una agencia o dirección de casting, solicita el dossier completo.
+              </p>
+            </div>
+
+            <div class="info-card">
+              <span class="micro-heading" data-i18n="contact.industryTitle">Material &amp; Enlaces</span>
+              <div class="industry-links" id="industryLinks">
+                <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="ext-link" id="linkInstagram">Instagram <span>↗</span></a>
+                <a href="https://www.imdb.com/" target="_blank" rel="noopener noreferrer" class="ext-link" id="linkImdb">IMDb <span>↗</span></a>
+                <a href="https://vimeo.com/" target="_blank" rel="noopener noreferrer" class="ext-link" id="linkVimeo">Vimeo <span>↗</span></a>
+              </div>
+              <button type="button" class="btn-inline-action btn-inline-action--subtle" id="contactDossierBtn">
+                <span data-i18n="contact.dossierBtn">Descargar / Imprimir Ficha CV</span>
+                <span>↓</span>
+              </button>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm" novalidate>
+            <h3 class="contact-form__title" data-i18n="contact.formTitle">Solicitud de casting o contacto</h3>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="inqName" data-i18n="contact.fieldName">Nombre / Productora</label>
+                <input type="text" id="inqName" name="name" required placeholder="Ej. Dirección de Casting / Productora" />
+              </div>
+              <div class="field">
+                <label for="inqEmail" data-i18n="contact.fieldEmail">Correo electrónico</label>
+                <input type="email" id="inqEmail" name="email" required placeholder="nombre@productora.com" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inqType" data-i18n="contact.fieldType">Tipo de proyecto</label>
+              <select id="inqType" name="type">
+                <!-- Populated by i18n -->
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="inqMessage" data-i18n="contact.fieldMessage">Detalles del proyecto o convocatoria</label>
+              <textarea id="inqMessage" name="message" rows="4" required placeholder="Fechas estimadas, personaje, ciudad o solicitud de self-tape..."></textarea>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn btn--primary">
+                <span data-i18n="contact.submitBtn">Preparar correo de contacto</span>
+                <svg class="icon-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4"/>
+                </svg>
+              </button>
+              <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Architectural Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Lucas Carrasco</span>
+        <span class="private-pill" data-i18n="footer.privateBadge">PORTFOLIO PRIVADO · PREVIEW</span>
+      </div>
+      <div class="footer-center">
+        <span class="mono-meta">40.4168° N · 3.7038° W</span>
+      </div>
+      <div class="footer-right">
+        <span class="footer-copy">© <span id="footerYear">2026</span> Lucas Carrasco. <span data-i18n="footer.rights">Todos los derechos reservados.</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       CINEMA SCREENING MODAL (Instant Reel Viewing)
+       ================================================================= -->
+  <div class="modal cinema-modal" id="cinemaModal" role="dialog" aria-modal="true" aria-labelledby="cinemaModalTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal="cinema"></div>
+    <div class="cinema-modal__dialog">
+      <div class="cinema-modal__bar">
+        <div class="cinema-modal__info">
+          <span class="slate-badge">SHOWREEL</span>
+          <h3 id="cinemaModalTitle">Najwa y Lucas — Escena Dramática (03:33)</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="cinema" aria-label="Cerrar reproductor">
+          <span>ESC</span>
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M4 4l10 10M14 4L4 14"/>
+          </svg>
+        </button>
+      </div>
+      <div class="cinema-modal__stage">
+        <video
+          id="modalVideo"
+          controls
+          playsinline
+          preload="none"
+          poster="assets/media/video/videobook-poster.jpg"
+        >
+          <source src="assets/media/video/videobook-najwa-y-lucas.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       EDITORIAL PHOTO LIGHTBOX
+       ================================================================= -->
+  <div class="modal lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal="lightbox"></div>
+    <div class="lightbox__shell">
+      <header class="lightbox__bar">
+        <div class="lightbox__meta">
+          <span class="mono-meta" id="lightboxCounter">01 / 06</span>
+          <h3 class="lightbox__title" id="lightboxTitle">Estudio · Cuerpo Entero</h3>
+        </div>
+        <div class="lightbox__actions">
+          <a href="#" download class="lightbox__download" id="lightboxDownload">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+              <path d="M8 2.5v8M5 7.5l3 3 3-3M2.5 13h11"/>
+            </svg>
+            <span data-i18n="book.downloadPhoto">Descargar foto HD</span>
+          </a>
+          <button type="button" class="modal-close" data-close-modal="lightbox" aria-label="Cerrar galería">
+            <span>ESC</span>
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M4 4l10 10M14 4L4 14"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="lightbox__stage">
+        <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Foto anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7"/>
+          </svg>
+        </button>
+
+        <figure class="lightbox__figure">
+          <img src="assets/media/photos/lucas-editorial-stool.jpg" alt="Lucas Carrasco" id="lightboxImg" />
+          <figcaption class="lightbox__caption" id="lightboxSpecs">4000 × 6000 · Color</figcaption>
+        </figure>
+
+        <button type="button" class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Foto siguiente">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <path d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/profile-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

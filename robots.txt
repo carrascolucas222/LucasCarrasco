@@ -1,0 +1,4 @@
+# Website kept private during development and pre-launch review.
+# Remove or replace with "Allow: /" when ready for public search indexing.
+User-agent: *
+Disallow: /
