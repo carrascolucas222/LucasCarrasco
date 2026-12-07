@@ -36,7 +36,7 @@ window.ACTOR_DATA = {
         videobook: "Videobook",
         book: "Book",
         profile: "Perfil",
-        credits: "Trajectòria",
+        credits: "Currículum",
         contact: "Contacte",
         watchReel: "Veure Reel"
       },
@@ -89,18 +89,15 @@ window.ACTOR_DATA = {
         title: "Presència davant de càmera i escena",
         quote: "«Buscar la veritat en el silenci, abans que arribi la primera paraula.»",
         bioParagraphs: [
-          "Lucas Carrasco és un actor emergent establert a Barcelona i format en interpretació per a teatre i càmera. El seu treball combina una mirada introspectiva i vulnerable amb una gran precisió física, transitant amb naturalitat entre el drama contemporani, el cinema d'autor i l'escena teatral.",
+          "Lucas Carrasco és un actor emergent establert a Barcelona i format en interpretació per a teatre i càmera. El seu treball combina una mirada introspectiva i vulnerable amb una interpretació precisa i natural, transitant entre el drama contemporani, el cinema i l'escena teatral.",
           "En aquesta etapa inicial de la seva trajectòria professional, col·labora amb joves cineastes, companyies teatrals i laboratoris de creació escènica, construint un registre honest i versàtil en català, castellà i anglès."
         ],
-        specsTitle: "FITXA TÈCNICA",
+        specsTitle: "IDIOMES & DISPONIBILITAT",
         skillsTitle: "HABILITATS & REGISTRES",
         ageLabel: "Edat",
         ageSuffix: "anys",
         specs: [
-          { label: "Estatura", value: "1,78 m" },
-          { label: "Ulls", value: "Castany fosc" },
-          { label: "Cabell", value: "Castany" },
-          { label: "Idiomes", value: "Català (Natiu) · Castellà (Natiu) · Anglès (Fluid)" },
+          { label: "Idiomes", value: "Català (Natiu) · Castellà (Natiu) · Anglès (Avançat)" },
           { label: "Residència", value: "Barcelona · Disponibilitat nacional i internacional" }
         ],
         skills: [
@@ -115,9 +112,13 @@ window.ACTOR_DATA = {
         ]
       },
       credits: {
-        index: "04 / TRAJECTÒRIA & FORMACIÓ",
-        title: "Crèdits seleccionats",
-        subtitle: "Produccions audiovisuals, muntatges escènics i formació actoral. Plantilla preparada per actualitzar amb cada nova estrena.",
+        index: "04 / CURRÍCULUM",
+        title: "Currículum artístic",
+        subtitle: "Experiència en cinema i teatre, amb la formació artística de Lucas.",
+        downloadsLabel: "Descarrega el currículum",
+        downloadCa: "Català · PDF",
+        downloadEs: "Castellà · PDF",
+        downloadEn: "Anglès · PDF",
         filters: {
           all: "Tot",
           film: "Cinema & Audiovisual",
@@ -125,10 +126,10 @@ window.ACTOR_DATA = {
           training: "Formació"
         },
         colYear: "ANY",
-        colProject: "PROJECTE / PROGRAMA",
+        colProject: "PROJECTE / FORMACIÓ",
         colRole: "ROL / ESPECIALITAT",
         colDirector: "DIRECCIÓ / CENTRE",
-        colCategory: "MITJÀ",
+        colCategory: "ÀMBIT",
         watchBadge: "▶ VEURE ESCENA"
       },
       contact: {
@@ -142,7 +143,7 @@ window.ACTOR_DATA = {
         repStatus: "Contractació directa · Obert a representació",
         repNote: "Actualment gestionant proves i contractacions de manera directa. Si representes una agència o direcció de càsting, sol·licita el dossier complet.",
         industryTitle: "Material & Enllaços",
-        downloadCv: "Descarregar currículum artístic (PDF)",
+        downloadCv: "Veure currículums",
         dossierBtn: "Descarregar / Imprimir Fitxa CV",
         formTitle: "Sol·licitud de càsting o contacte",
         fieldName: "Nom / Productora",
@@ -178,7 +179,7 @@ window.ACTOR_DATA = {
         videobook: "Videobook",
         book: "Book",
         profile: "Perfil",
-        credits: "Trayectoria",
+        credits: "Currículum",
         contact: "Contacto",
         watchReel: "Ver Reel"
       },
@@ -231,18 +232,15 @@ window.ACTOR_DATA = {
         title: "Presencia ante cámara y escena",
         quote: "«Buscar la verdad en el silencio, antes de que llegue la primera palabra.»",
         bioParagraphs: [
-          "Lucas Carrasco es un actor emergente afincado en Barcelona, formado en interpretación para teatro y cámara. Su trabajo combina una mirada introspectiva y vulnerable con una gran precisión física, transitando con naturalidad entre el drama contemporáneo, el cine de autor y la escena teatral.",
+          "Lucas Carrasco es un actor emergente afincado en Barcelona, formado en interpretación para teatro y cámara. Su trabajo combina una mirada introspectiva y vulnerable con una interpretación precisa y natural, entre el drama contemporáneo, el cine y la escena teatral.",
           "En esta etapa inicial de su trayectoria profesional, colabora con jóvenes cineastas, compañías teatrales y laboratorios de creación escénica, construyendo un registro honesto y versátil en catalán, español e inglés."
         ],
-        specsTitle: "FICHA TÉCNICA",
+        specsTitle: "IDIOMAS & DISPONIBILIDAD",
         skillsTitle: "HABILIDADES & REGISTROS",
         ageLabel: "Edad",
         ageSuffix: "años",
         specs: [
-          { label: "Estatura", value: "1,78 m" },
-          { label: "Ojos", value: "Castaño oscuro" },
-          { label: "Cabello", value: "Castaño" },
-          { label: "Idiomas", value: "Catalán (Nativo) · Español (Nativo) · Inglés (Fluido)" },
+          { label: "Idiomas", value: "Catalán (Nativo) · Español (Nativo) · Inglés (Avanzado)" },
           { label: "Residencia", value: "Barcelona · Disponibilidad nacional e internacional" }
         ],
         skills: [
@@ -257,9 +255,13 @@ window.ACTOR_DATA = {
         ]
       },
       credits: {
-        index: "04 / TRAYECTORIA & FORMACIÓN",
-        title: "Créditos seleccionados",
-        subtitle: "Producciones audiovisuales, montajes escénicos y formación actoral. Plantilla preparada para actualizar con cada nuevo estreno.",
+        index: "04 / CURRÍCULUM",
+        title: "Currículum artístico",
+        subtitle: "Experiencia en cine y teatro, junto con la formación artística de Lucas.",
+        downloadsLabel: "Descarga el currículum",
+        downloadCa: "Catalán · PDF",
+        downloadEs: "Castellano · PDF",
+        downloadEn: "Inglés · PDF",
         filters: {
           all: "Todo",
           film: "Cine & Audiovisual",
@@ -267,10 +269,10 @@ window.ACTOR_DATA = {
           training: "Formación"
         },
         colYear: "AÑO",
-        colProject: "PROYECTO / PROGRAMA",
+        colProject: "PROYECTO / FORMACIÓN",
         colRole: "ROL / ESPECIALIDAD",
         colDirector: "DIRECCIÓN / CENTRO",
-        colCategory: "MEDIO",
+        colCategory: "ÁMBITO",
         watchBadge: "▶ VER ESCENA"
       },
       contact: {
@@ -284,7 +286,7 @@ window.ACTOR_DATA = {
         repStatus: "Contratación directa · Abierto a representación",
         repNote: "Actualmente gestionando pruebas y contrataciones de forma directa. Si representas una agencia o dirección de casting, solicita el dossier completo.",
         industryTitle: "Material & Enlaces",
-        downloadCv: "Descargar currículum artístico (PDF)",
+        downloadCv: "Ver currículums",
         dossierBtn: "Descargar / Imprimir Ficha CV",
         formTitle: "Solicitud de casting o contacto",
         fieldName: "Nombre / Productora",
@@ -320,7 +322,7 @@ window.ACTOR_DATA = {
         videobook: "Showreel",
         book: "Lookbook",
         profile: "Profile",
-        credits: "Credits",
+        credits: "Résumé",
         contact: "Contact",
         watchReel: "Watch Reel"
       },
@@ -373,18 +375,15 @@ window.ACTOR_DATA = {
         title: "Presence for screen and stage",
         quote: "“Finding truth in the silence, before the first line is even spoken.”",
         bioParagraphs: [
-          "Lucas Carrasco is a Barcelona-based emerging actor trained for both screen and stage. His work combines quiet emotional vulnerability with grounded physical precision, moving naturally between contemporary drama, arthouse cinema, and live theater.",
+          "Lucas Carrasco is a Barcelona-based emerging actor trained for both screen and stage. His work combines quiet emotional vulnerability with precise, naturalistic acting across contemporary drama, film, and theater.",
           "At the opening chapter of his career, he collaborates with emerging filmmakers, stage directors, and acting studios—building an honest, versatile screen presence across Catalan, Spanish, and English productions."
         ],
-        specsTitle: "CASTING SPECS",
+        specsTitle: "LANGUAGES & AVAILABILITY",
         skillsTitle: "SKILLS & RANGE",
         ageLabel: "Age",
         ageSuffix: "years old",
         specs: [
-          { label: "Height", value: "178 cm / 5'10\"" },
-          { label: "Eyes", value: "Dark Brown" },
-          { label: "Hair", value: "Brown" },
-          { label: "Languages", value: "Catalan (Native) · Spanish (Native) · English (Fluent)" },
+          { label: "Languages", value: "Catalan (Native) · Spanish (Native) · English (Advanced)" },
           { label: "Residence", value: "Barcelona · National & International travel" }
         ],
         skills: [
@@ -399,9 +398,13 @@ window.ACTOR_DATA = {
         ]
       },
       credits: {
-        index: "04 / CREDITS & TRAINING",
-        title: "Selected Credits",
-        subtitle: "Screen scenes, stage productions, and formal acting training. Structured for instant updates as new credits premiere.",
+        index: "04 / ACTING RÉSUMÉ",
+        title: "Experience & Training",
+        subtitle: "Film and theater experience, alongside Lucas's acting training.",
+        downloadsLabel: "Download résumé",
+        downloadCa: "Catalan · PDF",
+        downloadEs: "Spanish · PDF",
+        downloadEn: "English · PDF",
         filters: {
           all: "All",
           film: "Film & Screen",
@@ -409,10 +412,10 @@ window.ACTOR_DATA = {
           training: "Training"
         },
         colYear: "YEAR",
-        colProject: "PROJECT / PROGRAM",
+        colProject: "PROJECT / TRAINING",
         colRole: "ROLE / FOCUS",
         colDirector: "DIRECTOR / SCHOOL",
-        colCategory: "MEDIUM",
+        colCategory: "FIELD",
         watchBadge: "▶ WATCH SCENE"
       },
       contact: {
@@ -426,7 +429,7 @@ window.ACTOR_DATA = {
         repStatus: "Direct booking · Open to representation",
         repNote: "Currently managing casting inquiries directly. Talent agents and casting directors are welcome to request the full press kit or schedule a meeting.",
         industryTitle: "Materials & Profiles",
-        downloadCv: "Download acting CV (PDF)",
+        downloadCv: "View résumés",
         dossierBtn: "Download / Print CV Sheet",
         formTitle: "Casting or Representation Inquiry",
         fieldName: "Name / Production Company",
@@ -674,85 +677,163 @@ window.ACTOR_DATA = {
       highlight: true
     },
     {
-      year: "2025",
+      year: "2026",
       category: "theater",
       project: {
-        ca: "Mostra de Teatre Contemporani [Editar títol]",
-        es: "Muestra de Teatro Contemporáneo [Editar título]",
-        en: "Contemporary Stage Showcase [Edit title]"
+        ca: "Sexo, pudor y lágrimas",
+        es: "Sexo, pudor y lágrimas",
+        en: "Sexo, pudor y lágrimas"
       },
       role: {
-        ca: "Repartiment principal",
-        es: "Reparto principal",
-        en: "Featured Cast"
+        ca: "Tomás",
+        es: "Tomás",
+        en: "Tomás"
       },
       director: {
-        ca: "Sala / Companyia [Editar]",
-        es: "Sala / Compañía [Editar]",
-        en: "Theater / Company [Edit]"
+        ca: "El Plató de Cinema · Dir. Hugo Guzmán",
+        es: "El Plató de Cinema · Dir. Hugo Guzmán",
+        en: "El Plató de Cinema · Dir. Hugo Guzmán"
       },
       medium: { ca: "Teatre", es: "Teatro", en: "Theater" },
       highlight: false
     },
     {
-      year: "2025",
-      category: "film",
-      project: {
-        ca: "Curtmetratge Independent [Editar títol]",
-        es: "Cortometraje Independiente [Editar título]",
-        en: "Independent Short Film [Edit title]"
-      },
+      year: "2026",
+      category: "theater",
+      project: { ca: "Amén", es: "Amén", en: "Amén" },
       role: {
-        ca: "Secundari",
-        es: "Secundario",
-        en: "Supporting"
+        ca: "Jesús · Microteatre",
+        es: "Jesús · Microteatro",
+        en: "Jesús · Microtheater"
       },
       director: {
-        ca: "Dir. [Nom del director]",
-        es: "Dir. [Nombre del director]",
-        en: "Dir. [Director Name]"
+        ca: "Dir. Juanca González",
+        es: "Dir. Juanca González",
+        en: "Dir. Juanca González"
+      },
+      medium: { ca: "Teatre", es: "Teatro", en: "Theater" },
+      highlight: false
+    },
+    {
+      year: "2024",
+      category: "film",
+      project: {
+        ca: "Ángel Ángel",
+        es: "Ángel Ángel",
+        en: "Ángel Ángel"
+      },
+      role: {
+        ca: "Ángel",
+        es: "Ángel",
+        en: "Ángel"
+      },
+      director: {
+        ca: "El Plató de Cinema · Dir. Juan Rueda",
+        es: "El Plató de Cinema · Dir. Juan Rueda",
+        en: "El Plató de Cinema · Dir. Juan Rueda"
       },
       medium: { ca: "Curtmetratge", es: "Cortometraje", en: "Short Film" },
       highlight: false
     },
     {
-      year: "2024 – 2026",
+      year: "2023–2026",
       category: "training",
       project: {
-        ca: "Interpretació davant de Càmera i Tècnica Escènica",
-        es: "Interpretación ante la Cámara y Técnica Escénica",
-        en: "Screen Acting & Stage Technique"
+        ca: "Estudis superiors d'interpretació",
+        es: "Estudios superiores de interpretación",
+        en: "Higher Studies in Acting"
       },
       role: {
-        ca: "Formació regular",
-        es: "Formación regular",
-        en: "Core Training"
+        ca: "Formació actoral",
+        es: "Formación actoral",
+        en: "Acting studies"
       },
       director: {
-        ca: "Escola d'Interpretació · Barcelona [Editar centre]",
-        es: "Escuela de Interpretación · Barcelona [Editar centro]",
-        en: "Acting Studio · Barcelona [Edit institution]"
+        ca: "El Plató de Cinema",
+        es: "El Plató de Cinema",
+        en: "El Plató de Cinema"
       },
       medium: { ca: "Formació", es: "Formación", en: "Training" },
       highlight: false
     },
     {
-      year: "2024",
+      year: "2025–2026",
       category: "training",
       project: {
-        ca: "Entrenament de Veu, Cos i Anàlisi de Text",
-        es: "Entrenamiento de Voz, Cuerpo y Análisis de Texto",
-        en: "Voice, Movement & Script Analysis"
+        ca: "Shakespeare",
+        es: "Shakespeare",
+        en: "Shakespeare"
       },
       role: {
-        ca: "Seminari intensiu",
-        es: "Seminario intensivo",
-        en: "Intensive Workshop"
+        ca: "Interpretació",
+        es: "Interpretación",
+        en: "Acting"
       },
       director: {
-        ca: "Docent / Estudi [Editar]",
-        es: "Docente / Estudio [Editar]",
-        en: "Coach / Studio [Edit]"
+        ca: "Pepe Castejón",
+        es: "Pepe Castejón",
+        en: "Pepe Castejón"
+      },
+      medium: { ca: "Formació", es: "Formación", en: "Training" },
+      highlight: false
+    },
+    {
+      year: "2024–2025",
+      category: "training",
+      project: {
+        ca: "Màscara neutra i Commedia dell'Arte",
+        es: "Máscara neutra y Commedia dell'Arte",
+        en: "Neutral Mask & Commedia dell'Arte"
+      },
+      role: { ca: "Interpretació", es: "Interpretación", en: "Acting" },
+      director: { ca: "Pepe Castejón", es: "Pepe Castejón", en: "Pepe Castejón" },
+      medium: { ca: "Formació", es: "Formación", en: "Training" },
+      highlight: false
+    },
+    {
+      year: "2023–2024",
+      category: "training",
+      project: { ca: "Esgrima escènica", es: "Esgrima escénica", en: "Stage Combat" },
+      role: { ca: "Combat escènic", es: "Combate escénico", en: "Stage combat" },
+      director: { ca: "Isaac Morera", es: "Isaac Morera", en: "Isaac Morera" },
+      medium: { ca: "Formació", es: "Formación", en: "Training" },
+      highlight: false
+    },
+    {
+      year: "2023–2024",
+      category: "training",
+      project: { ca: "Clown", es: "Clown", en: "Clown" },
+      role: { ca: "Interpretació", es: "Interpretación", en: "Acting" },
+      director: { ca: "Miner Montell", es: "Miner Montell", en: "Miner Montell" },
+      medium: { ca: "Formació", es: "Formación", en: "Training" },
+      highlight: false
+    },
+    {
+      year: "2023–2024",
+      category: "training",
+      project: {
+        ca: "Dansa contemporània",
+        es: "Danza contemporánea",
+        en: "Contemporary Dance"
+      },
+      role: { ca: "Dansa", es: "Danza", en: "Dance" },
+      director: { ca: "Valeria Vázquez", es: "Valeria Vázquez", en: "Valeria Vázquez" },
+      medium: { ca: "Formació", es: "Formación", en: "Training" },
+      highlight: false
+    },
+    {
+      year: "2022",
+      category: "training",
+      project: {
+        ca: "Pro-Actor Core Essentials",
+        es: "Pro-Actor Core Essentials",
+        en: "Pro-Actor Core Essentials"
+      },
+      role: { ca: "Interpretació", es: "Interpretación", en: "Acting" },
+      director: {
+        ca: "VADA · Vancouver, Canadà",
+        es: "VADA · Vancouver, Canadá",
+        en: "VADA · Vancouver, Canada"
       },
       medium: { ca: "Formació", es: "Formación", en: "Training" },
       highlight: false

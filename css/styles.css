@@ -1460,6 +1460,36 @@ body.is-ready .curtain {
   gap: 0.5rem;
 }
 
+.curriculum-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.curriculum-downloads__label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.curriculum-downloads__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.curriculum-downloads__link {
+  margin: 0;
+}
+
 .filter-pill {
   padding: 0.5rem 1.05rem;
   font-family: var(--font-mono);
