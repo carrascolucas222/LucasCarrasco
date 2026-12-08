@@ -13,7 +13,7 @@ window.ACTOR_DATA = {
     lastName: "Carrasco",
     birthDate: "2002-12-22", // DD/MM/YYYY: 22/12/2002 — age computed dynamically
     defaultLang: "es",
-    email: "contacto@lucascarrasco.com", // Replace with Lucas's real email
+    email: "carrasco.lucas222@gmail.com",
     phone: "+34 600 000 000",           // Replace with Lucas's or agent's phone
     location: {
       ca: "Barcelona · Disponibilitat nacional i internacional",
@@ -140,8 +140,8 @@ window.ACTOR_DATA = {
         watchBadge: "▶ VEURE ESCENA"
       },
       contact: {
-        index: "06 / CONTACTE & REPRESENTACIÓ",
-        title: "Parlem del pròxim projecte",
+        index: "06 / CONTACTE",
+        title: "Contacte",
         subtitle: "Disponible a Barcelona i a escala internacional per a proves de càsting, self-tapes en 24–48 h, cinema independent, ficció i teatre.",
         directTitle: "Contacte directe",
         copyEmail: "Copiar email",
@@ -291,8 +291,8 @@ window.ACTOR_DATA = {
         watchBadge: "▶ VER ESCENA"
       },
       contact: {
-        index: "06 / CONTACTO & REPRESENTACIÓN",
-        title: "Hablemos del próximo proyecto",
+        index: "06 / CONTACTO",
+        title: "Contacto",
         subtitle: "Disponible en Barcelona y a nivel internacional para pruebas de casting, self-tapes en 24–48 h, cine independiente, ficción y teatro.",
         directTitle: "Contacto directo",
         copyEmail: "Copiar email",
@@ -442,8 +442,8 @@ window.ACTOR_DATA = {
         watchBadge: "▶ WATCH SCENE"
       },
       contact: {
-        index: "06 / CONTACT & REPRESENTATION",
-        title: "Let’s discuss your next project",
+        index: "06 / CONTACT",
+        title: "Contact",
         subtitle: "Based in Barcelona and available internationally for casting calls, 24–48h self-tapes, independent cinema, television drama, and theater.",
         directTitle: "Direct Contact",
         copyEmail: "Copy email",
@@ -492,11 +492,7 @@ window.ACTOR_DATA = {
       type: "film",
       youtubeId: "NEjjSbhPIzo",
       title: { ca: "EL SARTENAZO", es: "EL SARTENAZO", en: "EL SARTENAZO" },
-      category: {
-        ca: "Escena dramàtica · Cinema",
-        es: "Escena dramática · Cine",
-        en: "Dramatic scene · Film"
-      }
+      category: { ca: "Cinema", es: "Cine", en: "Film" }
     },
     {
       id: "escena-cine-02",

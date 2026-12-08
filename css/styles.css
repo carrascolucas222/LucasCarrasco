@@ -2880,3 +2880,74 @@ body.is-ready .reveal-hero:nth-child(5) { transition-delay: 0.32s; }
 @media (prefers-reduced-motion: reduce) {
   .hero-slideshow__image { transition: none; }
 }
+
+/* Minimal, image-led contact section */
+.section-header--simple { grid-template-columns: minmax(0, 1fr); }
+.section--contact {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100svh - var(--header-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(90deg, rgba(9, 8, 7, 0.94) 0%, rgba(9, 8, 7, 0.74) 45%, rgba(9, 8, 7, 0.16) 100%),
+    linear-gradient(0deg, rgba(9, 8, 7, 0.68), transparent 55%),
+    url("../assets/media/photos/lucas-closeup-intense.jpg");
+  background-position: center, center, right center;
+  background-size: 100% 100%, 100% 100%, auto 100%;
+  background-repeat: no-repeat;
+}
+.section--contact > .container { width: min(var(--container-max), calc(100% - 3rem)); }
+.contact-hero { margin: 0 0 2rem; }
+.contact-headline {
+  margin: 0.8rem 0 0;
+  font-style: normal;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  letter-spacing: -0.035em;
+}
+.contact-card {
+  width: min(100%, 700px);
+  padding: clamp(1.5rem, 3.4vw, 2.6rem);
+  border: 1px solid rgba(242, 239, 233, 0.2);
+  background: rgba(13, 12, 10, 0.68);
+  backdrop-filter: blur(12px);
+}
+.contact-card__label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: var(--accent-bright);
+}
+.contact-card .contact-email {
+  margin: 0.55rem 0 1.25rem;
+  font-size: clamp(1.4rem, 3.4vw, 2.6rem);
+}
+.section--contact .page-pager { border-color: rgba(242, 239, 233, 0.18); }
+.footer-socials .footer-email {
+  display: inline-flex;
+  width: auto;
+  height: 30px;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+}
+.footer-socials .footer-email svg { width: 18px; height: 18px; }
+
+@media (max-width: 600px) {
+  .section--contact {
+    min-height: calc(100svh - var(--header-h));
+    background-image:
+      linear-gradient(90deg, rgba(9, 8, 7, 0.82), rgba(9, 8, 7, 0.48)),
+      linear-gradient(0deg, rgba(9, 8, 7, 0.8), transparent 70%),
+      url("../assets/media/photos/lucas-closeup-intense.jpg");
+    background-position: center, center, right center;
+    background-size: 100% 100%, 100% 100%, auto 100%;
+  }
+  .section--contact > .container { width: calc(100% - 2rem); }
+  .contact-card .contact-email { font-size: clamp(1.25rem, 6vw, 1.8rem); }
+  .footer-socials { flex-wrap: wrap; gap: 0.65rem; }
+  .footer-socials .footer-email { width: 100%; margin-top: 0.3rem; }
+}

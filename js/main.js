@@ -280,23 +280,6 @@
       btn.setAttribute("aria-pressed", String(active));
     });
 
-    // Update form placeholders & project type options
-    const nameInput = $("#inqName");
-    const emailInput = $("#inqEmail");
-    const msgInput = $("#inqMessage");
-    const typeSelect = $("#inqType");
-    if (nameInput) nameInput.placeholder = dict.contact.fieldNamePh;
-    if (emailInput) emailInput.placeholder = dict.contact.fieldEmailPh;
-    if (msgInput) msgInput.placeholder = dict.contact.fieldMessagePh;
-    if (typeSelect) {
-      typeSelect.innerHTML = dict.contact.fieldTypes
-        .map((opt) => `<option value="${opt}">${opt}</option>`)
-        .join("");
-    }
-
-    // Update location & coordinates
-    const locEl = $("#contactLocation");
-    if (locEl) locEl.textContent = DATA.meta.location[state.lang];
     if (typeof window._updateHeroSlideLabels === "function") window._updateHeroSlideLabels();
 
     renderSceneLibrary();
@@ -684,16 +667,15 @@
   }
 
   /* ------------------------------------------------------------------------
-     Contact, Copy Email, Comp Card Print & Inquiry Mailto
+     Contact links and email actions
      ------------------------------------------------------------------------ */
   function initContact() {
     const email = DATA.meta.email;
     const emailLink = $("#contactEmailLink");
     const mobileEmail = $("#mobileEmail");
+    const footerEmail = $("#footerEmail");
     const copyBtn = $("#copyEmailBtn");
     const copyLabel = $("#copyEmailLabel");
-    const form = $("#contactForm");
-    const feedback = $("#formFeedback");
 
     if (emailLink) {
       emailLink.textContent = email;
@@ -703,15 +685,16 @@
       mobileEmail.textContent = email;
       mobileEmail.href = `mailto:${email}`;
     }
+    if (footerEmail) {
+      footerEmail.href = `mailto:${email}`;
+      const emailText = footerEmail.querySelector("span");
+      if (emailText) emailText.textContent = email;
+    }
 
-    const ig = $("#linkInstagram");
-    const youtube = $("#linkYoutube");
     const headerIg = $("#headerInstagram");
     const headerYoutube = $("#headerYoutube");
     const footerIg = $("#footerInstagram");
     const footerYoutube = $("#footerYoutube");
-    if (ig) ig.href = DATA.meta.socials.instagram;
-    if (youtube) youtube.href = DATA.meta.socials.youtube;
     if (headerIg) headerIg.href = DATA.meta.socials.instagram;
     if (headerYoutube) headerYoutube.href = DATA.meta.socials.youtube;
     if (footerIg) footerIg.href = DATA.meta.socials.instagram;
@@ -738,37 +721,8 @@
       });
     }
 
-    ["#printDossierBtn", "#contactDossierBtn"].forEach((sel) => {
-      const btn = $(sel);
-      if (btn) btn.addEventListener("click", () => window.print());
-    });
-
-    if (form) {
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = ($("#inqName")?.value || "").trim();
-        const sender = ($("#inqEmail")?.value || "").trim();
-        const type = $("#inqType")?.value || "";
-        const message = ($("#inqMessage")?.value || "").trim();
-        const dict = DATA.i18n[state.lang].contact;
-
-        if (!name || !sender || !message) {
-          if (feedback) feedback.textContent = dict.formWarn;
-          return;
-        }
-
-        const subject = encodeURIComponent(`[Casting / Contacto] ${type} — ${name}`);
-        const body = encodeURIComponent(
-          `Nombre / Productora: ${name}\nEmail: ${sender}\nTipo de proyecto: ${type}\n\n${message}`
-        );
-
-        if (feedback) {
-          feedback.textContent = `${dict.formSuccess} ${email}`;
-        }
-        showToast(dict.draftReady);
-        window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
-      });
-    }
+    const printBtn = $("#printDossierBtn");
+    if (printBtn) printBtn.addEventListener("click", () => window.print());
 
     const yearEl = $("#footerYear");
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
