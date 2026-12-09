@@ -537,11 +537,11 @@ window.ACTOR_DATA = {
   ],
 
   photos: [
-    "_DSC6302.jpg", "_DSC6306.jpg", "_DSC6352.jpg", "_DSC6372.jpg", "_DSC6507.jpg",
-    "_DSC6533.jpg", "_DSC6542.jpg", "_DSC6570.jpg", "_DSC6605.jpg", "_DSC6614.jpg",
-    "_DSC6616.jpg", "_DSC6641.jpg", "_DSC6647.jpg", "_DSC6673.jpg", "_DSC6682.jpg",
-    "_DSC6756.jpg", "_DSC6758.jpg", "_DSC6825.jpg", "_DSC6835.jpg", "Captura 2.PNG",
-    "Captura.PNG", "IMG_20240826_222647_403.jpg"
+    "_DSC6372.jpg", "_DSC6302.jpg", "Captura.PNG", "_DSC6352.jpg", "_DSC6673.jpg",
+    "_DSC6507.jpg", "IMG_20240826_222647_403.jpg", "_DSC6570.jpg", "_DSC6533.jpg",
+    "Captura 2.PNG", "_DSC6605.jpg", "_DSC6647.jpg", "_DSC6306.jpg", "_DSC6682.jpg",
+    "_DSC6542.jpg", "_DSC6641.jpg", "_DSC6614.jpg", "_DSC6756.jpg", "_DSC6616.jpg",
+    "_DSC6758.jpg", "_DSC6825.jpg", "_DSC6835.jpg"
   ].map((file, index) => {
     const id = file.replace(/\.[^.]+$/, "").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase();
     const path = `assets/media/photos/book/${encodeURIComponent(file)}`;
