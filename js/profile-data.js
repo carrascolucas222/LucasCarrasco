@@ -524,7 +524,7 @@ window.ACTOR_DATA = {
       id,
       index: String(index + 1).padStart(2, "0"),
       full: path,
-      thumb: `assets/media/photos/book/thumbs/${id}.jpg`,
+      thumb: `assets/media/photos/book/thumbs/${id}.jpg?v=2`,
       downloadName: file,
       alt: { ca: "Lucas Carrasco", es: "Lucas Carrasco", en: "Lucas Carrasco" }
     };
