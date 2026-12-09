@@ -263,13 +263,6 @@
         </div>
 
         <div class="book-toolbar">
-          <div class="filter-bar" id="photoFilters" role="tablist" aria-label="Filtrar fotografías">
-            <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true" data-i18n="book.filters.all">Todas</button>
-            <button type="button" class="filter-pill" data-filter="closeup" role="tab" aria-selected="false" data-i18n="book.filters.closeup">Primer plano</button>
-            <button type="button" class="filter-pill" data-filter="editorial" role="tab" aria-selected="false" data-i18n="book.filters.editorial">Editorial</button>
-            <button type="button" class="filter-pill" data-filter="casting" role="tab" aria-selected="false" data-i18n="book.filters.casting">Casting</button>
-          </div>
-
           <button type="button" class="btn-inline-action" id="printDossierBtn">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
               <path d="M4 5V2.5h8V5M4 11.5H2.5V6.5h11v5H12M4.5 9.5h7v4h-7v-4z"/>
@@ -512,13 +505,12 @@
   <!-- =================================================================
        EDITORIAL PHOTO LIGHTBOX
        ================================================================= -->
-  <div class="modal lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+  <div class="modal lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Galería fotográfica" aria-hidden="true">
     <div class="modal__backdrop" data-close-modal="lightbox"></div>
     <div class="lightbox__shell">
       <header class="lightbox__bar">
         <div class="lightbox__meta">
-          <span class="mono-meta" id="lightboxCounter">01 / 06</span>
-          <h3 class="lightbox__title" id="lightboxTitle">Estudio · Cuerpo Entero</h3>
+          <span class="mono-meta" id="lightboxCounter">01 / 22</span>
         </div>
         <div class="lightbox__actions">
           <a href="#" download class="lightbox__download" id="lightboxDownload">
@@ -545,7 +537,6 @@
 
         <figure class="lightbox__figure">
           <img src="assets/media/photos/lucas-editorial-stool.jpg" alt="Lucas Carrasco" id="lightboxImg" />
-          <figcaption class="lightbox__caption" id="lightboxSpecs">4000 × 6000 · Color</figcaption>
         </figure>
 
         <button type="button" class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Foto siguiente">

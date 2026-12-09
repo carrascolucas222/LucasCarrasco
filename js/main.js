@@ -19,7 +19,6 @@
   const state = {
     lang: VALID_LANGS.includes(savedLang) ? savedLang : DATA.meta.defaultLang || "es",
     activeView: "inicio",
-    photoFilter: "all",
     creditFilter: "all",
     sceneFilter: "all",
     lightboxIndex: 0,
@@ -413,35 +412,21 @@
 
     const lang = state.lang;
     const viewLabel = DATA.i18n[lang].book.viewAction;
-    state.visiblePhotos =
-      state.photoFilter === "all"
-        ? DATA.photos.slice()
-        : DATA.photos.filter((p) => p.category === state.photoFilter);
-
-    grid.classList.toggle("is-staggered", state.photoFilter === "all");
+    state.visiblePhotos = DATA.photos.slice();
+    grid.classList.remove("is-staggered");
 
     grid.innerHTML = state.visiblePhotos
       .map(
         (photo, idx) => `
-          <figure class="photo-card" data-photo-idx="${idx}" tabindex="0" role="button" aria-label="${photo.title[lang]} — ${viewLabel}">
+          <figure class="photo-card" data-photo-idx="${idx}" tabindex="0" role="button" aria-label="${viewLabel} ${idx + 1}">
             <div class="photo-card__frame">
               <img
                 src="${photo.thumb}"
                 alt="${photo.alt[lang]}"
                 class="photo-card__img"
-                width="840"
-                height="1260"
                 loading="lazy"
               />
-              <div class="photo-card__overlay">
-                <span class="photo-card__tag">${photo.tag[lang]}</span>
-                <span class="photo-card__zoom">${viewLabel} +</span>
-              </div>
             </div>
-            <figcaption class="photo-card__caption">
-              <span class="photo-card__title">${photo.title[lang]}</span>
-              <span class="photo-card__index">${photo.index}</span>
-            </figcaption>
           </figure>
         `
       )
@@ -477,26 +462,20 @@
   function updateLightboxContent() {
     const photo = activeLightboxList[state.lightboxIndex];
     if (!photo) return;
-    const lang = state.lang;
-
     const img = $("#lightboxImg");
-    const title = $("#lightboxTitle");
     const counter = $("#lightboxCounter");
-    const specs = $("#lightboxSpecs");
     const dl = $("#lightboxDownload");
 
     if (img) {
       img.src = photo.full;
-      img.alt = photo.alt[lang];
+      img.alt = "Lucas Carrasco";
     }
-    if (title) title.textContent = photo.title[lang];
     if (counter) {
       counter.textContent = `${String(state.lightboxIndex + 1).padStart(2, "0")} / ${String(activeLightboxList.length).padStart(2, "0")}`;
     }
-    if (specs) specs.textContent = `${photo.tag[lang].toUpperCase()} · ${photo.specs}`;
     if (dl) {
       dl.href = photo.full;
-      dl.setAttribute("download", `Lucas-Carrasco-${photo.id}.jpg`);
+      dl.setAttribute("download", `Lucas-Carrasco-${photo.downloadName}`);
     }
   }
 
@@ -510,18 +489,6 @@
   }
 
   function initGalleryAndLightbox() {
-    $$("#photoFilters .filter-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        state.photoFilter = pill.getAttribute("data-filter");
-        $$("#photoFilters .filter-pill").forEach((p) => {
-          const active = p === pill;
-          p.classList.toggle("is-active", active);
-          p.setAttribute("aria-selected", String(active));
-        });
-        renderPhotoGrid();
-      });
-    });
-
     // Hero portraits open directly in full-res Lightbox
     const heroMain = $("#heroMainFigure");
     const heroInset = $("#heroInsetBtn");

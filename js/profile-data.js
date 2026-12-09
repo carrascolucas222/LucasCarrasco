@@ -537,121 +537,23 @@ window.ACTOR_DATA = {
   ],
 
   photos: [
-    {
-      id: "editorial-stool",
-      index: "01",
-      category: "editorial",
-      full: "assets/media/photos/lucas-editorial-stool.jpg",
-      thumb: "assets/media/photos/lucas-editorial-stool-md.jpg",
-      title: {
-        ca: "Estudi · Cos Sencer",
-        es: "Estudio · Cuerpo Entero",
-        en: "Studio · Full Length"
-      },
-      tag: { ca: "Editorial", es: "Editorial", en: "Editorial" },
-      specs: "4000 × 6000 · Color",
-      alt: {
-        ca: "Lucas Carrasco assegut en un tamboret d'estudi amb jaqueta de cuir negra i llum lateral dramàtica",
-        es: "Lucas Carrasco sentado en taburete de estudio con chaqueta de cuero negra y luz lateral dramática",
-        en: "Lucas Carrasco seated on a studio stool in black leather jacket under dramatic diagonal lighting"
-      }
-    },
-    {
-      id: "closeup-intense",
-      index: "02",
-      category: "closeup",
-      full: "assets/media/photos/lucas-closeup-intense.jpg",
-      thumb: "assets/media/photos/lucas-closeup-intense-md.jpg",
-      title: {
-        ca: "Primer Pla · Intensitat",
-        es: "Primer Plano · Intensidad",
-        en: "Close-Up · Dramatic Gaze"
-      },
-      tag: { ca: "Primer pla", es: "Primer plano", en: "Close-Up" },
-      specs: "4000 × 6000 · Color",
-      alt: {
-        ca: "Primer pla cinematogràfic de Lucas Carrasco mirant a càmera amb il·luminació suau lateral",
-        es: "Primer plano cinematográfico de Lucas Carrasco mirando a cámara con iluminación suave lateral",
-        en: "Cinematic tight close-up portrait of Lucas Carrasco with soft side-key lighting"
-      }
-    },
-    {
-      id: "portrait-studio",
-      index: "03",
-      category: "editorial",
-      full: "assets/media/photos/lucas-portrait-studio.jpg",
-      thumb: "assets/media/photos/lucas-portrait-studio-md.jpg",
-      title: {
-        ca: "Retrat d'Estudi · Negre",
-        es: "Retrato de Estudio · Negro",
-        en: "Studio Portrait · Noir"
-      },
-      tag: { ca: "Editorial", es: "Editorial", en: "Editorial" },
-      specs: "4000 × 6000 · Color",
-      alt: {
-        ca: "Retrat de pla mitjà de Lucas Carrasco amb samarreta negra i gest expressiu",
-        es: "Retrato de medio plano de Lucas Carrasco con camiseta negra y gesto expresivo",
-        en: "Medium studio portrait of Lucas Carrasco in black tee with sculptural hand gesture"
-      }
-    },
-    {
-      id: "mid-portrait",
-      index: "04",
-      category: "closeup",
-      full: "assets/media/photos/lucas-mid-portrait.jpg",
-      thumb: "assets/media/photos/lucas-mid-portrait-md.jpg",
-      title: {
-        ca: "Mirada Directa · Càmera",
-        es: "Mirada Directa · Cámara",
-        en: "Direct Gaze · Screen Test"
-      },
-      tag: { ca: "Primer pla", es: "Primer plano", en: "Close-Up" },
-      specs: "4000 × 6000 · Color",
-      alt: {
-        ca: "Pla mitjà curt de Lucas Carrasco amb samarreta negra sense mànigues sobre fons neutre",
-        es: "Plano medio corto de Lucas Carrasco con camiseta negra sin mangas sobre fondo neutro",
-        en: "Medium close-up of Lucas Carrasco in black tank against a neutral studio backdrop"
-      }
-    },
-    {
-      id: "profile",
-      index: "05",
-      category: "casting",
-      full: "assets/media/photos/lucas-profile.jpg",
-      thumb: "assets/media/photos/lucas-profile-md.jpg",
-      title: {
-        ca: "Estudi de Perfil",
-        es: "Estudio de Perfil",
-        en: "Side Profile Study"
-      },
-      tag: { ca: "Càsting", es: "Casting", en: "Casting" },
-      specs: "4000 × 6000 · Color",
-      alt: {
-        ca: "Fotografia de perfil de Lucas Carrasco per a fitxa de direcció de càsting",
-        es: "Fotografía de perfil de Lucas Carrasco para ficha de dirección de casting",
-        en: "Clean casting side-profile photograph of Lucas Carrasco"
-      }
-    },
-    {
-      id: "headshot-white",
-      index: "06",
-      category: "casting",
-      full: "assets/media/photos/lucas-headshot-white.jpg",
-      thumb: "assets/media/photos/lucas-headshot-white-md.jpg",
-      title: {
-        ca: "Headshot Natural · Blanc",
-        es: "Headshot Natural · Blanco",
-        en: "Natural Casting Headshot"
-      },
-      tag: { ca: "Càsting", es: "Casting", en: "Casting" },
-      specs: "4000 × 6000 · Color",
-      alt: {
-        ca: "Retrat natural de càsting de Lucas Carrasco amb samarreta blanca sobre fons neutre",
-        es: "Retrato natural de casting de Lucas Carrasco con camiseta blanca sobre fondo neutro",
-        en: "Clean natural casting headshot of Lucas Carrasco in white t-shirt"
-      }
-    }
-  ],
+    "_DSC6302.jpg", "_DSC6306.jpg", "_DSC6352.jpg", "_DSC6372.jpg", "_DSC6507.jpg",
+    "_DSC6533.jpg", "_DSC6542.jpg", "_DSC6570.jpg", "_DSC6605.jpg", "_DSC6614.jpg",
+    "_DSC6616.jpg", "_DSC6641.jpg", "_DSC6647.jpg", "_DSC6673.jpg", "_DSC6682.jpg",
+    "_DSC6756.jpg", "_DSC6758.jpg", "_DSC6825.jpg", "_DSC6835.jpg", "Captura 2.PNG",
+    "Captura.PNG", "IMG_20240826_222647_403.jpg"
+  ].map((file, index) => {
+    const id = file.replace(/\.[^.]+$/, "").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase();
+    const path = `assets/media/photos/book/${encodeURIComponent(file)}`;
+    return {
+      id,
+      index: String(index + 1).padStart(2, "0"),
+      full: path,
+      thumb: `assets/media/photos/book/thumbs/${id}.jpg`,
+      downloadName: file,
+      alt: { ca: "Lucas Carrasco", es: "Lucas Carrasco", en: "Lucas Carrasco" }
+    };
+  }),
 
   credits: [
     {
