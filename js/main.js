@@ -688,9 +688,6 @@
       });
     }
 
-    const printBtn = $("#printDossierBtn");
-    if (printBtn) printBtn.addEventListener("click", () => window.print());
-
     const yearEl = $("#footerYear");
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   }

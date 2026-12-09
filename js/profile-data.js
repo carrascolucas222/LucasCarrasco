@@ -79,17 +79,9 @@ window.ACTOR_DATA = {
       },
       book: {
         index: "03 / BOOK FOTOGRÀFIC",
-        title: "Estudi & Registre",
-        subtitle: "Selecció fotogràfica d'estudi orientada a direcció de càsting: primers plans, perfil i editorial de cos sencer.",
-        filters: {
-          all: "Totes",
-          closeup: "Primer pla",
-          editorial: "Editorial",
-          casting: "Càsting"
-        },
+        title: "Book",
         viewAction: "Ampliar",
-        downloadPhoto: "Descarregar foto HD",
-        printDossier: "Imprimir Dossier / Comp Card"
+        downloadPhoto: "Descarregar foto HD"
       },
       profile: {
         index: "04 / PERFIL ARTÍSTIC",
@@ -230,17 +222,9 @@ window.ACTOR_DATA = {
       },
       book: {
         index: "03 / BOOK FOTOGRÁFICO",
-        title: "Estudio & Registro",
-        subtitle: "Selección fotográfica de estudio orientada a dirección de casting: primeros planos, perfil y editorial de cuerpo entero.",
-        filters: {
-          all: "Todas",
-          closeup: "Primer plano",
-          editorial: "Editorial",
-          casting: "Casting"
-        },
+        title: "Book",
         viewAction: "Ampliar",
-        downloadPhoto: "Descargar foto HD",
-        printDossier: "Imprimir Dossier / Comp Card"
+        downloadPhoto: "Descargar foto HD"
       },
       profile: {
         index: "04 / PERFIL ARTÍSTICO",
@@ -381,17 +365,9 @@ window.ACTOR_DATA = {
       },
       book: {
         index: "03 / PHOTOGRAPHY BOOK",
-        title: "Studio & Range",
-        subtitle: "Curated studio portraits for casting directors: dramatic close-ups, clean casting headshots, profile, and full-length editorial.",
-        filters: {
-          all: "All",
-          closeup: "Close-Up",
-          editorial: "Editorial",
-          casting: "Casting"
-        },
+        title: "Book",
         viewAction: "Inspect",
-        downloadPhoto: "Download HD Photo",
-        printDossier: "Print Casting Comp Card"
+        downloadPhoto: "Download HD Photo"
       },
       profile: {
         index: "04 / ACTOR PROFILE",
