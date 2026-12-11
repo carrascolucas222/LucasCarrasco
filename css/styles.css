@@ -2953,7 +2953,7 @@ body.is-ready .reveal-hero:nth-child(5) { transition-delay: 0.32s; }
   background-image:
     linear-gradient(90deg, rgba(9, 8, 7, 0.94) 0%, rgba(9, 8, 7, 0.78) 38%, rgba(9, 8, 7, 0.16) 100%),
     linear-gradient(0deg, rgba(9, 8, 7, 0.60), transparent 55%),
-    url("../assets/media/photos/home-stage.png");
+    url("../assets/media/photos/home-stage.jpg");
   background-position: center, center, right center;
   background-size: 100% 100%, 100% 100%, auto 100%;
   background-repeat: no-repeat;
@@ -2983,7 +2983,7 @@ body.is-ready .reveal-hero:nth-child(5) { transition-delay: 0.32s; }
     background-image:
       linear-gradient(90deg, rgba(9, 8, 7, 0.76), rgba(9, 8, 7, 0.24)),
       linear-gradient(0deg, rgba(9, 8, 7, 0.84), rgba(9, 8, 7, 0.04) 75%),
-      url("../assets/media/photos/home-stage.png");
+      url("../assets/media/photos/home-stage.jpg");
     background-position: center, center, right center;
     background-size: 100% 100%, 100% 100%, auto min(74svh, 560px);
   }
@@ -2994,3 +2994,4 @@ body.is-ready .reveal-hero:nth-child(5) { transition-delay: 0.32s; }
   .hero__title { font-size: clamp(4.5rem, 17vw, 6.5rem); }
   .hero__cta-row { flex-wrap: wrap; }
 }
+
