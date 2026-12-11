@@ -199,10 +199,10 @@
     if (!image) return;
 
     const slides = [
-      "assets/media/photos/lucas-hero-editorial.jpg",
-      "assets/media/photos/lucas-portrait-studio.jpg",
-      "assets/media/photos/lucas-closeup-intense.jpg",
-      "assets/media/photos/lucas-mid-portrait.jpg"
+      "assets/media/photos/home-slides/1.jpg",
+      "assets/media/photos/home-slides/2.jpg",
+      "assets/media/photos/home-slides/3.jpg",
+      "assets/media/photos/home-slides/4.jpg"
     ];
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let activeSlide = 0;
@@ -283,6 +283,7 @@
 
     renderSceneLibrary();
     renderPhotoGrid();
+    renderCollageGrid();
     renderProfile();
     renderCredits();
   }
@@ -444,6 +445,52 @@
     });
   }
 
+  function renderCollageGrid() {
+    const grid = $("#collageGrid");
+    if (!grid) return;
+    const photos = DATA.collagePhotos || [];
+    const lang = state.lang;
+    const viewLabel = DATA.i18n[lang].book.viewAction;
+    grid.innerHTML = photos.map((photo, idx) => `
+      <figure class="collage-card" data-photo-idx="${idx}" tabindex="0" role="button" aria-label="${viewLabel} ${idx + 1}">
+        <div class="collage-card__frame">
+          <img src="${photo.thumb}" alt="${photo.alt[lang]}" class="collage-card__img" width="${photo.width}" height="${photo.height}" loading="lazy" />
+        </div>
+      </figure>
+    `).join("");
+    $$(".collage-card", grid).forEach((card) => {
+      const open = () => openLightbox(Number(card.getAttribute("data-photo-idx")), photos);
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); }
+      });
+    });
+  }
+
+  function initBookTabs() {
+    const tabs = $$(".book-tab");
+    if (!tabs.length) return;
+    const activate = (tab) => {
+      tabs.forEach((item) => {
+        const active = item === tab;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-selected", String(active));
+        item.tabIndex = active ? 0 : -1;
+        const panel = document.getElementById(item.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !active;
+      });
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activate(tab));
+      tab.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (index + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+        tabs[nextIndex].focus();
+        activate(tabs[nextIndex]);
+      });
+    });
+  }
   let activeLightboxList = DATA.photos;
 
   function openLightbox(index, list = DATA.photos) {
@@ -574,51 +621,31 @@
     if (!rowsEl) return;
 
     const lang = state.lang;
-    const filtered =
-      state.creditFilter === "all"
-        ? DATA.credits
-        : DATA.credits.filter((c) => c.category === state.creditFilter);
-
+    const filtered = state.creditFilter === "all"
+      ? DATA.credits
+      : DATA.credits.filter((item) => item.category === state.creditFilter);
     const watchBadgeText = DATA.i18n[lang].credits.watchBadge;
 
-    rowsEl.innerHTML = filtered
-      .map((item) => {
-        const highlightClass = item.highlight ? "is-highlight" : "";
-        const badge = item.highlight ? `<span class="credit-row__watch">${watchBadgeText}</span>` : "";
-        return `
-          <div class="credit-row ${highlightClass}" ${item.highlight ? 'role="button" tabindex="0" data-video-id="' + (item.youtubeId || "") + '" data-video-title="' + item.project[lang] + '"' : ""}>
-            <span class="credit-row__year">${item.year}</span>
-            <span class="credit-row__project">${item.project[lang]} ${badge}</span>
-            <span class="credit-row__role">${item.role[lang]}</span>
-            <span class="credit-row__director">${item.director[lang]}</span>
-            <span class="credit-row__medium">${item.medium[lang]}</span>
-          </div>
-        `;
-      })
-      .join("");
-
-    $$(".credit-row.is-highlight", rowsEl).forEach((row) => {
-      const trigger = () => {
-        if (typeof window._openCinemaModal === "function") {
-          const videoId = row.getAttribute("data-video-id");
-          const videoTitle = row.getAttribute("data-video-title");
-          if (videoId && typeof window._openYouTubeModal === "function") {
-            window._openYouTubeModal(videoId, videoTitle);
-          } else {
-            window._openCinemaModal();
-          }
-        }
-      };
-      row.addEventListener("click", trigger);
-      row.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          trigger();
-        }
-      });
-    });
+    rowsEl.innerHTML = filtered.map((item) => {
+      const hasVideo = Boolean(item.youtubeId);
+      const rowTag = hasVideo ? "a" : "div";
+      const linkAttrs = hasVideo
+        ? `href="https://youtu.be/${encodeURIComponent(item.youtubeId)}" target="_blank" rel="noopener noreferrer" aria-label="${item.project[lang]} · ${watchBadgeText}"`
+        : "";
+      const highlightClass = item.highlight ? "is-highlight" : "";
+      const linkClass = hasVideo ? "credit-row--linked" : "";
+      const badge = item.highlight ? `<span class="credit-row__watch">${watchBadgeText}</span>` : "";
+      return `
+        <${rowTag} class="credit-row ${highlightClass} ${linkClass}" ${linkAttrs}>
+          <span class="credit-row__year">${item.year}</span>
+          <span class="credit-row__project">${item.project[lang]} ${badge}</span>
+          <span class="credit-row__role">${item.role[lang]}</span>
+          <span class="credit-row__director">${item.director[lang]}</span>
+          <span class="credit-row__medium">${item.medium[lang]}</span>
+        </${rowTag}>
+      `;
+    }).join("");
   }
-
   function initCreditsFilters() {
     $$("#creditsFilters .filter-pill").forEach((pill) => {
       pill.addEventListener("click", () => {
@@ -715,6 +742,7 @@
     initVideoPlayer();
     initSceneFilters();
     initGalleryAndLightbox();
+    initBookTabs();
     initCreditsFilters();
     initContact();
     applyLanguage(state.lang);
@@ -726,3 +754,6 @@
     init();
   }
 })();
+
+
+

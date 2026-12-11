@@ -16,7 +16,7 @@
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B0A09'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-style='italic' fill='%23EFECE6'%3ELC%3C/text%3E%3C/svg%3E" />
 
-  <link rel="stylesheet" href="css/styles.css?v=home-dec11-v2" />
+  <link rel="stylesheet" href="css/styles.css?v=collage-dec11-v1" />
 </head>
 <body class="is-loading">
   <!-- Subtle 35mm Film Grain Overlay -->
@@ -110,6 +110,9 @@
          VIEW 00 — INICIO / COVER PAGE
          ================================================================= -->
     <section class="page-view hero is-active" id="inicio" data-view="inicio" aria-label="Inicio">
+      <div class="hero__background" aria-hidden="true">
+        <img src="assets/media/photos/home-slides/1.jpg" alt="" class="hero-slideshow__image hero__background-image" id="heroSlideImage" width="4000" height="6000" fetchpriority="high" />
+      </div>
       <div class="hero__ambient" aria-hidden="true"></div>
       <div class="container hero__grid">
         <div class="hero__content">
@@ -137,6 +140,11 @@
             </a>
           </div>
         </div>
+      </div>
+      <div class="hero-slideshow__controls hero__background-controls" aria-label="Controles de fotografías">
+        <button type="button" class="hero-slideshow__control" id="heroSlidePrev" aria-label="Foto anterior">‹</button>
+        <button type="button" class="hero-slideshow__control" id="heroSlideToggle" aria-label="Pausar fotos">Ⅱ</button>
+        <button type="button" class="hero-slideshow__control" id="heroSlideNext" aria-label="Foto siguiente">›</button>
       </div>
     </section>
 
@@ -241,9 +249,19 @@
           </div>
         </div>
 
-        <!-- Staggered Editorial Portrait Gallery -->
-        <div class="lookbook-grid" id="lookbookGrid">
-          <!-- Populated from js/profile-data.js -->
+        <div class="book-tabs" role="tablist" aria-label="Galería del Book">
+          <button type="button" class="book-tab is-active" id="bookTabPhotos" role="tab" aria-selected="true" aria-controls="bookPhotosPanel" tabindex="0" data-i18n="book.tabs.photos">Book</button>
+          <button type="button" class="book-tab" id="bookTabCollage" role="tab" aria-selected="false" aria-controls="bookCollagePanel" tabindex="-1" data-i18n="book.tabs.collage">Collage</button>
+        </div>
+        <div class="book-panel" id="bookPhotosPanel" role="tabpanel" aria-labelledby="bookTabPhotos">
+          <div class="lookbook-grid" id="lookbookGrid"><!-- Populated from js/profile-data.js --></div>
+        </div>
+        <div class="book-panel" id="bookCollagePanel" role="tabpanel" aria-labelledby="bookTabCollage" hidden>
+          <header class="collage-intro">
+            <h3 data-i18n="book.collageTitle">Colección de recuerdos</h3>
+            <p data-i18n="book.collageDescription">Momentos compartidos en escena, con compañeros y equipo de trabajo.</p>
+          </header>
+          <div class="collage-grid" id="collageGrid"></div>
         </div>
 
         <nav class="page-pager" aria-label="Navegación entre secciones">
@@ -521,10 +539,12 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/profile-data.js?v=book-photo-dec11"></script>
-  <script src="js/main.js"></script>
+  <script src="js/profile-data.js?v=collage-dec11-v2"></script>
+  <script src="js/main.js?v=collage-dec11-v2"></script>
 </body>
 </html>
+
+
 
 
 

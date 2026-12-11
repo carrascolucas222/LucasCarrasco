@@ -81,7 +81,10 @@ window.ACTOR_DATA = {
         index: "03 / BOOK FOTOGRÀFIC",
         title: "Book",
         viewAction: "Ampliar",
-        downloadPhoto: "Descarregar foto HD"
+        downloadPhoto: "Descarregar foto HD",
+        tabs: { photos: "Book", collage: "Collage" },
+        collageTitle: "Col·lecció de records",
+        collageDescription: "Moments compartits a escena, amb companys i equip de treball."
       },
       profile: {
         index: "04 / PERFIL ARTÍSTIC",
@@ -126,7 +129,7 @@ window.ACTOR_DATA = {
         },
         colYear: "ANY",
         colProject: "PROJECTE / FORMACIÓ",
-        colRole: "ROL / ESPECIALITAT",
+        colRole: "REPARTIMENT / ROL",
         colDirector: "DIRECCIÓ / CENTRE",
         colCategory: "ÀMBIT",
         watchBadge: "▶ VEURE ESCENA"
@@ -224,7 +227,10 @@ window.ACTOR_DATA = {
         index: "03 / BOOK FOTOGRÁFICO",
         title: "Book",
         viewAction: "Ampliar",
-        downloadPhoto: "Descargar foto HD"
+        downloadPhoto: "Descargar foto HD",
+        tabs: { photos: "Book", collage: "Collage" },
+        collageTitle: "Colección de recuerdos",
+        collageDescription: "Momentos compartidos en escena, con compañeros y equipo de trabajo."
       },
       profile: {
         index: "04 / PERFIL ARTÍSTICO",
@@ -269,7 +275,7 @@ window.ACTOR_DATA = {
         },
         colYear: "AÑO",
         colProject: "PROYECTO / FORMACIÓN",
-        colRole: "ROL / ESPECIALIDAD",
+        colRole: "REPARTO / ROL",
         colDirector: "DIRECCIÓN / CENTRO",
         colCategory: "ÁMBITO",
         watchBadge: "▶ VER ESCENA"
@@ -367,7 +373,10 @@ window.ACTOR_DATA = {
         index: "03 / PHOTOGRAPHY BOOK",
         title: "Book",
         viewAction: "Inspect",
-        downloadPhoto: "Download HD Photo"
+        downloadPhoto: "Download HD Photo",
+        tabs: { photos: "Book", collage: "Collage" },
+        collageTitle: "A collection of memories",
+        collageDescription: "Moments on stage shared with fellow performers and the crew."
       },
       profile: {
         index: "04 / ACTOR PROFILE",
@@ -412,7 +421,7 @@ window.ACTOR_DATA = {
         },
         colYear: "YEAR",
         colProject: "PROJECT / TRAINING",
-        colRole: "ROLE / FOCUS",
+        colRole: "CAST / ROLE",
         colDirector: "DIRECTOR / SCHOOL",
         colCategory: "FIELD",
         watchBadge: "▶ WATCH SCENE"
@@ -530,27 +539,120 @@ window.ACTOR_DATA = {
     };
   }),
 
+  collagePhotos: [
+    "_DSC4459.jpg",
+    "_DSC4472.jpg",
+    "20241127_194703.jpg",
+    "20241216_183844.jpg",
+    "20250225_185806.jpg",
+    "aladin 1.PNG",
+    "aladin 2.PNG",
+    "Captura.PNG",
+    "IMG_20240826_222647_403.jpg",
+    "IMG_8774.JPG",
+    "IMG_9117.JPG",
+    "IMG-20260524-WA0005.jpg",
+    "WhatsApp Image 2026-12-09 at 11.53.18.jpeg",
+    "WhatsApp Image 2026-12-09 at 11.53.19 (2).jpeg",
+    "WhatsApp Image 2026-12-09 at 11.53.19.jpeg",
+    "WhatsApp Image 2026-12-09 at 11.53.20 (1).jpeg",
+    "WhatsApp Image 2026-12-09 at 11.53.20 (2).jpeg",
+    "WhatsApp Image 2026-12-09 at 11.53.20.jpeg",
+    "WhatsApp Image 2026-12-09 at 11.53.21 (2).jpeg",
+  ].map((file) => {
+    const id = file.replace(/\.[^.]+$/, "").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase();
+    const path = `assets/media/photos/collage/${encodeURIComponent(file)}`;
+    const dimensions = {
+    "_DSC4459.jpg": [1067, 1600],
+    "_DSC4472.jpg": [1067, 1600],
+    "20241127_194703.jpg": [694, 928],
+    "20241216_183844.jpg": [694, 928],
+    "20250225_185806.jpg": [694, 928],
+    "aladin 1.PNG": [769, 807],
+    "aladin 2.PNG": [766, 822],
+    "Captura.PNG": [565, 629],
+    "IMG_20240826_222647_403.jpg": [1125, 750],
+    "IMG_8774.JPG": [1600, 1067],
+    "IMG_9117.JPG": [1600, 1067],
+    "IMG-20260524-WA0005.jpg": [1200, 1600],
+    "WhatsApp Image 2026-12-09 at 11.53.18.jpeg": [1600, 739],
+    "WhatsApp Image 2026-12-09 at 11.53.19 (2).jpeg": [1600, 739],
+    "WhatsApp Image 2026-12-09 at 11.53.19.jpeg": [1600, 739],
+    "WhatsApp Image 2026-12-09 at 11.53.20 (1).jpeg": [739, 1600],
+    "WhatsApp Image 2026-12-09 at 11.53.20 (2).jpeg": [1600, 1200],
+    "WhatsApp Image 2026-12-09 at 11.53.20.jpeg": [1600, 739],
+    "WhatsApp Image 2026-12-09 at 11.53.21 (2).jpeg": [1600, 1200],
+    };
+    const [width, height] = dimensions[file] || [1200, 800];
+    return {
+      id,
+      full: path,
+      thumb: `assets/media/photos/collage/thumbs/${id}.jpg?v=1`,
+      width,
+      height,
+      downloadName: file,
+      alt: { ca: "Moment compartit amb Lucas Carrasco", es: "Momento compartido con Lucas Carrasco", en: "A shared moment with Lucas Carrasco" }
+    };
+  }),
   credits: [
     {
       year: "2026",
       category: "film",
-      project: {
-        ca: "Najwa i Lucas",
-        es: "Najwa y Lucas",
-        en: "Najwa & Lucas"
-      },
-      role: {
-        ca: "Protagonista (Lucas)",
-        es: "Protagonista (Lucas)",
-        en: "Lead (Lucas)"
-      },
-      director: {
-        ca: "Escena de Videobook · Ficció",
-        es: "Escena de Videobook · Ficción",
-        en: "Showreel Scene · Narrative"
-      },
-      medium: { ca: "Audiovisual", es: "Audiovisual", en: "Screen" },
+      project: { ca: "EL SARTENAZO", es: "EL SARTENAZO", en: "EL SARTENAZO" },
+      role: { ca: "Lucas Carrasco · Najwa Martínez", es: "Lucas Carrasco · Najwa Martínez", en: "Lucas Carrasco · Najwa Martínez" },
+      director: { ca: "Cristian Valencia", es: "Cristian Valencia", en: "Cristian Valencia" },
+      medium: { ca: "Curtmetratge", es: "Cortometraje", en: "Short film" },
       youtubeId: "NEjjSbhPIzo",
+      highlight: true
+    },
+    {
+      year: "2026",
+      category: "film",
+      project: { ca: "JUEGUITOS", es: "JUEGUITOS", en: "JUEGUITOS" },
+      role: { ca: "Lucas Carrasco · Luz Castillo", es: "Lucas Carrasco · Luz Castillo", en: "Lucas Carrasco · Luz Castillo" },
+      director: { ca: "Isona González", es: "Isona González", en: "Isona González" },
+      medium: { ca: "Curtmetratge", es: "Cortometraje", en: "Short film" },
+      youtubeId: "QipNXvaawlQ",
+      highlight: true
+    },
+    {
+      year: "2026",
+      category: "film",
+      project: { ca: "LA LECHE", es: "LA LECHE", en: "LA LECHE" },
+      role: { ca: "Lucas Carrasco · Henar Cano", es: "Lucas Carrasco · Henar Cano", en: "Lucas Carrasco · Henar Cano" },
+      director: { ca: "Leonardo M. Tabacu", es: "Leonardo M. Tabacu", en: "Leonardo M. Tabacu" },
+      medium: { ca: "Curtmetratge", es: "Cortometraje", en: "Short film" },
+      youtubeId: "wyPOl2sacQA",
+      highlight: true
+    },
+    {
+      year: "2026",
+      category: "film",
+      project: { ca: "DECIDÍ NO IR", es: "DECIDÍ NO IR", en: "DECIDÍ NO IR" },
+      role: { ca: "Lucas Carrasco · Aina Avila", es: "Lucas Carrasco · Aina Avila", en: "Lucas Carrasco · Aina Avila" },
+      director: { ca: "Nagib Ghodbane", es: "Nagib Ghodbane", en: "Nagib Ghodbane" },
+      medium: { ca: "Curtmetratge", es: "Cortometraje", en: "Short film" },
+      youtubeId: "wZMAn1WBTPs",
+      highlight: true
+    },
+    {
+      year: "2026",
+      category: "film",
+      project: { ca: "¿JUGAMOS AL TENIS?", es: "¿JUGAMOS AL TENIS?", en: "¿JUGAMOS AL TENIS?" },
+      role: { ca: "Lucas Carrasco · Alison Tamayo", es: "Lucas Carrasco · Alison Tamayo", en: "Lucas Carrasco · Alison Tamayo" },
+      director: { ca: "Marc Estévez", es: "Marc Estévez", en: "Marc Estévez" },
+      medium: { ca: "Curtmetratge", es: "Cortometraje", en: "Short film" },
+      youtubeId: "g8hDXwHl4xQ",
+      highlight: true
+    },
+    {
+      year: "2026",
+      category: "film",
+      project: { ca: "CÁLLATE - monólogo", es: "CÁLLATE - monólogo", en: "CÁLLATE - monologue" },
+      role: { ca: "Lucas Carrasco", es: "Lucas Carrasco", en: "Lucas Carrasco" },
+      director: { ca: "Nagib Ghodbane", es: "Nagib Ghodbane", en: "Nagib Ghodbane" },
+      medium: { ca: "Curtmetratge", es: "Cortometraje", en: "Short film" },
+      youtubeId: "miwvg683dUI",
       highlight: true
     },
     {
@@ -717,5 +819,8 @@ window.ACTOR_DATA = {
     }
   ]
 };
+
+
+
 
 

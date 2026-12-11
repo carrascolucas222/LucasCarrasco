@@ -2995,3 +2995,64 @@ body.is-ready .reveal-hero:nth-child(5) { transition-delay: 0.32s; }
   .hero__cta-row { flex-wrap: wrap; }
 }
 
+
+/* Book tabs and an uncaptioned, mixed-size memory collage */
+.book-tabs { display: flex; gap: .25rem; margin: 0 0 clamp(1.7rem, 3vw, 2.5rem); border-bottom: 1px solid var(--line); }
+.book-tab { position: relative; padding: .8rem 1.15rem; color: var(--ink-muted); font-family: var(--font-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
+.book-tab::after { content: ""; position: absolute; right: 0; bottom: -1px; left: 0; height: 1px; background: transparent; }
+.book-tab:hover, .book-tab.is-active { color: var(--accent-bright); }
+.book-tab.is-active::after { background: var(--accent-bright); }
+.book-panel[hidden] { display: none !important; }
+.collage-intro { max-width: 760px; margin: 0 auto clamp(2rem, 4vw, 3.3rem); text-align: center; }
+.collage-intro h3 { margin: 0 0 .45rem; color: var(--ink); font-family: var(--font-serif); font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 300; line-height: 1; }
+.collage-intro p { margin: 0; color: var(--ink-secondary); font-size: .95rem; }
+.collage-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; gap: clamp(1rem, 2vw, 1.8rem); padding: .7rem .35rem 1.5rem; }
+.collage-card { position: relative; grid-column: span 4; z-index: 0; margin: 0; cursor: zoom-in; transition: transform .3s var(--ease-cinema), z-index 0s; }
+.collage-card__frame { padding: .42rem; background: #e9e4dc; box-shadow: 0 12px 30px rgba(0,0,0,.32); }
+.collage-card__img { display: block; width: 100%; height: auto; object-fit: contain; image-orientation: from-image; background: #e9e4dc; }
+.collage-card:nth-child(18n + 1), .collage-card:nth-child(18n + 16) { grid-column: span 4; }
+.collage-card:nth-child(18n + 2), .collage-card:nth-child(18n + 17) { grid-column: span 5; }
+.collage-card:nth-child(18n + 3), .collage-card:nth-child(18n + 4), .collage-card:nth-child(18n + 5), .collage-card:nth-child(18n + 11), .collage-card:nth-child(18n + 13), .collage-card:nth-child(18n + 15), .collage-card:nth-child(18n + 18) { grid-column: span 3; }
+.collage-card:nth-child(18n + 6), .collage-card:nth-child(18n + 14) { grid-column: span 6; }
+.collage-card:nth-child(18n + 7), .collage-card:nth-child(18n + 8), .collage-card:nth-child(18n + 9), .collage-card:nth-child(18n + 12) { grid-column: span 4; }
+.collage-card:nth-child(18n + 10) { grid-column: span 5; }
+.collage-card:nth-child(18n + 1), .collage-card:nth-child(18n + 6), .collage-card:nth-child(18n + 11), .collage-card:nth-child(18n + 16) { transform: rotate(-1.35deg); }
+.collage-card:nth-child(18n + 2), .collage-card:nth-child(18n + 8), .collage-card:nth-child(18n + 14), .collage-card:nth-child(18n + 17) { transform: rotate(1.15deg) translateY(.35rem); }
+.collage-card:nth-child(18n + 4), .collage-card:nth-child(18n + 10), .collage-card:nth-child(18n + 15) { transform: rotate(-.8deg) translateY(-.25rem); }
+.collage-card:hover, .collage-card:focus-visible { z-index: 3; transform: rotate(0) scale(1.025); }
+#lightboxImg { image-orientation: from-image; }
+
+/* Rotating the four supplied portraits as a full-bleed home backdrop */
+.hero { background-image: none; }
+.hero__ambient { display: none; }
+.hero__background { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.hero__background::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(9, 8, 7, .94) 0%, rgba(9, 8, 7, .78) 38%, rgba(9, 8, 7, .16) 100%), linear-gradient(0deg, rgba(9, 8, 7, .6), transparent 55%); }
+.hero__background-image { position: absolute; top: 0; right: 0; bottom: auto; left: auto; width: auto; height: 100%; max-width: none; object-fit: contain; object-position: right center; opacity: 1; transition: opacity .65s ease; }
+.hero__background-image.is-fading { opacity: 0; }
+.hero__background-controls { position: absolute; right: clamp(1rem, 3vw, 3rem); bottom: 1.8rem; z-index: 2; }
+.hero__grid { position: relative; z-index: 1; }
+@media (max-width: 1100px) {
+  .collage-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .collage-card:nth-child(6n + 1), .collage-card:nth-child(6n + 2), .collage-card:nth-child(6n + 5), .collage-card:nth-child(6n + 6) { grid-column: span 4; }
+  .collage-card:nth-child(6n + 3) { grid-column: span 3; }
+  .collage-card:nth-child(6n + 4) { grid-column: span 5; }
+}
+@media (max-width: 600px) {
+  .collage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; padding-inline: .1rem; }
+  .collage-card, .collage-card:nth-child(n) { grid-column: span 1; }
+  .collage-card:nth-child(5n + 1), .collage-card:nth-child(7n + 4) { grid-column: span 2; }
+  .collage-card__frame { padding: .28rem; }
+  .collage-card:nth-child(n) { transform: rotate(0); }
+  .collage-card:nth-child(5n + 2) { transform: rotate(.8deg); }
+  .collage-card:nth-child(7n + 4) { transform: rotate(-.7deg); }
+  .hero__background-image { top: 50%; right: 0; bottom: auto; height: min(78svh, 620px); transform: translateY(-50%); }
+  .hero__background::after { background: linear-gradient(90deg, rgba(9, 8, 7, .8), rgba(9, 8, 7, .2)), linear-gradient(0deg, rgba(9, 8, 7, .82), rgba(9, 8, 7, .06) 75%); }
+  .hero__background-controls { right: 1rem; bottom: 1rem; }
+}
+
+/* A few prints sit slightly over their neighbors for a handmade collage feel */
+.collage-card:nth-child(9n + 2), .collage-card:nth-child(11n + 5) { margin-top: -.5rem; margin-bottom: -.3rem; }
+.collage-card:nth-child(7n + 3) { margin-inline: -.3rem; }
+@media (max-width: 600px) {
+  .collage-card:nth-child(n) { margin: 0; }
+}
