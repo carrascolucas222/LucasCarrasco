@@ -540,41 +540,56 @@ window.ACTOR_DATA = {
   }),
 
   collagePhotos: [
-    "DSC4459.jpg",
-    "DSC4472.jpg",
     "20241127_194703.jpg",
+    "WhatsApp Image 2026-12-09 at 11.53.21 (2).jpeg",
     "20241216_183844.jpg",
-    "20250225_185806.jpg",
-    "aladin 1.PNG",
-    "aladin 2.PNG",
     "Captura.PNG",
     "IMG_20240826_222647_403.jpg",
-    "IMG_8774.JPG",
-    "IMG_9117.JPG",
     "IMG-20260524-WA0005.jpg",
-    "WhatsApp Image 2026-12-09 at 11.53.18.jpeg",
-    "WhatsApp Image 2026-12-09 at 11.53.19 (2).jpeg",
-    "WhatsApp Image 2026-12-09 at 11.53.19.jpeg",
-    "WhatsApp Image 2026-12-09 at 11.53.20 (1).jpeg",
-    "WhatsApp Image 2026-12-09 at 11.53.20 (2).jpeg",
     "WhatsApp Image 2026-12-09 at 11.53.20.jpeg",
-    "WhatsApp Image 2026-12-09 at 11.53.21 (2).jpeg",
+    "WhatsApp Image 2026-12-09 at 11.53.19.jpeg",
+    "WhatsApp Image 2026-12-09 at 11.53.20 (2).jpeg",
+    "IMG-20260524-WA0003.jpg",
+    "IMG-20260524-WA0014.jpg",
+    "WhatsApp Image 2026-12-09 at 11.53.19 (2).jpeg",
+    "DSC4459.jpg",
+    "20250225_185806.jpg",
+    "aladin 2.PNG",
+    "WhatsApp Image 2026-12-11 at 21.38.43 (1).jpeg",
+    "poster_sexo pudor y lágrimas.jpg",
+    "IMG-20260320-WA0049.jpg",
+    "IMG_9117.JPG",
+    "WhatsApp Image 2026-12-09 at 11.53.18.jpeg",
+    "WhatsApp Image 2026-12-09 at 11.53.20 (1).jpeg",
+    "IMG_8774.JPG",
+    "DSC4472.jpg",
+    "IMG-20260326-WA0010.jpg",
+    "WhatsApp Image 2026-12-11 at 21.38.43.jpeg",
+    "aladin 1.PNG",
+    "IMG-20260129-WA0003.jpg",
+    "WhatsApp Image 2026-12-11 at 21.38.42.jpeg",
   ].map((file) => {
     const id = file.replace(/\.[^.]+$/, "").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase();
     const path = `assets/media/photos/collage/${encodeURIComponent(file)}`;
     const dimensions = {
-    "DSC4459.jpg": [1067, 1600],
-    "DSC4472.jpg": [1067, 1600],
     "20241127_194703.jpg": [694, 928],
     "20241216_183844.jpg": [694, 928],
     "20250225_185806.jpg": [694, 928],
     "aladin 1.PNG": [769, 807],
     "aladin 2.PNG": [766, 822],
     "Captura.PNG": [565, 629],
+    "DSC4459.jpg": [1067, 1600],
+    "DSC4472.jpg": [1067, 1600],
     "IMG_20240826_222647_403.jpg": [1125, 750],
     "IMG_8774.JPG": [1600, 1067],
     "IMG_9117.JPG": [1600, 1067],
+    "IMG-20260129-WA0003.jpg": [1080, 1080],
+    "IMG-20260320-WA0049.jpg": [1600, 1200],
+    "IMG-20260326-WA0010.jpg": [682, 948],
+    "IMG-20260524-WA0003.jpg": [1200, 1600],
     "IMG-20260524-WA0005.jpg": [1200, 1600],
+    "IMG-20260524-WA0014.jpg": [1200, 1600],
+    "poster_sexo pudor y lágrimas.jpg": [1130, 1600],
     "WhatsApp Image 2026-12-09 at 11.53.18.jpeg": [1600, 739],
     "WhatsApp Image 2026-12-09 at 11.53.19 (2).jpeg": [1600, 739],
     "WhatsApp Image 2026-12-09 at 11.53.19.jpeg": [1600, 739],
@@ -582,18 +597,22 @@ window.ACTOR_DATA = {
     "WhatsApp Image 2026-12-09 at 11.53.20 (2).jpeg": [1600, 1200],
     "WhatsApp Image 2026-12-09 at 11.53.20.jpeg": [1600, 739],
     "WhatsApp Image 2026-12-09 at 11.53.21 (2).jpeg": [1600, 1200],
+    "WhatsApp Image 2026-12-11 at 21.38.42.jpeg": [1200, 1600],
+    "WhatsApp Image 2026-12-11 at 21.38.43 (1).jpeg": [1600, 1200],
+    "WhatsApp Image 2026-12-11 at 21.38.43.jpeg": [1200, 1600],
     };
     const [width, height] = dimensions[file] || [1200, 800];
     return {
       id,
       full: path,
-      thumb: `assets/media/photos/collage/thumbs/${id}.jpg?v=1`,
+      thumb: `assets/media/photos/collage/thumbs/${id}.jpg?v=2`,
       width,
       height,
       downloadName: file,
       alt: { ca: "Moment compartit amb Lucas Carrasco", es: "Momento compartido con Lucas Carrasco", en: "A shared moment with Lucas Carrasco" }
     };
   }),
+
   credits: [
     {
       year: "2026",
@@ -650,7 +669,7 @@ window.ACTOR_DATA = {
       category: "film",
       project: { ca: "CÁLLATE - monólogo", es: "CÁLLATE - monólogo", en: "CÁLLATE - monologue" },
       role: { ca: "Lucas Carrasco", es: "Lucas Carrasco", en: "Lucas Carrasco" },
-      director: { ca: "Nagib Ghodbane", es: "Nagib Ghodbane", en: "Nagib Ghodbane" },
+      director: { ca: "Alex Murrull", es: "Alex Murrull", en: "Alex Murrull" },
       medium: { ca: "Curtmetratge", es: "Cortometraje", en: "Short film" },
       youtubeId: "miwvg683dUI",
       highlight: true
@@ -819,6 +838,7 @@ window.ACTOR_DATA = {
     }
   ]
 };
+
 
 
 
