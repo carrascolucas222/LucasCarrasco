@@ -540,8 +540,8 @@ window.ACTOR_DATA = {
   }),
 
   collagePhotos: [
-    "_DSC4459.jpg",
-    "_DSC4472.jpg",
+    "DSC4459.jpg",
+    "DSC4472.jpg",
     "20241127_194703.jpg",
     "20241216_183844.jpg",
     "20250225_185806.jpg",
@@ -563,8 +563,8 @@ window.ACTOR_DATA = {
     const id = file.replace(/\.[^.]+$/, "").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase();
     const path = `assets/media/photos/collage/${encodeURIComponent(file)}`;
     const dimensions = {
-    "_DSC4459.jpg": [1067, 1600],
-    "_DSC4472.jpg": [1067, 1600],
+    "DSC4459.jpg": [1067, 1600],
+    "DSC4472.jpg": [1067, 1600],
     "20241127_194703.jpg": [694, 928],
     "20241216_183844.jpg": [694, 928],
     "20250225_185806.jpg": [694, 928],
@@ -819,6 +819,7 @@ window.ACTOR_DATA = {
     }
   ]
 };
+
 
 
 
