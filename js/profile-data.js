@@ -47,7 +47,7 @@ window.ACTOR_DATA = {
         eyebrow: "ACTOR",
         tagline: "Presència continguda, veritat escènica i pols cinematogràfic. Nou talent resident a Barcelona disponible per a cinema, sèries i teatre.",
         ctaPrimary: "Veure Videobook",
-        ctaSecondary: "Veure escenes",
+        ctaSecondary: "Veure book",
         slidePrev: "Foto anterior",
         slideNext: "Foto següent",
         pauseSlides: "Pausar fotos",
@@ -190,7 +190,7 @@ window.ACTOR_DATA = {
         eyebrow: "ACTOR",
         tagline: "Presencia contenida, verdad escénica y pulso cinematográfico. Nuevo talento afincado en Barcelona disponible para largometrajes, series y teatro.",
         ctaPrimary: "Ver Videobook",
-        ctaSecondary: "Ver escenas",
+        ctaSecondary: "Ver book",
         slidePrev: "Foto anterior",
         slideNext: "Foto siguiente",
         pauseSlides: "Pausar fotos",
@@ -333,7 +333,7 @@ window.ACTOR_DATA = {
         eyebrow: "ACTOR",
         tagline: "Restrained presence, stage truth, and cinematic instinct. Barcelona-based emerging talent available for feature film, television, and theater.",
         ctaPrimary: "Watch Showreel",
-        ctaSecondary: "View scenes",
+        ctaSecondary: "View book",
         slidePrev: "Previous photo",
         slideNext: "Next photo",
         pauseSlides: "Pause photos",
@@ -717,3 +717,4 @@ window.ACTOR_DATA = {
     }
   ]
 };
+
