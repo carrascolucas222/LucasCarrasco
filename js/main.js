@@ -209,6 +209,7 @@
     let paused = reducedMotion;
     let intervalId = null;
     let fadeTimeout = null;
+    image.dataset.slideIndex = String(activeSlide);
 
     const updateControls = () => {
       const dict = DATA.i18n[state.lang].hero;
@@ -226,6 +227,7 @@
       window.clearTimeout(fadeTimeout);
       fadeTimeout = window.setTimeout(() => {
         image.src = slides[activeSlide];
+        image.dataset.slideIndex = String(activeSlide);
         image.alt = "Lucas Carrasco";
         image.classList.remove("is-fading");
       }, 320);
