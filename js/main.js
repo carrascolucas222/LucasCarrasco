@@ -635,16 +635,33 @@
       const highlightClass = item.highlight ? "is-highlight" : "";
       const linkClass = hasVideo ? "credit-row--linked" : "";
       const badge = item.highlight ? `<span class="credit-row__watch">${watchBadgeText}</span>` : "";
-      return `
-        <${rowTag} class="credit-row ${highlightClass} ${linkClass}" ${linkAttrs}>
+      const photos = Array.isArray(item.photos) ? item.photos : [];
+      const photoGallery = photos.length ? `
+        <details class="credit-row__details">
+          <summary>${lang === "en" ? "View photos" : lang === "ca" ? "Veure fotografies" : "Ver fotografías"} <span>(${photos.length})</span></summary>
+          <div class="credit-row__gallery" aria-label="${item.project[lang]} — ${lang === "en" ? "photos" : lang === "ca" ? "fotografies" : "fotografías"}">
+            ${photos.map((src, index) => `<button class="credit-row__photo" type="button" data-credit-photo="${index}" aria-label="${item.project[lang]} — ${index + 1}"><img src="${src}" alt="${item.project[lang]} — ${index + 1}" loading="lazy"></button>`).join("")}
+          </div>
+        </details>` : "";
+      const content = `
           <span class="credit-row__year">${item.year}</span>
           <span class="credit-row__project">${item.project[lang]} ${badge}</span>
           <span class="credit-row__role">${item.role[lang]}</span>
           <span class="credit-row__director">${item.director[lang]}</span>
           <span class="credit-row__medium">${item.medium[lang]}</span>
-        </${rowTag}>
       `;
+      return `<div class="credit-entry"><${rowTag} class="credit-row ${highlightClass} ${linkClass}" ${linkAttrs}>${content}</${rowTag}>${photoGallery}</div>`;
     }).join("");
+
+    rowsEl.querySelectorAll("[data-credit-photo]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const entry = button.closest(".credit-entry");
+        const rowIndex = Array.from(rowsEl.querySelectorAll(".credit-entry")).indexOf(entry);
+        const item = filtered[rowIndex];
+        const photos = item.photos.map((full) => ({ full, downloadName: full.split("/").pop() }));
+        openLightbox(Number(button.dataset.creditPhoto), photos);
+      });
+    });
   }
   function initCreditsFilters() {
     $$("#creditsFilters .filter-pill").forEach((pill) => {

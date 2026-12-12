@@ -693,6 +693,7 @@ window.ACTOR_DATA = {
         en: "El Plató de Cinema · Dir. Hugo Guzmán"
       },
       medium: { ca: "Teatre", es: "Teatro", en: "Theater" },
+      photos: ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg"].map((name) => `assets/media/photos/credits/sexo-pudor-y-lagrimas/${name}`),
       highlight: false
     },
     {
@@ -710,6 +711,7 @@ window.ACTOR_DATA = {
         en: "Dir. Juanca González"
       },
       medium: { ca: "Teatre", es: "Teatro", en: "Theater" },
+      photos: ["1.jpg", "2.jpeg", "3.PNG", "4.jpeg", "5.jpeg"].map((name) => `assets/media/photos/credits/amen/${name}`),
       highlight: false
     },
     {

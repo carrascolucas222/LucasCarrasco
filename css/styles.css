@@ -1856,6 +1856,58 @@ body.is-ready .curtain {
   color: var(--ink-faint);
 }
 
+.credit-entry {
+  border-bottom: 1px solid var(--line);
+}
+
+.credit-entry .credit-row {
+  border-bottom: 0;
+}
+
+.credit-row__gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding: 0 0.5rem 1.15rem;
+}
+
+.credit-row__details {
+  padding: 0 0.5rem 1rem;
+}
+
+.credit-row__details summary {
+  display: inline-block;
+  color: var(--accent-bright);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.credit-row__details summary span {
+  color: var(--ink-muted);
+}
+
+.credit-row__photo {
+  width: auto;
+  max-width: 180px;
+  height: 150px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  cursor: zoom-in;
+}
+
+.credit-row__photo img {
+  display: block;
+  width: auto;
+  max-width: 180px;
+  height: 100%;
+  object-fit: contain;
+}
+
 .credit-row {
   padding: 1.35rem 0.5rem;
   border-bottom: 1px solid var(--line);
