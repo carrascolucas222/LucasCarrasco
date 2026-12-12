@@ -2939,7 +2939,7 @@ body.is-ready .reveal-hero:nth-child(5) { transition-delay: 0.32s; }
   background-image:
     linear-gradient(90deg, rgba(9, 8, 7, 0.94) 0%, rgba(9, 8, 7, 0.74) 45%, rgba(9, 8, 7, 0.16) 100%),
     linear-gradient(0deg, rgba(9, 8, 7, 0.68), transparent 55%),
-    url("../assets/media/photos/lucas-closeup-intense.jpg");
+    url("../assets/media/photos/contact-portrait.jpg");
   background-position: center, center, right center;
   background-size: 100% 100%, 100% 100%, auto 100%;
   background-repeat: no-repeat;
@@ -2969,6 +2969,39 @@ body.is-ready .reveal-hero:nth-child(5) { transition-delay: 0.32s; }
   margin: 0.55rem 0 1.25rem;
   font-size: clamp(1.4rem, 3.4vw, 2.6rem);
 }
+.contact-socials {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin: 0 0 1.35rem;
+}
+.contact-socials a {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  color: var(--ink-secondary);
+  border: 1px solid rgba(242, 239, 233, 0.3);
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.contact-socials a:hover {
+  color: var(--accent-bright);
+  border-color: var(--accent-bright);
+  background: rgba(242, 239, 233, 0.06);
+}
+.contact-socials svg {
+  width: 1.8rem;
+  height: 1.8rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.contact-socials svg path:first-child { fill: currentColor; stroke: none; }
+.contact-socials .social-icon__play { fill: var(--bg); stroke: none; }
+.contact-socials .social-icon__dot { fill: currentColor; stroke: none; }
+.contact-socials a:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
 .section--contact .page-pager { border-color: rgba(242, 239, 233, 0.18); }
 .footer-socials .footer-email {
   display: inline-flex;
@@ -2987,8 +3020,8 @@ body.is-ready .reveal-hero:nth-child(5) { transition-delay: 0.32s; }
     background-image:
       linear-gradient(90deg, rgba(9, 8, 7, 0.82), rgba(9, 8, 7, 0.48)),
       linear-gradient(0deg, rgba(9, 8, 7, 0.8), transparent 70%),
-      url("../assets/media/photos/lucas-closeup-intense.jpg");
-    background-position: center, center, right center;
+      url("../assets/media/photos/contact-portrait.jpg");
+    background-position: center, center, center center;
     background-size: 100% 100%, 100% 100%, auto 100%;
   }
   .section--contact > .container { width: calc(100% - 2rem); }
