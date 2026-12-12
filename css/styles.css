@@ -1876,13 +1876,32 @@ body.is-ready .curtain {
 }
 
 .credit-row__details summary {
-  display: inline-block;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: fit-content;
+  min-width: 210px;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid rgba(199, 173, 139, 0.55);
+  background: rgba(199, 173, 139, 0.12);
   color: var(--accent-bright);
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
+}
+
+.credit-row__details summary::after {
+  content: "+";
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.credit-row__details[open] summary::after {
+  content: "−";
 }
 
 .credit-row__details summary span {
@@ -1895,27 +1914,7 @@ body.is-ready .curtain {
   }
 
   .credit-row__details summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
     width: 100%;
-    padding: 0.8rem 0.9rem;
-    border: 1px solid rgba(199, 173, 139, 0.55);
-    background: rgba(199, 173, 139, 0.12);
-    color: var(--accent-bright);
-    font-size: 0.72rem;
-  }
-
-  .credit-row__details summary::after {
-    content: "+";
-    font-family: var(--font-sans);
-    font-size: 1.15rem;
-    line-height: 1;
-  }
-
-  .credit-row__details[open] summary::after {
-    content: "−";
   }
 
   .credit-row__gallery {
@@ -3007,8 +3006,9 @@ body.is-ready .reveal-hero:nth-child(5) { transition-delay: 0.32s; }
   display: flex;
   align-items: center;
   gap: 1.1rem;
-  margin: 0 0 1.35rem;
+  margin: 1.1rem 0 1.35rem;
 }
+.contact-card .copy-btn { margin-bottom: 0; }
 .contact-socials a {
   display: grid;
   place-items: center;
@@ -3179,7 +3179,7 @@ body.is-ready .reveal-hero:nth-child(5) { transition-delay: 0.32s; }
 /* Bring the portrait farther into the home center while keeping it full height */
 .hero__background-image { top: -20%; right: clamp(6rem, 19vw, 23rem); height: 140%; }
 @media (min-width: 601px) {
-  .hero__background-image[data-slide-index="2"] { top: 0%; }
+  .hero__background-image[data-slide-index="2"] { top: 12%; }
 }
 @media (max-width: 600px) {
   .hero__background-image { top: 50%; right: 0; height: min(92svh, 720px); transform: translateY(-50%); }

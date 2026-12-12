@@ -639,7 +639,7 @@
       const badge = item.highlight ? `<span class="credit-row__watch">${watchBadgeText}</span>` : "";
       const photos = Array.isArray(item.photos) ? item.photos : [];
       const photoGallery = photos.length ? `
-        <details class="credit-row__details" ${window.matchMedia("(min-width: 601px)").matches ? "open" : ""}>
+        <details class="credit-row__details">
           <summary>${lang === "en" ? "View photos" : lang === "ca" ? "Veure fotografies" : "Ver fotografías"} <span>(${photos.length})</span></summary>
           <div class="credit-row__gallery" aria-label="${item.project[lang]} — ${lang === "en" ? "photos" : lang === "ca" ? "fotografies" : "fotografías"}">
             ${photos.map((src, index) => `<button class="credit-row__photo" type="button" data-credit-photo="${index}" aria-label="${item.project[lang]} — ${index + 1}"><img src="${src}" alt="${item.project[lang]} — ${index + 1}" loading="lazy"></button>`).join("")}
