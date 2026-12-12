@@ -3179,7 +3179,7 @@ body.is-ready .reveal-hero:nth-child(5) { transition-delay: 0.32s; }
 /* Bring the portrait farther into the home center while keeping it full height */
 .hero__background-image { top: -20%; right: clamp(6rem, 19vw, 23rem); height: 140%; }
 @media (min-width: 601px) {
-  .hero__background-image[data-slide-index="2"] { top: -8%; }
+  .hero__background-image[data-slide-index="2"] { top: 0%; }
 }
 @media (max-width: 600px) {
   .hero__background-image { top: 50%; right: 0; height: min(92svh, 720px); transform: translateY(-50%); }
