@@ -91,8 +91,9 @@ window.ACTOR_DATA = {
         title: "Presència davant de càmera i escena",
         quote: "«Buscar la veritat en el silenci, abans que arribi la primera paraula.»",
         bioParagraphs: [
-          "Lucas Carrasco és un actor emergent establert a Barcelona i format en interpretació per a teatre i càmera. El seu treball combina una mirada introspectiva i vulnerable amb una interpretació precisa i natural, transitant entre el drama contemporani, el cinema i l'escena teatral.",
-          "En aquesta etapa inicial de la seva trajectòria professional, col·labora amb joves cineastes, companyies teatrals i laboratoris de creació escènica, construint un registre honest i versàtil en català, castellà i anglès."
+          "Soc un actor emergent establert a Barcelona, format en interpretació per a teatre i càmera. Vaig començar la meva formació cursant un programa d'interpretació davant de càmera durant la meva estada a Vancouver, Canadà. Decidit a dedicar-me a la interpretació, vaig continuar la meva formació professional i em vaig graduar a Plató de Cinema, a Barcelona.",
+          "En aquesta etapa inicial de la meva carrera busco trobar el meu camí cap al que més m'agrada: explicar històries.",
+          "Soc una persona molt ambiciosa, creativa i treballadora. Estic disposat a participar en tota mena de projectes que em permetin gaudir i sentir-me realitzat."
         ],
         specsTitle: "IDIOMES & DISPONIBILITAT",
         skillsTitle: "HABILITATS & REGISTRES",
@@ -237,8 +238,9 @@ window.ACTOR_DATA = {
         title: "Presencia ante cámara y escena",
         quote: "«Buscar la verdad en el silencio, antes de que llegue la primera palabra.»",
         bioParagraphs: [
-          "Lucas Carrasco es un actor emergente afincado en Barcelona, formado en interpretación para teatro y cámara. Su trabajo combina una mirada introspectiva y vulnerable con una interpretación precisa y natural, entre el drama contemporáneo, el cine y la escena teatral.",
-          "En esta etapa inicial de su trayectoria profesional, colabora con jóvenes cineastas, compañías teatrales y laboratorios de creación escénica, construyendo un registro honesto y versátil en catalán, español e inglés."
+          "Soy un actor emergente afincado en Barcelona, formado en interpretación para teatro y cámara. Empecé mi formación cursando un programa de interpretación ante cámara durante mi estancia en Vancouver, Canadá. Decidido a dedicarme a la interpretación continué mi formación profesional y me gradué de Plató de Cinema, en Barcelona.",
+          "En esta etapa inicial de mi carrera busco encontrar mi camino hacia lo que más me gusta: Contar historias.",
+          "Soy alguien muy ambicioso, creativo y trabajador. Dispuesto para participar en todo tipo de proyectos con los que disfrutar y sentirme realizado."
         ],
         specsTitle: "IDIOMAS & DISPONIBILIDAD",
         skillsTitle: "HABILIDADES & REGISTROS",
@@ -383,8 +385,9 @@ window.ACTOR_DATA = {
         title: "Presence for screen and stage",
         quote: "“Finding truth in the silence, before the first line is even spoken.”",
         bioParagraphs: [
-          "Lucas Carrasco is a Barcelona-based emerging actor trained for both screen and stage. His work combines quiet emotional vulnerability with precise, naturalistic acting across contemporary drama, film, and theater.",
-          "At the opening chapter of his career, he collaborates with emerging filmmakers, stage directors, and acting studios—building an honest, versatile screen presence across Catalan, Spanish, and English productions."
+          "I am an emerging actor based in Barcelona, trained in acting for theater and camera. I began my training with an on-camera acting program during my stay in Vancouver, Canada. Determined to pursue acting, I continued my professional training and graduated from Plató de Cinema in Barcelona.",
+          "At this early stage in my career, I am looking to find my path toward what I love most: telling stories.",
+          "I am ambitious, creative, and hardworking, and open to taking part in all kinds of projects that I can enjoy and find fulfilling."
         ],
         specsTitle: "LANGUAGES & AVAILABILITY",
         skillsTitle: "SKILLS & RANGE",
