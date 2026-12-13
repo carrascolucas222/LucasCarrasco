@@ -88,7 +88,7 @@ window.ACTOR_DATA = {
       },
       profile: {
         index: "04 / PERFIL ARTÍSTIC",
-        title: "Presència davant de càmera i escena",
+        title: "Biografia",
         quote: "«Buscar la veritat en el silenci, abans que arribi la primera paraula.»",
         sportsTitle: "ESPORTS",
         sports: ["Esgrima escènica · Nivell bàsic", "Futbol · Bon nivell", "Voleibol · Bon nivell"],
@@ -237,7 +237,7 @@ window.ACTOR_DATA = {
       },
       profile: {
         index: "04 / PERFIL ARTÍSTICO",
-        title: "Presencia ante cámara y escena",
+        title: "Biografía",
         quote: "«Buscar la verdad en el silencio, antes de que llegue la primera palabra.»",
         sportsTitle: "DEPORTES",
         sports: ["Esgrima escénica · Nivel básico", "Fútbol · Buen nivel", "Voleibol · Buen nivel"],
@@ -386,7 +386,7 @@ window.ACTOR_DATA = {
       },
       profile: {
         index: "04 / ACTOR PROFILE",
-        title: "Presence for screen and stage",
+        title: "Biography",
         quote: "“Finding truth in the silence, before the first line is even spoken.”",
         sportsTitle: "SPORTS",
         sports: ["Stage fencing · Basic level", "Football · Good level", "Volleyball · Good level"],
