@@ -691,6 +691,7 @@
   function initContact() {
     const email = DATA.meta.email;
     const emailLink = $("#contactEmailLink");
+    const sendEmailBtn = $("#sendEmailBtn");
     const mobileEmail = $("#mobileEmail");
     const footerEmail = $("#footerEmail");
     const copyBtn = $("#copyEmailBtn");
@@ -700,6 +701,7 @@
       emailLink.textContent = email;
       emailLink.href = `mailto:${email}`;
     }
+    if (sendEmailBtn) sendEmailBtn.href = `mailto:${email}`;
     if (mobileEmail) {
       mobileEmail.textContent = email;
       mobileEmail.href = `mailto:${email}`;

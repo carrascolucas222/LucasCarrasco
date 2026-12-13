@@ -2978,7 +2978,7 @@ body.is-ready .reveal-hero:nth-child(5) { transition-delay: 0.32s; }
   background-image:
     linear-gradient(90deg, rgba(9, 8, 7, 0.94) 0%, rgba(9, 8, 7, 0.74) 45%, rgba(9, 8, 7, 0.16) 100%),
     linear-gradient(0deg, rgba(9, 8, 7, 0.68), transparent 55%),
-    url("../assets/media/photos/contact-portrait.jpg");
+    url("../assets/media/photos/lucas-portrait-studio.jpg");
   background-position: center, center, right center;
   background-size: 100% 100%, 100% 100%, auto 100%;
   background-repeat: no-repeat;
@@ -3015,6 +3015,33 @@ body.is-ready .reveal-hero:nth-child(5) { transition-delay: 0.32s; }
   margin: 1.1rem 0 1.35rem;
 }
 .contact-card .copy-btn { margin-bottom: 0; }
+.send-email-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-left: 0.7rem;
+  padding: 0.48rem 0.85rem;
+  border: 1px solid var(--accent);
+  color: var(--accent-bright);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.send-email-btn:hover {
+  border-color: var(--accent-bright);
+  background: rgba(199, 173, 139, 0.12);
+}
+.send-email-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .contact-socials a {
   display: grid;
   place-items: center;
@@ -3060,12 +3087,13 @@ body.is-ready .reveal-hero:nth-child(5) { transition-delay: 0.32s; }
     background-image:
       linear-gradient(90deg, rgba(9, 8, 7, 0.82), rgba(9, 8, 7, 0.48)),
       linear-gradient(0deg, rgba(9, 8, 7, 0.8), transparent 70%),
-      url("../assets/media/photos/contact-portrait.jpg");
+      url("../assets/media/photos/lucas-portrait-studio.jpg");
     background-position: center, center, center center;
     background-size: 100% 100%, 100% 100%, auto 100%;
   }
   .section--contact > .container { width: calc(100% - 2rem); }
   .contact-card .contact-email { font-size: clamp(1.25rem, 6vw, 1.8rem); }
+  .send-email-btn { margin: 0.5rem 0 0; }
   .footer-socials { flex-wrap: wrap; gap: 0.65rem; }
   .footer-socials .footer-email { width: 100%; margin-top: 0.3rem; }
 }
