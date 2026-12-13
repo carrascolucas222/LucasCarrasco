@@ -90,6 +90,8 @@ window.ACTOR_DATA = {
         index: "04 / PERFIL ARTÍSTIC",
         title: "Presència davant de càmera i escena",
         quote: "«Buscar la veritat en el silenci, abans que arribi la primera paraula.»",
+        sportsTitle: "ESPORTS",
+        sports: ["Esgrima escènica · Nivell bàsic", "Futbol · Bon nivell", "Voleibol · Bon nivell"],
         bioParagraphs: [
           "Soc un actor emergent establert a Barcelona, format en interpretació per a teatre i càmera. Vaig començar la meva formació cursant un programa d'interpretació davant de càmera durant la meva estada a Vancouver, Canadà. Decidit a dedicar-me a la interpretació, vaig continuar la meva formació professional i em vaig graduar a Plató de Cinema, a Barcelona.",
           "En aquesta etapa inicial de la meva carrera busco trobar el meu camí cap al que més m'agrada: explicar històries.",
@@ -237,6 +239,8 @@ window.ACTOR_DATA = {
         index: "04 / PERFIL ARTÍSTICO",
         title: "Presencia ante cámara y escena",
         quote: "«Buscar la verdad en el silencio, antes de que llegue la primera palabra.»",
+        sportsTitle: "DEPORTES",
+        sports: ["Esgrima escénica · Nivel básico", "Fútbol · Buen nivel", "Voleibol · Buen nivel"],
         bioParagraphs: [
           "Soy un actor emergente afincado en Barcelona, formado en interpretación para teatro y cámara. Empecé mi formación cursando un programa de interpretación ante cámara durante mi estancia en Vancouver, Canadá. Decidido a dedicarme a la interpretación continué mi formación profesional y me gradué de Plató de Cinema, en Barcelona.",
           "En esta etapa inicial de mi carrera busco encontrar mi camino hacia lo que más me gusta: Contar historias.",
@@ -384,6 +388,8 @@ window.ACTOR_DATA = {
         index: "04 / ACTOR PROFILE",
         title: "Presence for screen and stage",
         quote: "“Finding truth in the silence, before the first line is even spoken.”",
+        sportsTitle: "SPORTS",
+        sports: ["Stage fencing · Basic level", "Football · Good level", "Volleyball · Good level"],
         bioParagraphs: [
           "I am an emerging actor based in Barcelona, trained in acting for theater and camera. I began my training with an on-camera acting program during my stay in Vancouver, Canada. Determined to pursue acting, I continued my professional training and graduated from Plató de Cinema in Barcelona.",
           "At this early stage in my career, I am looking to find my path toward what I love most: telling stories.",

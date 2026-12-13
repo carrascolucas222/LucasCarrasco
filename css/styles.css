@@ -1827,6 +1827,12 @@ body.is-ready .curtain {
   color: var(--ink);
 }
 
+.sports-block {
+  margin-top: 1.75rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--line);
+}
+
 /* ==========================================================================
    SECTION 04 — CREDITS & TRAINING ARCHIVE
    ========================================================================== */

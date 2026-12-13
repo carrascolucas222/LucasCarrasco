@@ -581,6 +581,7 @@
     const bioEl = $("#profileBio");
     const specsEl = $("#specsTable");
     const skillsEl = $("#skillsList");
+    const sportsEl = $("#sportsList");
 
     if (quoteEl) quoteEl.textContent = p.quote;
     if (bioEl) {
@@ -611,6 +612,11 @@
     if (skillsEl) {
       skillsEl.innerHTML = p.skills
         .map((skill) => `<li class="skill-chip">${skill}</li>`)
+        .join("");
+    }
+    if (sportsEl) {
+      sportsEl.innerHTML = p.sports
+        .map((sport) => `<li class="skill-chip">${sport}</li>`)
         .join("");
     }
   }
