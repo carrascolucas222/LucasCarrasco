@@ -454,7 +454,7 @@
     const lang = state.lang;
     const viewLabel = DATA.i18n[lang].book.viewAction;
     grid.innerHTML = photos.map((photo, idx) => `
-      <figure class="collage-card" data-photo-idx="${idx}" tabindex="0" role="button" aria-label="${viewLabel} ${idx + 1}">
+      <figure class="collage-card ${idx < 2 ? "collage-card--featured" : ""}" data-photo-idx="${idx}" tabindex="0" role="button" aria-label="${viewLabel} ${idx + 1}">
         <div class="collage-card__frame">
           <img src="${photo.thumb}" alt="${photo.alt[lang]}" class="collage-card__img" width="${photo.width}" height="${photo.height}" loading="lazy" />
         </div>

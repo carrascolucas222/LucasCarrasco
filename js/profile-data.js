@@ -552,6 +552,8 @@ window.ACTOR_DATA = {
   }),
 
   collagePhotos: [
+    "escena-individual.jpg",
+    "escena-grupal.jpg",
     "20241127_194703.jpg",
     "WhatsApp Image 2026-12-09 at 11.53.21 (2).jpeg",
     "20241216_183844.jpg",
@@ -584,6 +586,8 @@ window.ACTOR_DATA = {
     const id = file.replace(/\.[^.]+$/, "").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase();
     const path = `assets/media/photos/collage/${encodeURIComponent(file)}`;
     const dimensions = {
+    "escena-individual.jpg": [1125, 750],
+    "escena-grupal.jpg": [5184, 3456],
     "20241127_194703.jpg": [694, 928],
     "20241216_183844.jpg": [694, 928],
     "20250225_185806.jpg": [694, 928],
