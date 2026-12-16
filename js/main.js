@@ -577,13 +577,11 @@
      ------------------------------------------------------------------------ */
   function renderProfile() {
     const p = DATA.i18n[state.lang].profile;
-    const quoteEl = $("#profileQuote");
     const bioEl = $("#profileBio");
     const specsEl = $("#specsTable");
     const skillsEl = $("#skillsList");
     const sportsEl = $("#sportsList");
 
-    if (quoteEl) quoteEl.textContent = p.quote;
     if (bioEl) {
       bioEl.innerHTML = p.bioParagraphs.map((para) => `<p>${para}</p>`).join("");
     }

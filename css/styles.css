@@ -1744,18 +1744,6 @@ body.is-ready .curtain {
   color: var(--accent);
 }
 
-.profile-quote {
-  margin: 1.75rem 0 0;
-  padding-left: 1.25rem;
-  border-left: 1px solid var(--accent);
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.38rem;
-  font-weight: 300;
-  line-height: 1.45;
-  color: var(--ink-secondary);
-}
-
 .profile-bio {
   margin: 2rem 0 3rem;
   display: flex;
