@@ -527,6 +527,14 @@ window.ACTOR_DATA = {
       youtubeId: "miwvg683dUI",
       title: { ca: "CÁLLATE - monólogo", es: "CÁLLATE - monólogo", en: "CÁLLATE - monólogo" },
       category: { ca: "Monòleg · Cinema", es: "Monólogo · Cine", en: "Monologue · Film" }
+    },
+    {
+      id: "amen-microteatro",
+      number: "07",
+      type: "theater",
+      youtubeId: "Zjo1SnSIm6I",
+      title: { ca: "Amén - Microteatro (resumen)", es: "Amén - Microteatro (resumen)", en: "Amén - Microteatro (resumen)" },
+      category: { ca: "Teatre", es: "Teatro", en: "Theater" }
     }
   ],
 
@@ -720,6 +728,7 @@ window.ACTOR_DATA = {
         en: "Dir. Juanca González"
       },
       medium: { ca: "Teatre", es: "Teatro", en: "Theater" },
+      youtubeId: "Zjo1SnSIm6I",
       photos: ["1.jpg", "2.jpeg", "3.PNG", "4.jpeg", "5.jpeg"].map((name) => `assets/media/photos/credits/amen/${name}`),
       highlight: false
     },
