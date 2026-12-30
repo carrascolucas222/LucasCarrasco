@@ -730,7 +730,7 @@ window.ACTOR_DATA = {
       medium: { ca: "Teatre", es: "Teatro", en: "Theater" },
       youtubeId: "Zjo1SnSIm6I",
       photos: ["1.jpg", "2.jpeg", "3.PNG", "4.jpeg", "5.jpeg"].map((name) => `assets/media/photos/credits/amen/${name}`),
-      highlight: false
+      highlight: true
     },
     {
       year: "2024",
